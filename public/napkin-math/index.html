@@ -201,8 +201,18 @@ const cardEl=id=>$('list').querySelector(`[data-id="${id}"]`);
 const shake=(el,amp=6,ms=420)=>RM?null:el.animate([{transform:'translateX(0)'},{transform:`translateX(-${amp}px) rotate(-1deg)`},{transform:`translateX(${amp}px) rotate(1deg)`},{transform:`translateX(-${amp/2}px)`},{transform:'translateX(0)'}],{duration:ms,easing:'ease-in-out'});
 const pop=el=>RM?null:el.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.3,1.6,.5,1)'});
 
-// haptics were tried and removed (unreliable on iPhone web); calls kept as no-ops
-const buzz=()=>{};
+// haptics: Android uses navigator.vibrate; iOS 18+ Safari buzzes when a hidden switch is toggled
+const canVib=typeof navigator.vibrate==='function';
+let swLab=null;
+if(!canVib){try{swLab=document.createElement('label');swLab.setAttribute('aria-hidden','true');swLab.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';swLab.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(swLab)}catch(e){swLab=null}}
+function buzz(p){
+  if(RM)return;
+  const seq=Array.isArray(p)?p:[p];
+  try{
+    if(canVib){navigator.vibrate(seq);return}
+    if(swLab){let t=0;seq.forEach((ms,i)=>{if(i%2===0)setTimeout(()=>{try{swLab.click()}catch(e){}},t);t+=ms})}
+  }catch(e){}
+}
 function days(){const p=P[d];$('days').textContent=p?`${tag(p)==='Bonus'?'Bonus round':'Today, '+tag(p)} · ${p.m}`:''}
 function build(){
   const p=P[d];
