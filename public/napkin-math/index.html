@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Napkin Math - daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: diner-booth banter; your buddy sketching numbers on a napkin. Calm, clear in the deep dive.
+IDEA: the whole screen is a clean, lightly crinkled white napkin - black pen, handwritten headings.
+PICTURE: the napkin itself holding the five-slip ladder; slips look hand-drawn, reveal marks them in green, highlighter and red pen.
+COLOUR and TYPE: white napkin, black ink; green, yellow and red fills for results. Patrick Hand + Inter.
+LAYOUT: one napkin, centred up to 560px, slightly askew; everything happens on it.
+*/
+:root{color-scheme:light;--hand:'Patrick Hand',cursive;--hw:400;--hs:.84;
+--paper:light-dark(#ffffff,#1b1b1a);
+--ink:light-dark(#141414,#efede6);--pen:light-dark(#141414,#efede6);--red:light-dark(#cf3a2c,#ff7a6b);
+--mute:light-dark(#6b6b6b,#a3a19a);--good:light-dark(#16865a,#38c98a);--hl:light-dark(#ffe24a,#8a7a12);--slip:light-dark(#ffffff,#242423)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='225' elevation='70'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.35' intercept='.68'/%3E%3CfeFuncG type='linear' slope='.35' intercept='.68'/%3E%3CfeFuncB type='linear' slope='.35' intercept='.68'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E") center/900px;opacity:.55;mix-blend-mode:multiply}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px max(4vw,14px) 48px}
+.napkin{position:relative}
+header{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.logo{font:var(--hw) calc(44px*var(--hs))/.9 var(--hand);color:var(--pen);letter-spacing:.01em}
+.logo svg{display:block;width:150px;height:12px;margin-top:2px}
+.hint{font:var(--hw) calc(20px*var(--hs))/1.1 var(--hand);color:var(--mute);text-align:right;max-width:12em}
+h1{font:var(--hw) calc(40px*var(--hs))/1 var(--hand);margin:0 0 10px;text-wrap:balance;color:var(--ink)}
+p{margin:0 0 12px}
+.muted{color:var(--mute)}.small{font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:var(--hw) calc(24px*var(--hs))/1 var(--hand);
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:2px 3px 0 var(--ink);transition:transform .1s}
+.btn:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.wide{width:100%}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+[hidden]{display:none!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.seg button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;font:var(--hw) calc(20px*var(--hs)) var(--hand);border-radius:20px 6px 18px 6px/6px 18px 6px 20px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rules{margin:10px 0;padding-left:1.2em}.rules li{margin:4px 0}
+.measure{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.measure b{font:var(--hw) calc(clamp(40px,11vw,56px)*var(--hs))/1 var(--hand);color:var(--pen)}
+.measure span{font:var(--hw) calc(24px*var(--hs)) var(--hand);white-space:nowrap}
+.timer{height:10px;border:2px solid var(--ink);border-radius:10px 3px 10px 3px;overflow:hidden;margin:8px 0 6px}
+.timer i{display:block;height:100%;background:var(--pen);transform-origin:left}
+.timer.low i{background:var(--red)}
+.tip{font:var(--hw) calc(20px*var(--hs))/1.2 var(--hand);color:var(--mute);margin:0 2px 8px;min-height:24px}
+.end-lab{font:var(--hw) calc(20px*var(--hs))/1 var(--hand);margin:0 0 6px 54px;color:var(--ink)}
+.ladder{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 10px}
+.nums,.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.nums li{display:grid;place-items:center;height:62px;font:var(--hw) calc(30px*var(--hs)) var(--hand);color:var(--pen)}
+.nums li span{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--pen);border-radius:50% 45% 52% 48%/48% 52% 45% 50%}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;height:62px;width:100%;text-align:left;padding:0 14px;
+ border:2px solid var(--ink);background:var(--slip);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:2px 3px 0 rgba(0,0,0,.12);
+ transition:background .25s,border-color .25s,color .25s}
+.card .it{font:600 16px/1.15 Inter,sans-serif;overflow:hidden}
+.card .it small{display:block;font:400 13px Inter,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .val{font:var(--hw) calc(22px*var(--hs))/1 var(--hand);white-space:nowrap;text-align:right;opacity:0;transition:opacity .4s;color:var(--pen)}
+.card .val small{display:block;font:var(--hw) calc(16px*var(--hs)) var(--hand);color:var(--mute)}
+.shown .card .val{opacity:1}
+.list .card{touch-action:none;user-select:none;-webkit-user-select:none}
+.card.drag{z-index:5;transition:none;box-shadow:4px 8px 0 rgba(0,0,0,.18);cursor:grabbing}
+.card.sel{border-width:3px;box-shadow:3px 4px 0 var(--ink);transform:translateX(6px) rotate(-.6deg)}
+.card.y{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--slip))}
+.card.h{border-color:#d4a200;background:color-mix(in srgb,var(--hl) 38%,var(--slip))}
+.card.o{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--slip))}
+.card.o .val small{color:var(--red)}.card.h .val small{color:#8a6a00}
+.lockrow{margin-top:16px}
+.list li{position:relative}
+.result{margin-top:22px;border-top:2px dashed var(--mute);padding-top:16px}
+.scoreline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.big{font:var(--hw) calc(clamp(72px,22vw,104px)*var(--hs))/.8 var(--hand);color:var(--red);transform:rotate(-4deg);padding:6px 10px;border:3px solid var(--red);border-radius:50% 46% 52% 44%/46% 52% 44% 50%}
+.grid{font-size:26px;letter-spacing:3px;line-height:1}
+.verdict{font:var(--hw) calc(28px*var(--hs))/1.05 var(--hand);margin:14px 0 4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+details{margin-top:18px;border-top:2px dashed var(--mute);padding-top:12px}
+summary{font:var(--hw) calc(26px*var(--hs)) var(--hand);cursor:pointer;min-height:34px;color:var(--pen)}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:16px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-55deg,var(--pen) 0 2px,transparent 2px 6px);border:2px solid var(--pen);border-radius:3px 8px 2px 6px}
+dl{margin:12px 0}dt{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);margin-top:12px;color:var(--pen)}dd{margin:2px 0 0}
+.take{position:relative;font:var(--hw) calc(24px*var(--hs))/1.2 var(--hand);margin:26px 0 14px;padding:16px 14px 12px;border:1.5px solid var(--ink);border-radius:255px 12px 225px 12px/12px 225px 12px 255px}
+.take::before{content:"Takeaway";position:absolute;top:-13px;left:14px;padding:0 8px;background:var(--paper);font:var(--hw) calc(19px*var(--hs))/1.3 var(--hand);color:var(--mute)}
+textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);border-radius:8px;padding:10px;background:var(--slip);color:var(--ink);margin-top:10px}
+@media(max-width:380px){.ladder{grid-template-columns:36px minmax(0,1fr)}.end-lab{margin-left:46px}.card{padding:0 10px}.card .it{font-size:15px}.nums li span{width:34px;height:34px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="napkin">
+  <header>
+    <div class="logo">Napkin Math<svg viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8 C 40 2, 80 11, 147 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="hint" id="hdr">daily</div>
+  </header>
+
+  <section id="start">
+    <h1>One measure. Five things. We did the napkin math.</h1>
+    <ul class="rules">
+      <li>Drag to reorder, or tap two to swap. Most at the top, least at the bottom.</li>
+      <li>You have 42 seconds - no time to look anything up.</li>
+      <li>2 points for each item in its exact spot, 1 point if it's one spot off.</li>
+    </ul>
+    <p class="small muted" id="days" style="margin:0 0 14px"></p>
+    <button class="btn wide" id="go">Play</button>
+    <p class="small muted" style="margin:12px 0 0">Crowd numbers are simulated sample data.</p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="measure"><b id="mName"></b><span id="secs">42s</span></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <p class="tip" id="tip">Drag to reorder, or tap two to swap.</p>
+    <p class="end-lab" id="lo"></p>
+    <div class="ladder" id="ladder">
+      <ol class="nums" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li><li><span>5</span></li></ol>
+      <ul class="list" id="list"></ul>
+    </div>
+    <p class="end-lab" id="hi" style="margin-top:6px"></p>
+    <div class="lockrow" id="lockrow"><button class="btn wide" id="lock">Lock it in</button></div>
+
+    <div class="result" id="result" hidden>
+      <div class="scoreline"><div class="big" id="score"></div><div><div class="grid" id="grid"></div><div class="small muted" style="margin-top:6px" id="brk"></div></div></div>
+      <p class="verdict" id="verdict"></p>
+      <p class="small muted" id="crowd"></p>
+      <div class="acts">
+        <button class="btn" id="copy">Copy result</button>
+        <button class="btn ghost" id="other">Next measure</button>
+      </div>
+      <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
+      <details>
+        <summary>Show me the (napkin) math!</summary>
+        <div id="ruler" style="margin-top:10px"></div>
+        <p class="small muted" id="scaleNote" style="margin:4px 0 0"></p>
+        <dl id="notes"></dl>
+        <p class="take" id="take"></p>
+        <p class="small muted" id="src"></p>
+      </details>
+    </div>
+  </section>
+</div></div>
+
+<script>
+{
+const ARTIFACT="https://claude.ai/artifact/XQiLwTyUs4mWDgcEBUPjZ3";
+// share link = wherever the game is hosted; falls back to the Claude preview link
+const LINK=/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol==='file:'?ARTIFACT:location.origin+location.pathname.replace(/index\.html?$/,'').replace(/([^/])$/,'$1/');
+// works at /napkin-math, /napkin-math/ or /napkin-math/index.html
+const BASE=/\/$|\.html?$/.test(location.pathname)?'':(location.pathname.split('/').pop()+'/');
+const LAUNCH='2026-11-26';
+const dayNum=p=>Math.round((new Date(p.date+'T12:00:00')-new Date(LAUNCH+'T12:00:00'))/864e5)+1;
+const tag=p=>dayNum(p)>=1&&p.date<=new Date().toLocaleDateString('en-CA')?'#'+dayNum(p):'Bonus';
+let played=new Set();
+let P=[];
+// puzzles live in puzzles.json; this turns an authored day into what the game needs
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function adapt(j){
+  const items=j.items.map(x=>({l:x.name,s:x.detail||'',v:+x.value,t:x.display,n:x.note||''}));
+  const vals=items.map(i=>i.v),r=rng(j.date+j.measure);
+  const scale=j.scale||(Math.max(...vals)/Math.min(...vals)>20?'log':'linear');
+  const tr=items.map((_,k)=>k).sort((a,b)=>items[b].v-items[a].v);
+  let order=tr.slice();
+  for(let t=0;t<300;t++){order=tr.slice().sort(()=>r()-.5);if(order.every((id,k)=>tr[k]!==id))break}
+  // simulated crowd until the backend exists: average rank (1 = least) with seeded noise
+  tr.forEach((id,k)=>{items[id].c=Math.min(5,Math.max(1,(5-k)+(r()-.5)*2.4))});
+  return {next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,exact:5+Math.floor(r()*14),items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
+}
+const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const $=id=>document.getElementById(id),T=42000,N=5;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let d=0,order=[],sel=null,raf=0,t0=0,locked=true,res=[],pts=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const show=id=>['start','game'].forEach(s=>$(s).hidden=s!==id);
+const truth=p=>p.items.map((_,k)=>k).sort((a,b)=>p.items[b].v-p.items[a].v);
+const cardEl=id=>$('list').querySelector(`[data-id="${id}"]`);
+const shake=(el,amp=6,ms=420)=>RM?null:el.animate([{transform:'translateX(0)'},{transform:`translateX(-${amp}px) rotate(-1deg)`},{transform:`translateX(${amp}px) rotate(1deg)`},{transform:`translateX(-${amp/2}px)`},{transform:'translateX(0)'}],{duration:ms,easing:'ease-in-out'});
+const pop=el=>RM?null:el.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.3,1.6,.5,1)'});
+
+// haptics were tried and removed (unreliable on iPhone web); calls kept as no-ops
+const buzz=()=>{};
+function days(){const p=P[d];$('days').textContent=p?`${tag(p)==='Bonus'?'Bonus round':'Today, '+tag(p)} · ${p.m}`:''}
+function build(){
+  const p=P[d];
+  $('list').innerHTML=order.map(id=>{const it=p.items[id];return `<li><button class="card" data-id="${id}"><span class="it">${esc(it.l)}<small>${esc(it.s)}</small></span><span class="val">${esc(it.t)}<small></small></span></button></li>`}).join('');
+}
+// FLIP: record positions, run change, animate from old to new
+function flip(change,{dur=320,stagger=0,ease='cubic-bezier(.2,.8,.2,1)'}={}){
+  const before=new Map([...$('list').querySelectorAll('.card')].map(e=>[e.dataset.id,e.getBoundingClientRect().top]));
+  change();
+  const anims=[];let k=0;
+  $('list').querySelectorAll('.card:not(.drag)').forEach(e=>{
+    const dy=before.get(e.dataset.id)-e.getBoundingClientRect().top;
+    if(dy&&!RM){anims.push(e.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:dur,delay:stagger*k++,easing:ease,fill:'backwards'}).finished)}
+  });
+  return Promise.all(anims);
+}
+function reorderDom(){const ul=$('list');order.forEach(id=>ul.appendChild(cardEl(id).parentElement))}
+function start(){
+  const p=P[d];order=[...p.order];sel=null;locked=false;
+  $('mName').textContent=p.m;$('lo').textContent='↑ '+p.hi;$('hi').textContent='↓ '+p.lo;
+  played.add(d);
+  $('hdr').textContent=`${tag(p)} · rank by ${p.m.toLowerCase()}`;
+  $('ladder').classList.remove('shown');$('result').hidden=true;$('lockrow').hidden=false;$('timer').hidden=false;$('secs').hidden=false;
+  $('tip').textContent='Drag to reorder, or tap two to swap.';
+  show('game');build();window.scrollTo(0,0);t0=performance.now();tick();
+}
+function tick(){
+  const left=Math.max(0,T-(performance.now()-t0));
+  $('tbar').style.transform=`scaleX(${left/T})`;$('secs').textContent=Math.ceil(left/1000)+'s';
+  $('timer').classList.toggle('low',left<10000);
+  if(left<=0){lock(true);return}
+  raf=requestAnimationFrame(tick);
+}
+function tap(id){
+  if(locked)return;
+  if(sel===null){sel=id;buzz(8);cardEl(id).classList.add('sel');$('tip').textContent='Now tap the one to swap with.';return}
+  const a=sel;sel=null;cardEl(a).classList.remove('sel');$('tip').textContent='Drag to reorder, or tap two to swap.';
+  if(a===id)return;
+  buzz(15);
+  const i=order.indexOf(a),j=order.indexOf(id);[order[i],order[j]]=[order[j],order[i]];
+  flip(reorderDom,{dur:300});
+}
+async function lock(timeout){
+  if(locked)return;locked=true;cancelAnimationFrame(raf);
+  if(sel!==null){cardEl(sel).classList.remove('sel');sel=null}
+  const p=P[d],tr=truth(p),mine=[...order];
+  // score: 2 pts exact spot, 1 pt one spot off
+  res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});
+  pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0);
+  $('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
+  $('tip').textContent=timeout?'Time’s up! Checking…':'Checking…';
+  const cards=[...$('list').querySelectorAll('.card')];
+  // 1. build-up: everyone trembles
+  cards.forEach((c,k)=>setTimeout(()=>{shake(c,4,600);buzz(6)},RM?0:k*80));
+  await wait(1050);
+  // 2. walk down the ladder; correct ones lock green
+  for(let k=0;k<N;k++){
+    const c=cardEl(mine[k]);
+    if(res[k]==='y'){c.classList.add('y');pop(c);buzz(35)}else{shake(c,7,340);buzz([6,40,6])}
+    await wait(520);
+  }
+  await wait(400);
+  // 3. the misplaced ones slide into their true spots
+  $('tip').textContent='Here’s the real order.';
+  order=[...tr];
+  await flip(reorderDom,{dur:950,stagger:160,ease:'cubic-bezier(.34,1.45,.5,1)'});
+  tr.forEach((id,k)=>{
+    const c=cardEl(id),yk=mine.indexOf(id),off=Math.abs(yk-k);
+    if(off){c.classList.add(off===1?'h':'o');shake(c,5,380);buzz(off===1?14:8);c.querySelector('.val small').textContent='you: #'+(yk+1)}
+    else c.querySelector('.val small').textContent='nailed it';
+  });
+  $('ladder').classList.add('shown');
+  await wait(750);
+  results(p,tr);
+}
+const sq={y:'🟩',h:'🟨',o:'⬜'};
+const gridTxt=()=>res.map(r=>sq[r]).join('');
+function results(p,tr){
+  $('score').textContent=`${pts}/10`;$('grid').textContent=gridTxt();
+  const E=res.filter(r=>r==='y').length,H=res.filter(r=>r==='h').length;$('brk').textContent=`${E} exact (2 pts each) · ${H} one off (1 pt each)`;
+  $('verdict').textContent=pts===10?'Perfect. Frame this napkin.':pts>=7?'So close. Nice work.':pts>=4?'Close-ish. The trap got you.':'Rough one. Tomorrow’s a fresh napkin.';
+  const mis=tr.map((id,k)=>({id,gap:Math.abs((N+1-p.items[id].c)-(k+1))})).sort((a,b)=>b.gap-a.gap)[0];
+  $('crowd').textContent=`${p.exact}% of players got the exact order. Most misplaced: ${p.items[mis.id].l}.`;
+  const vals=p.items.map(i=>i.v),mx=Math.max(...vals),mn=Math.min(...vals);
+  const w=v=>p.scale==='log'?(8+92*(Math.log10(v)-Math.log10(mn))/(Math.log10(mx)-Math.log10(mn))):(100*v/mx);
+  $('ruler').innerHTML=tr.map(id=>{const it=p.items[id];return `<div class="row"><span>${esc(it.l)}</span><div class="bar"><i style="width:${w(it.v).toFixed(1)}%"></i></div></div>`}).join('');
+  $('scaleNote').textContent=p.scale==='log'?`Log scale - the biggest is ${Math.round(mx/mn).toLocaleString()}× the smallest.`:'Bars are to scale.';
+  $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
+  $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
+  $('shareTxt').hidden=true;$('copy').textContent='Copy result';
+  $('result').hidden=false;
+  buzz(pts===10?[60,70,60,70,160]:pts>=7?[40,60,80]:pts>=4?[30,60,30]:[20]);
+  if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
+  setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
+}
+$('go').addEventListener('click',start);
+$('list').addEventListener('click',e=>{if(noClick){noClick=false;return}const b=e.target.closest('[data-id]');if(b)tap(+b.dataset.id)});
+// drag to reorder (pointer events: mouse + touch)
+let drag=null,noClick=false;
+$('list').addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.card');if(!el||locked||e.button>0)return;
+  drag={el,id:+el.dataset.id,y0:e.clientY,on:false,pid:e.pointerId};
+});
+$('list').addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pid)return;
+  const dy=e.clientY-drag.y0;
+  if(!drag.on){if(Math.abs(dy)<7)return;drag.on=true;try{drag.el.setPointerCapture(drag.pid)}catch(_){}
+    if(sel!==null){cardEl(sel).classList.remove('sel');sel=null;$('tip').textContent='Drag to reorder, or tap two to swap.'}
+    drag.el.classList.add('drag');buzz(10)}
+  e.preventDefault();
+  const lis=[...$('list').children],i=order.indexOf(drag.id);
+  const step=lis.length>1?lis[1].getBoundingClientRect().top-lis[0].getBoundingClientRect().top:70;
+  const j=Math.max(0,Math.min(N-1,i+Math.round(dy/step)));
+  if(j!==i){
+    const before=drag.el.getBoundingClientRect().top-(parseFloat(drag.el.dataset.ty)||0);
+    order.splice(i,1);order.splice(j,0,drag.id);buzz(7);
+    flip(reorderDom,{dur:220});
+    const after=drag.el.getBoundingClientRect().top-(parseFloat(drag.el.dataset.ty)||0);
+    drag.y0+=after-before;
+  }
+  const ty=e.clientY-drag.y0;drag.el.dataset.ty=ty;drag.el.style.transform=`translateY(${ty}px) scale(1.03)`;
+},{passive:false});
+function endDrag(e){
+  if(!drag||(e&&e.pointerId!==drag.pid))return;
+  const d=drag;drag=null;if(!d.on)return;
+  noClick=true;setTimeout(()=>noClick=false,350);buzz(12);
+  const ty=parseFloat(d.el.dataset.ty)||0;d.el.style.transform='';d.el.dataset.ty=0;d.el.classList.remove('drag');
+  if(!RM)d.el.animate([{transform:`translateY(${ty}px) scale(1.03)`},{transform:'none'}],{duration:200,easing:'ease-out'});
+}
+$('list').addEventListener('pointerup',endDrag);$('list').addEventListener('pointercancel',endDrag);
+$('lock').addEventListener('click',()=>lock(false));
+$('other').addEventListener('click',()=>{
+  const nx=P[d].next?P.findIndex(q=>q.date===P[d].next):-1;
+  if(nx>=0&&!played.has(nx)){d=nx;days();start();return}
+  let pool=P.map((_,k)=>k).filter(k=>!played.has(k));
+  if(!pool.length){played=new Set([d]);pool=P.map((_,k)=>k).filter(k=>k!==d)}
+  d=pool[Math.floor(Math.random()*pool.length)];days();start();
+});
+$('copy').addEventListener('click',async()=>{
+  const t=`Napkin Math ${tag(P[d])} · ${P[d].m}\n${gridTxt()}  ${pts}/10\nCan you beat it? ${LINK}`;
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!'}
+  catch(e){const a=$('shareTxt');a.value=t;a.hidden=false;a.select();$('copy').textContent='Copy the text below'}
+});
+$('go').disabled=true;
+const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+(BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json')).then(list=>{
+  P=list.slice().sort((a,b)=>a.date<b.date?-1:1).map(adapt);
+  const today=new Date().toLocaleDateString('en-CA');
+  let k=P.findIndex(p=>p.date===today);if(k<0){k=-1;P.forEach((p,i)=>{if(p.date<=today)k=i});if(k<0)k=0}
+  d=k;days();$('go').disabled=false;
+}).catch(e=>{$('days').textContent='Could not load puzzles.json';});
+}
+</script>
+</body>
+</html>
