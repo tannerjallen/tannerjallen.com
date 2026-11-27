@@ -225,7 +225,7 @@ function adapt(j){
   for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   // simulated crowd until the backend exists: average rank (1 = least) with seeded noise
   tr.forEach((id,k)=>{items[id].c=Math.min(5,Math.max(1,(5-k)+(r()-.5)*2.4))});
-  return {next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,exact:5+Math.floor(r()*14),items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
+  return {draft:!!j._draft,next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,exact:5+Math.floor(r()*14),items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
 }
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const $=id=>document.getElementById(id),T=60000,N=5;
@@ -269,7 +269,7 @@ function showDone(){
 function testPanel(){
   const sel=$('tsel'),rt=realToday();
   const kind=p=>p.date<LAUNCH?'bonus-only':p.date===rt?'today':p.date>rt?'upcoming':'past';
-  sel.innerHTML=P.map((p,k)=>`<option value="${k}">${p.date} · ${esc(p.m)} (${kind(p)}${p.date>=LAUNCH?', #'+dayNum(p):''})</option>`).join('');
+  sel.innerHTML=P.map((p,k)=>`<option value="${k}">${p.date} · ${esc(p.m)} (${p.draft?'DRAFT, ':''}${kind(p)}${p.date>=LAUNCH?', #'+dayNum(p):''})</option>`).join('');
   const pick=()=>{
     d=+sel.value;const p=P[d];
     todayOverride=p.date>=LAUNCH?p.date:null; // bonus-only days play as a bonus round on the real date
@@ -446,7 +446,10 @@ $('copy').addEventListener('click',async()=>{
 });
 $('go').disabled=true;
 const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-(BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json')).then(list=>{
+(BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json'))
+// test mode also loads drafts.json (never deployed) so candidate days can be playtested
+.then(list=>!TEST?list:getP('drafts.json').then(dr=>list.concat((Array.isArray(dr)?dr:[dr]).map(x=>({...x,_draft:true}))),()=>list))
+.then(list=>{
   P=list.slice().sort((a,b)=>a.date<b.date?-1:1).map(adapt);
   const today=realToday();
   let k=P.findIndex(p=>p.date===today);if(k<0){k=-1;P.forEach((p,i)=>{if(p.date<=today)k=i});if(k<0)k=0}
