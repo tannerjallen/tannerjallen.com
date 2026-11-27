@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Napkin Math - daily</title>
-<meta name="description" content="One measure. Five things. Rank them most to least in 42 seconds. A new napkin every day.">
+<meta name="description" content="One measure. Five things. Rank them most to least in 60 seconds. A new napkin every day.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://tannerjallen.com/napkin-math/">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="Napkin Math">
 <meta property="og:url" content="https://tannerjallen.com/napkin-math/">
 <meta property="og:title" content="Napkin Math - a daily ranking game">
-<meta property="og:description" content="One measure. Five things. Rank them most to least in 42 seconds. Can you beat it?">
+<meta property="og:description" content="One measure. Five things. Rank them most to least in 60 seconds. Can you beat it?">
 <meta property="og:image" content="https://tannerjallen.com/napkin-math/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Napkin Math: five hand-drawn cards ranked by weight, with a red-pen score of 8/10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Napkin Math - a daily ranking game">
-<meta name="twitter:description" content="One measure. Five things. Rank them most to least in 42 seconds. Can you beat it?">
+<meta name="twitter:description" content="One measure. Five things. Rank them most to least in 60 seconds. Can you beat it?">
 <meta name="twitter:image" content="https://tannerjallen.com/napkin-math/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
     <h1>One measure. Five things. We did the napkin math.</h1>
     <ul class="rules">
       <li>Drag to reorder, or tap two to swap. Most at the top, least at the bottom.</li>
-      <li>You have 42 seconds - no time to look anything up.</li>
+      <li>You have 60 seconds - no time to look anything up.</li>
       <li>2 points for each item in its exact spot, 1 point if it's one spot off.</li>
     </ul>
     <p class="small muted" id="days" style="margin:0 0 14px"></p>
@@ -148,7 +148,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
   </section>
 
   <section id="game" hidden>
-    <div class="measure"><b id="mName"></b><span id="secs">42s</span></div>
+    <div class="measure"><b id="mName"></b><span id="secs">60s</span></div>
     <div class="timer" id="timer"><i id="tbar"></i></div>
     <p class="tip" id="tip">Drag to reorder, or tap two to swap.</p>
     <p class="end-lab" id="lo"></p>
@@ -226,7 +226,7 @@ function adapt(j){
   return {next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,exact:5+Math.floor(r()*14),items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
 }
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
-const $=id=>document.getElementById(id),T=42000,N=5;
+const $=id=>document.getElementById(id),T=60000,N=5;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let d=0,order=[],sel=null,raf=0,t0=0,locked=true,res=[],pts=0,crowdP=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
