@@ -59,6 +59,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.wide{width:100%}
 :focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 [hidden]{display:none!important}
+.testbar{margin:0 0 14px;padding:10px 12px;border:2px dashed var(--red);border-radius:8px;font-size:14px}
+.testbar p{margin:0 0 8px;color:var(--red)}.testbar label{display:block;margin:6px 0}
+.testbar select{font:inherit;max-width:100%;margin-top:4px;padding:6px;border:1.5px solid var(--ink);border-radius:6px;background:var(--slip);color:var(--ink)}
+.testbar ol{margin:8px 0 0;padding-left:1.4em}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
 .seg button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;font:var(--hw) calc(20px*var(--hs)) var(--hand);border-radius:20px 6px 18px 6px/6px 18px 6px 20px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -132,6 +136,12 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <li>2 points for each item in its exact spot, 1 point if it's one spot off.</li>
     </ul>
     <p class="small muted" id="days" style="margin:0 0 14px"></p>
+    <div class="testbar" id="testbar" hidden>
+      <p><b>Test mode</b> - local only. Plays aren't saved.</p>
+      <label>Play as if today is <select id="tsel"></select></label>
+      <label class="tchk"><input type="checkbox" id="tans"> Show the answer</label>
+      <ol id="tanswer" hidden></ol>
+    </div>
     <button class="btn wide" id="go">Play</button>
     <p class="small muted" style="margin:12px 0 0">Crowd numbers are sample data until enough people have played.</p>
   </section>
@@ -174,7 +184,10 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
 {
 const ARTIFACT="https://claude.ai/artifact/XQiLwTyUs4mWDgcEBUPjZ3";
 // share link = wherever the game is hosted; falls back to the Claude preview link
-const LINK=/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol==='file:'?ARTIFACT:location.origin+location.pathname.replace(/index\.html?$/,'').replace(/([^/])$/,'$1/');
+const LIVE='https://tannerjallen.com/napkin-math/';
+// test mode: running on this computer (tools/playtest.sh). Lets you play any date and never saves plays.
+const TEST=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==='file:';
+const LINK=TEST?LIVE:/claude|anthropic/.test(location.hostname)?ARTIFACT:location.origin+location.pathname.replace(/index\.html?$/,'').replace(/([^/])$/,'$1/');
 // works at /napkin-math, /napkin-math/ or /napkin-math/index.html
 const BASE=/\/$|\.html?$/.test(location.pathname)?'':(location.pathname.split('/').pop()+'/');
 const LAUNCH='2026-11-26';
@@ -184,14 +197,17 @@ const SB_URL='https://pkyebdxkphepndheonlr.supabase.co',SB_KEY='sb_publishable_P
 const MIN_CROWD=20; // real crowd stats show once a day has this many first plays
 const PID=(()=>{try{let v=localStorage.getItem('nm_pid');if(!v){v=crypto.randomUUID();localStorage.setItem('nm_pid',v)}return v}catch(e){try{return crypto.randomUUID()}catch(_){return null}}})();
 function sb(path,body){
-  if(!SB_URL||!SB_KEY||!PID)return Promise.reject(new Error('no backend'));
+  if(TEST||!SB_URL||!SB_KEY||!PID)return Promise.reject(new Error('no backend'));
   const h={apikey:SB_KEY,'Content-Type':'application/json'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
   const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
   return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/'+path,{method:'POST',headers:{...h,Prefer:'return=minimal'},body:JSON.stringify(body),signal:ac.signal})
     .then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()});
 }
 const dayNum=p=>Math.round((new Date(p.date+'T12:00:00')-new Date(LAUNCH+'T12:00:00'))/864e5)+1;
-const tag=p=>dayNum(p)>=1&&p.date<=new Date().toLocaleDateString('en-CA')?'#'+dayNum(p):'Bonus';
+let todayOverride=null;
+const realToday=()=>new Date().toLocaleDateString('en-CA');
+const today=()=>todayOverride||realToday();
+const tag=p=>dayNum(p)>=1&&p.date<=today()?'#'+dayNum(p):'Bonus';
 let played=new Set();
 let P=[];
 // puzzles live in puzzles.json; this turns an authored day into what the game needs
@@ -231,6 +247,19 @@ function buzz(p){
     if(canVib){navigator.vibrate(seq);return}
     if(swLab){let t=0;seq.forEach((ms,i)=>{if(i%2===0)setTimeout(()=>{try{swLab.click()}catch(e){}},t);t+=ms})}
   }catch(e){}
+}
+function testPanel(){
+  const sel=$('tsel'),rt=realToday();
+  const kind=p=>p.date<LAUNCH?'bonus-only':p.date===rt?'today':p.date>rt?'upcoming':'past';
+  sel.innerHTML=P.map((p,k)=>`<option value="${k}">${p.date} · ${esc(p.m)} (${kind(p)}${p.date>=LAUNCH?', #'+dayNum(p):''})</option>`).join('');
+  const pick=()=>{
+    d=+sel.value;const p=P[d];
+    todayOverride=p.date>=LAUNCH?p.date:null; // bonus-only days play as a bonus round on the real date
+    played=new Set();days();
+    $('tanswer').innerHTML=truth(p).map(id=>`<li>${esc(p.items[id].l)} - ${esc(p.items[id].t)}</li>`).join('');
+  };
+  sel.value=d;sel.onchange=pick;$('tans').onchange=()=>$('tanswer').hidden=!$('tans').checked;
+  $('testbar').hidden=false;pick();
 }
 function days(){const p=P[d];$('days').textContent=p?`${tag(p)==='Bonus'?'Bonus round':'Today, '+tag(p)} · ${p.m}`:''}
 function build(){
@@ -405,9 +434,10 @@ $('go').disabled=true;
 const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 (BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json')).then(list=>{
   P=list.slice().sort((a,b)=>a.date<b.date?-1:1).map(adapt);
-  const today=new Date().toLocaleDateString('en-CA');
+  const today=realToday();
   let k=P.findIndex(p=>p.date===today);if(k<0){k=-1;P.forEach((p,i)=>{if(p.date<=today)k=i});if(k<0)k=0}
   d=k;days();$('go').disabled=false;
+  if(TEST)testPanel();
 }).catch(e=>{$('days').textContent='Could not load puzzles.json';});
 }
 </script>
