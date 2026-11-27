@@ -98,6 +98,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .grid{font-size:26px;letter-spacing:3px;line-height:1}
 .verdict{font:var(--hw) calc(28px*var(--hs))/1.05 var(--hand);margin:14px 0 4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.acts #copy{flex:1 1 100%}
+.cd{display:flex;flex-direction:column;justify-content:center;line-height:1.05;margin-left:4px}
+.cd small{font:var(--hw) calc(19px*var(--hs)) var(--hand);color:var(--mute)}
+.cd b{font:var(--hw) calc(28px*var(--hs)) var(--hand);color:var(--ink);min-width:4.4em;font-variant-numeric:tabular-nums}
+.cd a{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);color:var(--red)}
 details{margin-top:18px;border-top:2px dashed var(--mute);padding-top:12px}
 summary{font:var(--hw) calc(26px*var(--hs)) var(--hand);cursor:pointer;min-height:34px;color:var(--pen)}
 .row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14px}
@@ -149,6 +154,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <div class="acts">
         <button class="btn" id="copy">Copy result</button>
         <button class="btn ghost" id="other">Anotha’ One</button>
+        <div class="cd" id="cd"></div>
       </div>
       <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
       <p class="take" id="take"></p>
@@ -231,6 +237,7 @@ function flip(change,{dur=320,stagger=0,ease='cubic-bezier(.2,.8,.2,1)'}={}){
 }
 function reorderDom(){const ul=$('list');order.forEach(id=>ul.appendChild(cardEl(id).parentElement))}
 function start(){
+  clearInterval(cdTimer);
   const p=P[d];order=[...p.order];sel=null;locked=false;
   $('mName').textContent=p.m;$('lo').textContent='↑ '+p.hi;$('hi').textContent='↓ '+p.lo;
   played.add(d);
@@ -288,6 +295,19 @@ async function lock(timeout){
   await wait(750);
   results(p,tr);
 }
+// countdown to the next daily puzzle (player's local midnight)
+let cdTimer=0;
+function countdown(){
+  clearInterval(cdTimer);
+  $('cd').innerHTML='<small>Tomorrow’s napkin in</small><b id="cdT"></b>';
+  const pad=x=>String(x).padStart(2,'0');
+  const tickCd=()=>{
+    const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.floor((m-n)/1000);
+    if(s<=0){clearInterval(cdTimer);$('cd').innerHTML='<a href="">Fresh napkin ready - tap to play</a>';return}
+    $('cdT').textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
+  };
+  tickCd();cdTimer=setInterval(tickCd,1000);
+}
 const sq={y:'🟩',h:'🟨',o:'⬜'};
 const gridTxt=()=>res.map(r=>sq[r]).join('');
 function results(p,tr){
@@ -303,7 +323,7 @@ function results(p,tr){
   $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
   $('shareTxt').hidden=true;$('copy').textContent='Copy result';
-  $('result').hidden=false;
+  $('result').hidden=false;countdown();
   buzz(pts===10?[60,70,60,70,160]:pts>=7?[40,60,80]:pts>=4?[30,60,30]:[20]);
   if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
   setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
