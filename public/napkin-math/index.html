@@ -133,7 +133,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
     </ul>
     <p class="small muted" id="days" style="margin:0 0 14px"></p>
     <button class="btn wide" id="go">Play</button>
-    <p class="small muted" style="margin:12px 0 0">Crowd numbers are simulated sample data.</p>
+    <p class="small muted" style="margin:12px 0 0">Crowd numbers are sample data until enough people have played.</p>
   </section>
 
   <section id="game" hidden>
@@ -178,6 +178,18 @@ const LINK=/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname)||lo
 // works at /napkin-math, /napkin-math/ or /napkin-math/index.html
 const BASE=/\/$|\.html?$/.test(location.pathname)?'':(location.pathname.split('/').pop()+'/');
 const LAUNCH='2026-11-26';
+// Supabase (public URL + anon/publishable key - safe in the page; the database only lets this key add plays and read crowd stats).
+// Leave blank to run without a backend: plays aren't saved and crowd numbers stay simulated.
+const SB_URL='https://pkyebdxkphepndheonlr.supabase.co',SB_KEY='sb_publishable_PZATTl5kAtGX2S25Q6jNWQ_OfeCbDhs';
+const MIN_CROWD=20; // real crowd stats show once a day has this many first plays
+const PID=(()=>{try{let v=localStorage.getItem('nm_pid');if(!v){v=crypto.randomUUID();localStorage.setItem('nm_pid',v)}return v}catch(e){try{return crypto.randomUUID()}catch(_){return null}}})();
+function sb(path,body){
+  if(!SB_URL||!SB_KEY||!PID)return Promise.reject(new Error('no backend'));
+  const h={apikey:SB_KEY,'Content-Type':'application/json'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
+  const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
+  return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/'+path,{method:'POST',headers:{...h,Prefer:'return=minimal'},body:JSON.stringify(body),signal:ac.signal})
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()});
+}
 const dayNum=p=>Math.round((new Date(p.date+'T12:00:00')-new Date(LAUNCH+'T12:00:00'))/864e5)+1;
 const tag=p=>dayNum(p)>=1&&p.date<=new Date().toLocaleDateString('en-CA')?'#'+dayNum(p):'Bonus';
 let played=new Set();
@@ -199,7 +211,7 @@ function adapt(j){
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const $=id=>document.getElementById(id),T=42000,N=5;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let d=0,order=[],sel=null,raf=0,t0=0,locked=true,res=[],pts=0;
+let d=0,order=[],sel=null,raf=0,t0=0,locked=true,res=[],pts=0,crowdP=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 const show=id=>['start','game'].forEach(s=>$(s).hidden=s!==id);
@@ -267,9 +279,13 @@ async function lock(timeout){
   if(locked)return;locked=true;cancelAnimationFrame(raf);
   if(sel!==null){cardEl(sel).classList.remove('sel');sel=null}
   const p=P[d],tr=truth(p),mine=[...order];
+  const taken=Math.min(T,Math.round(performance.now()-t0));
   // score: 2 pts exact spot, 1 pt one spot off
   res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});
   pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0);
+  // save the play, then fetch crowd stats (which include it); never blocks the game
+  crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_ms:taken,player_id:PID,is_daily:tag(p)!=='Bonus'})
+    .then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
   $('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
   $('tip').textContent=timeout?'Time’s up! Checking…':'Checking…';
   const cards=[...$('list').querySelectorAll('.card')];
@@ -315,8 +331,16 @@ function results(p,tr){
   $('score').textContent=`${pts}/10`;$('grid').textContent=gridTxt();
   const E=res.filter(r=>r==='y').length,H=res.filter(r=>r==='h').length;$('brk').textContent=`${E} exact (2 pts each) · ${H} one off (1 pt each)`;
   $('verdict').textContent=pts===10?'Perfect. Frame this napkin.':pts>=7?'So close. Nice work.':pts>=4?'Close-ish. The trap got you.':'Rough one. Tomorrow’s a fresh napkin.';
+  // crowd line: simulated sample until the day has MIN_CROWD real first plays
   const mis=tr.map((id,k)=>({id,gap:Math.abs((N+1-p.items[id].c)-(k+1))})).sort((a,b)=>b.gap-a.gap)[0];
-  $('crowd').textContent=`${p.exact}% of players got the exact order. Most misplaced: ${p.items[mis.id].l}.`;
+  $('crowd').textContent=`Sample numbers: ${p.exact}% got the exact order. Most misplaced: ${p.items[mis.id].l}.`;
+  const mineP=crowdP;
+  if(mineP)mineP.then(st=>{
+    if(!st||st.plays<MIN_CROWD||mineP!==crowdP)return;
+    const pct=Math.round(100*st.perfect/st.plays),ap=st.avg_pos||{};
+    const worst=tr.map((id,k)=>({id,gap:ap[id]==null?-1:Math.abs(ap[id]-(k+1))})).sort((a,b)=>b.gap-a.gap)[0];
+    $('crowd').textContent=`${pct}% of ${st.plays.toLocaleString()} players got the exact order. Most misplaced: ${p.items[worst.id].l}.`;
+  });
   const vals=p.items.map(i=>i.v),mx=Math.max(...vals),mn=Math.min(...vals);
   const w=v=>p.scale==='log'?(8+92*(Math.log10(v)-Math.log10(mn))/(Math.log10(mx)-Math.log10(mn))):(100*v/mx);
   $('ruler').innerHTML=tr.map(id=>{const it=p.items[id];return `<div class="row"><span>${esc(it.l)}</span><div class="bar"><i style="width:${w(it.v).toFixed(1)}%"></i></div></div>`}).join('');
