@@ -142,9 +142,9 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <label>Play as if today is <select id="tsel"></select></label>
       <label class="tchk"><input type="checkbox" id="tans"> Show the answer</label>
       <ol id="tanswer" hidden></ol>
+      <button type="button" id="tforget" style="margin-top:8px;font-size:13px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--slip)">Forget my finished days</button>
     </div>
     <button class="btn wide" id="go">Play</button>
-    <p class="small muted" style="margin:12px 0 0">Crowd numbers are sample data until enough people have played.</p>
   </section>
 
   <section id="game" hidden>
@@ -237,17 +237,32 @@ const cardEl=id=>$('list').querySelector(`[data-id="${id}"]`);
 const shake=(el,amp=6,ms=420)=>RM?null:el.animate([{transform:'translateX(0)'},{transform:`translateX(-${amp}px) rotate(-1deg)`},{transform:`translateX(${amp}px) rotate(1deg)`},{transform:`translateX(-${amp/2}px)`},{transform:'translateX(0)'}],{duration:ms,easing:'ease-in-out'});
 const pop=el=>RM?null:el.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.3,1.6,.5,1)'});
 
-// haptics: Android uses navigator.vibrate; iOS 18+ Safari buzzes when a hidden switch is toggled
-const canVib=typeof navigator.vibrate==='function';
-let swLab=null;
-if(!canVib){try{swLab=document.createElement('label');swLab.setAttribute('aria-hidden','true');swLab.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';swLab.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(swLab)}catch(e){swLab=null}}
-function buzz(p){
-  if(RM)return;
-  const seq=Array.isArray(p)?p:[p];
-  try{
-    if(canVib){navigator.vibrate(seq);return}
-    if(swLab){let t=0;seq.forEach((ms,i)=>{if(i%2===0)setTimeout(()=>{try{swLab.click()}catch(e){}},t);t+=ms})}
-  }catch(e){}
+// one daily play per browser: finished dailies are remembered, and coming back shows the result
+const loadDone=()=>{try{return JSON.parse(localStorage.getItem('nm_done'))||{}}catch(e){return {}}};
+const doneOrder=p=>{const o=tag(p)==='Bonus'?null:loadDone()[p.date];return Array.isArray(o)&&o.length===N?o:null};
+function markDone(p,mine){if(tag(p)==='Bonus')return;try{const x=loadDone();x[p.date]=mine;localStorage.setItem('nm_done',JSON.stringify(x))}catch(e){}}
+function grade(mine,tr){res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0)}
+function markCards(mine,tr,anim){
+  tr.forEach((id,k)=>{
+    const c=cardEl(id),yk=mine.indexOf(id),off=Math.abs(yk-k);
+    if(off){c.classList.add(off===1?'h':'o');if(anim)shake(c,5,380);c.querySelector('.val small').textContent='you: #'+(yk+1)}
+    else{c.classList.add('y');c.querySelector('.val small').textContent='nailed it'}
+  });
+}
+function setupRound(p){
+  $('mName').textContent=p.m;$('lo').textContent='↑ '+p.hi;$('hi').textContent='↓ '+p.lo;
+  $('hdr').textContent=`${tag(p)} · rank by ${p.m.toLowerCase()}`;
+}
+function showDone(){
+  clearInterval(cdTimer);cancelAnimationFrame(raf);
+  const p=P[d],tr=truth(p),mine=doneOrder(p);
+  if(!mine){start();return}
+  locked=true;sel=null;played.add(d);grade(mine,tr);setupRound(p);
+  order=[...tr];build();markCards(mine,tr,false);
+  $('ladder').classList.add('shown');$('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
+  $('tip').textContent='You already played today’s napkin. Here’s how you did.';
+  crowdP=sb('rpc/crowd_stats',{p_date:p.date}).catch(()=>null);
+  show('game');results(p,tr);window.scrollTo(0,0);
 }
 function testPanel(){
   const sel=$('tsel'),rt=realToday();
@@ -260,6 +275,7 @@ function testPanel(){
     $('tanswer').innerHTML=truth(p).map(id=>`<li>${esc(p.items[id].l)} - ${esc(p.items[id].t)}</li>`).join('');
   };
   sel.value=d;sel.onchange=pick;$('tans').onchange=()=>$('tanswer').hidden=!$('tans').checked;
+  $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done')}catch(e){}$('tforget').textContent='Forgotten - you can replay'};
   $('testbar').hidden=false;pick();
 }
 function days(){const p=P[d];$('days').textContent=p?`${tag(p)==='Bonus'?'Bonus round':'Today, '+tag(p)} · ${p.m}`:''}
@@ -282,9 +298,7 @@ function reorderDom(){const ul=$('list');order.forEach(id=>ul.appendChild(cardEl
 function start(){
   clearInterval(cdTimer);
   const p=P[d];order=[...p.order];sel=null;locked=false;
-  $('mName').textContent=p.m;$('lo').textContent='↑ '+p.hi;$('hi').textContent='↓ '+p.lo;
-  played.add(d);
-  $('hdr').textContent=`${tag(p)} · rank by ${p.m.toLowerCase()}`;
+  setupRound(p);played.add(d);
   $('ladder').classList.remove('shown');$('result').hidden=true;$('lockrow').hidden=false;$('timer').hidden=false;$('secs').hidden=false;
   $('tip').textContent='Drag to reorder, or tap two to swap.';
   show('game');build();window.scrollTo(0,0);t0=performance.now();tick();
@@ -298,10 +312,10 @@ function tick(){
 }
 function tap(id){
   if(locked)return;
-  if(sel===null){sel=id;buzz(8);cardEl(id).classList.add('sel');$('tip').textContent='Now tap the one to swap with.';return}
+  if(sel===null){sel=id;cardEl(id).classList.add('sel');$('tip').textContent='Now tap the one to swap with.';return}
   const a=sel;sel=null;cardEl(a).classList.remove('sel');$('tip').textContent='Drag to reorder, or tap two to swap.';
   if(a===id)return;
-  buzz(15);
+  
   const i=order.indexOf(a),j=order.indexOf(id);[order[i],order[j]]=[order[j],order[i]];
   flip(reorderDom,{dur:300});
 }
@@ -311,8 +325,7 @@ async function lock(timeout){
   const p=P[d],tr=truth(p),mine=[...order];
   const taken=Math.min(T,Math.round(performance.now()-t0));
   // score: 2 pts exact spot, 1 pt one spot off
-  res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});
-  pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0);
+  grade(mine,tr);markDone(p,mine);
   // save the play, then fetch crowd stats (which include it); never blocks the game
   crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_ms:taken,player_id:PID,is_daily:tag(p)!=='Bonus'})
     .then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
@@ -320,12 +333,12 @@ async function lock(timeout){
   $('tip').textContent=timeout?'Time’s up! Checking…':'Checking…';
   const cards=[...$('list').querySelectorAll('.card')];
   // 1. build-up: everyone trembles
-  cards.forEach((c,k)=>setTimeout(()=>{shake(c,4,600);buzz(6)},RM?0:k*80));
+  cards.forEach((c,k)=>setTimeout(()=>{shake(c,4,600);},RM?0:k*80));
   await wait(1050);
   // 2. walk down the ladder; correct ones lock green
   for(let k=0;k<N;k++){
     const c=cardEl(mine[k]);
-    if(res[k]==='y'){c.classList.add('y');pop(c);buzz(35)}else{shake(c,7,340);buzz([6,40,6])}
+    if(res[k]==='y'){c.classList.add('y');pop(c);}else{shake(c,7,340);}
     await wait(520);
   }
   await wait(400);
@@ -333,11 +346,7 @@ async function lock(timeout){
   $('tip').textContent='Here’s the real order.';
   order=[...tr];
   await flip(reorderDom,{dur:950,stagger:160,ease:'cubic-bezier(.34,1.45,.5,1)'});
-  tr.forEach((id,k)=>{
-    const c=cardEl(id),yk=mine.indexOf(id),off=Math.abs(yk-k);
-    if(off){c.classList.add(off===1?'h':'o');shake(c,5,380);buzz(off===1?14:8);c.querySelector('.val small').textContent='you: #'+(yk+1)}
-    else c.querySelector('.val small').textContent='nailed it';
-  });
+  markCards(mine,tr,true);
   $('ladder').classList.add('shown');
   await wait(750);
   results(p,tr);
@@ -361,9 +370,9 @@ function results(p,tr){
   $('score').textContent=`${pts}/10`;$('grid').textContent=gridTxt();
   const E=res.filter(r=>r==='y').length,H=res.filter(r=>r==='h').length;$('brk').textContent=`${E} exact (2 pts each) · ${H} one off (1 pt each)`;
   $('verdict').textContent=pts===10?'Perfect. Frame this napkin.':pts>=7?'So close. Nice work.':pts>=4?'Close-ish. The trap got you.':'Rough one. Tomorrow’s a fresh napkin.';
-  // crowd line: simulated sample until the day has MIN_CROWD real first plays
+  // crowd line: simulated numbers until the day has MIN_CROWD real first plays, then real ones
   const mis=tr.map((id,k)=>({id,gap:Math.abs((N+1-p.items[id].c)-(k+1))})).sort((a,b)=>b.gap-a.gap)[0];
-  $('crowd').textContent=`Sample numbers: ${p.exact}% got the exact order. Most misplaced: ${p.items[mis.id].l}.`;
+  $('crowd').textContent=`${p.exact}% of players got the exact order. Most misplaced: ${p.items[mis.id].l}.`;
   const mineP=crowdP;
   if(mineP)mineP.then(st=>{
     if(!st||st.plays<MIN_CROWD||mineP!==crowdP)return;
@@ -379,11 +388,10 @@ function results(p,tr){
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
   $('shareTxt').hidden=true;$('copy').textContent='Copy result';
   $('result').hidden=false;countdown();
-  buzz(pts===10?[60,70,60,70,160]:pts>=7?[40,60,80]:pts>=4?[30,60,30]:[20]);
   if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
   setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
 }
-$('go').addEventListener('click',start);
+$('go').addEventListener('click',()=>doneOrder(P[d])?showDone():start());
 $('list').addEventListener('click',e=>{if(noClick){noClick=false;return}const b=e.target.closest('[data-id]');if(b)tap(+b.dataset.id)});
 // drag to reorder (pointer events: mouse + touch)
 let drag=null,noClick=false;
@@ -396,14 +404,14 @@ $('list').addEventListener('pointermove',e=>{
   const dy=e.clientY-drag.y0;
   if(!drag.on){if(Math.abs(dy)<7)return;drag.on=true;try{drag.el.setPointerCapture(drag.pid)}catch(_){}
     if(sel!==null){cardEl(sel).classList.remove('sel');sel=null;$('tip').textContent='Drag to reorder, or tap two to swap.'}
-    drag.el.classList.add('drag');buzz(10)}
+    drag.el.classList.add('drag');}
   e.preventDefault();
   const lis=[...$('list').children],i=order.indexOf(drag.id);
   const step=lis.length>1?lis[1].getBoundingClientRect().top-lis[0].getBoundingClientRect().top:70;
   const j=Math.max(0,Math.min(N-1,i+Math.round(dy/step)));
   if(j!==i){
     const before=drag.el.getBoundingClientRect().top-(parseFloat(drag.el.dataset.ty)||0);
-    order.splice(i,1);order.splice(j,0,drag.id);buzz(7);
+    order.splice(i,1);order.splice(j,0,drag.id);
     flip(reorderDom,{dur:220});
     const after=drag.el.getBoundingClientRect().top-(parseFloat(drag.el.dataset.ty)||0);
     drag.y0+=after-before;
@@ -413,17 +421,20 @@ $('list').addEventListener('pointermove',e=>{
 function endDrag(e){
   if(!drag||(e&&e.pointerId!==drag.pid))return;
   const d=drag;drag=null;if(!d.on)return;
-  noClick=true;setTimeout(()=>noClick=false,350);buzz(12);
+  noClick=true;setTimeout(()=>noClick=false,350);
   const ty=parseFloat(d.el.dataset.ty)||0;d.el.style.transform='';d.el.dataset.ty=0;d.el.classList.remove('drag');
   if(!RM)d.el.animate([{transform:`translateY(${ty}px) scale(1.03)`},{transform:'none'}],{duration:200,easing:'ease-out'});
 }
 $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('pointercancel',endDrag);
 $('lock').addEventListener('click',()=>lock(false));
 $('other').addEventListener('click',()=>{
+  // only days up to today, never a daily that's already finished
+  const ok=k=>P[k].date<=today()&&!doneOrder(P[k]);
   const nx=P[d].next?P.findIndex(q=>q.date===P[d].next):-1;
-  if(nx>=0&&!played.has(nx)){d=nx;days();start();return}
-  let pool=P.map((_,k)=>k).filter(k=>!played.has(k));
-  if(!pool.length){played=new Set([d]);pool=P.map((_,k)=>k).filter(k=>k!==d)}
+  if(nx>=0&&!played.has(nx)&&ok(nx)){d=nx;days();start();return}
+  let pool=P.map((_,k)=>k).filter(k=>!played.has(k)&&ok(k));
+  if(!pool.length){played=new Set([d]);pool=P.map((_,k)=>k).filter(k=>k!==d&&ok(k))}
+  if(!pool.length)return;
   d=pool[Math.floor(Math.random()*pool.length)];days();start();
 });
 $('copy').addEventListener('click',async()=>{
@@ -438,7 +449,7 @@ const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.st
   const today=realToday();
   let k=P.findIndex(p=>p.date===today);if(k<0){k=-1;P.forEach((p,i)=>{if(p.date<=today)k=i});if(k<0)k=0}
   d=k;days();$('go').disabled=false;
-  if(TEST)testPanel();
+  if(TEST)testPanel();else if(doneOrder(P[d]))showDone();
 }).catch(e=>{$('days').textContent='Could not load puzzles.json';});
 }
 </script>
