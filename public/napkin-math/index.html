@@ -100,6 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts #copy{flex:1 1 100%}
 .cd{display:flex;flex-direction:column;justify-content:center;line-height:1.05;margin-left:4px}
+.acts #other{margin-left:auto}
 .cd small{font:var(--hw) calc(19px*var(--hs)) var(--hand);color:var(--mute)}
 .cd b{font:var(--hw) calc(28px*var(--hs)) var(--hand);color:var(--ink);min-width:4.4em;font-variant-numeric:tabular-nums}
 .cd a{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);color:var(--red)}
@@ -153,8 +154,8 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <p class="small muted" id="crowd"></p>
       <div class="acts">
         <button class="btn" id="copy">Copy result</button>
-        <button class="btn ghost" id="other">Anotha’ One</button>
         <div class="cd" id="cd"></div>
+        <button class="btn ghost" id="other">Play Anotha’ One</button>
       </div>
       <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
       <p class="take" id="take"></p>
