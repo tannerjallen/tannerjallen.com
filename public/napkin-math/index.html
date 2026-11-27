@@ -219,8 +219,10 @@ function adapt(j){
   const vals=items.map(i=>i.v),r=rng(j.date+j.measure);
   const scale=j.scale||(Math.max(...vals)/Math.min(...vals)>20?'log':'linear');
   const tr=items.map((_,k)=>k).sort((a,b)=>items[b].v-items[a].v);
-  let order=tr.slice();
-  for(let t=0;t<300;t++){order=tr.slice().sort(()=>r()-.5);if(order.every((id,k)=>tr[k]!==id))break}
+  // starting order: a plain shuffle seeded on date + measure, so everyone gets the same one.
+  // No rules about where items may start - any rule would leak hints about the answer.
+  const order=tr.slice();
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   // simulated crowd until the backend exists: average rank (1 = least) with seeded noise
   tr.forEach((id,k)=>{items[id].c=Math.min(5,Math.max(1,(5-k)+(r()-.5)*2.4))});
   return {next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,exact:5+Math.floor(r()*14),items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
