@@ -1,5 +1,56 @@
 [
   {
+    "date": "2026-11-21",
+    "measure": "How many",
+    "most": "Most",
+    "least": "Fewest",
+    "items": [
+      {
+        "name": "Thanksgiving travelers",
+        "detail": "Going 50+ miles, 2026",
+        "value": 81500000,
+        "display": "81.5M",
+        "note": "AAA expects 81.5 million people to travel at least 50 miles between Nov. 24 and 30 - nearly 90% of them by car."
+      },
+      {
+        "name": "Turkeys eaten",
+        "detail": "On Thanksgiving, US",
+        "value": 30000000,
+        "display": "≈30M",
+        "note": "The National Turkey Federation's 2025 estimate was nearly 30 million birds - well below the 46 million figure it used for years."
+      },
+      {
+        "name": "Macy's parade crowd",
+        "detail": "Watching in person, NYC",
+        "value": 3500000,
+        "display": "≈3.5M",
+        "note": "About 3.5 million people line the roughly 2.5-mile route, and tens of millions more watch on TV."
+      },
+      {
+        "name": "Mayflower passengers",
+        "detail": "Who sailed in 1620",
+        "value": 102,
+        "display": "102",
+        "note": "Only about half survived the first winter, so just 53 colonists were at the 1621 harvest feast."
+      },
+      {
+        "name": "Wampanoag at the 1621 feast",
+        "detail": "Massasoit and his men",
+        "value": 90,
+        "display": "≈90",
+        "note": "Edward Winslow wrote that Massasoit came with 'some ninety men' - so Wampanoag guests outnumbered the colonists almost two to one."
+      }
+    ],
+    "takeaway": "At the first Thanksgiving, the Wampanoag guests outnumbered the 53 colonists who hosted it almost two to one.",
+    "sources": [
+      "AAA 2026 Thanksgiving travel forecast",
+      "National Turkey Federation",
+      "Macy's via news reports",
+      "Pilgrim Hall Museum",
+      "Edward Winslow, Mourt's Relation (1622)"
+    ]
+  },
+  {
     "date": "2026-11-22",
     "measure": "Price",
     "most": "Priciest",
@@ -199,7 +250,7 @@
   },
   {
     "date": "2026-11-26",
-    "next": "2026-11-27",
+    "next": "2026-11-21",
     "measure": "Calories per 100 g",
     "most": "Most calorie-dense",
     "least": "Least calorie-dense",
@@ -247,53 +298,53 @@
   },
   {
     "date": "2026-11-27",
-    "measure": "How many",
-    "most": "Most",
-    "least": "Fewest",
+    "measure": "Price",
+    "most": "Priciest",
+    "least": "Cheapest",
     "items": [
       {
-        "name": "Thanksgiving travelers",
-        "detail": "Going 50+ miles, 2026",
-        "value": 81500000,
-        "display": "81.5M",
-        "note": "AAA expects 81.5 million people to travel at least 50 miles between Nov. 24 and 30 - nearly 90% of them by car."
+        "name": "A Lamborghini Urus",
+        "detail": "New, base trim",
+        "value": 258000,
+        "display": "$258K",
+        "note": "A new 2026 Urus SE, the base trim, runs about $258,000 before options."
       },
       {
-        "name": "Turkeys eaten",
-        "detail": "On Thanksgiving, US",
-        "value": 30000000,
-        "display": "≈30M",
-        "note": "The National Turkey Federation's 2025 estimate was nearly 30 million birds - well below the 46 million figure it used for years."
+        "name": "50,000 fancy coffees",
+        "detail": "Venti peppermint mochas",
+        "value": 337500,
+        "display": "$337.5K",
+        "note": "At about $6.75 each, 50,000 venti peppermint mochas cost $337,500 - one a day for about 137 years."
       },
       {
-        "name": "Macy's parade crowd",
-        "detail": "Watching in person, NYC",
-        "value": 3500000,
-        "display": "≈3.5M",
-        "note": "About 3.5 million people line the roughly 2.5-mile route, and tens of millions more watch on TV."
+        "name": "1,000 smart rings",
+        "detail": "Oura Ring 5",
+        "value": 299000,
+        "display": "$299K",
+        "note": "At the $299 Black Friday price, a thousand Oura Ring 5s cost $299,000 - more than the Lamborghini. They list at $399."
       },
       {
-        "name": "Mayflower passengers",
-        "detail": "Who sailed in 1620",
-        "value": 102,
-        "display": "102",
-        "note": "Only about half survived the first winter, so just 53 colonists were at the 1621 harvest feast."
+        "name": "The median new US home",
+        "detail": "Sold, September 2026",
+        "value": 400400,
+        "display": "$400.4K",
+        "note": "The Census Bureau's median price for a new home sold in September 2026 was $400,400 - only about 19% more than 50,000 peppermint mochas."
       },
       {
-        "name": "Wampanoag at the 1621 feast",
-        "detail": "Massasoit and his men",
-        "value": 90,
-        "display": "≈90",
-        "note": "Edward Winslow wrote that Massasoit came with 'some ninety men' - so Wampanoag guests outnumbered the colonists almost two to one."
+        "name": "A bachelor's degree",
+        "detail": "4 years, in-state public",
+        "value": 113396,
+        "display": "$113.4K",
+        "note": "Four years of tuition, fees, room and board at an in-state public school average about $113,396."
       }
     ],
-    "takeaway": "At the first Thanksgiving, the Wampanoag guests outnumbered the 53 colonists who hosted it almost two to one.",
+    "takeaway": "The median American house costs more than an entire Lamborghini...",
     "sources": [
-      "AAA 2026 Thanksgiving travel forecast",
-      "National Turkey Federation",
-      "Macy's via news reports",
-      "Pilgrim Hall Museum",
-      "Edward Winslow, Mourt's Relation (1622)"
+      "Cars.com, TrueCar and KBB (2026 Urus SE pricing)",
+      "Starbucks menu prices via news reports (vary by store)",
+      "Oura; Amazon Black Friday price",
+      "US Census Bureau (new home sales, Sept 2026)",
+      "EducationData.org"
     ]
   }
 ]
