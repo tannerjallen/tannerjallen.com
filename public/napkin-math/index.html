@@ -110,8 +110,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cd a{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);color:var(--red)}
 details{margin-top:18px;border-top:2px dashed var(--mute);padding-top:12px}
 summary{font:var(--hw) calc(26px*var(--hs)) var(--hand);cursor:pointer;min-height:34px;color:var(--pen)}
-.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14px}
-.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{margin:10px 0}
+.row .rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;line-height:1.25;margin-bottom:3px}
+.row .rl b{font:var(--hw) calc(21px*var(--hs))/1 var(--hand);color:var(--pen);white-space:nowrap}
 .bar{height:16px}
 .bar i{display:block;height:100%;background:repeating-linear-gradient(-55deg,var(--pen) 0 2px,transparent 2px 6px);border:2px solid var(--pen);border-radius:3px 8px 2px 6px}
 dl{margin:12px 0}dt{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);margin-top:12px;color:var(--pen)}dd{margin:2px 0 0}
@@ -372,7 +373,7 @@ function results(p,tr){
   });
   const vals=p.items.map(i=>i.v),mx=Math.max(...vals),mn=Math.min(...vals);
   const w=v=>p.scale==='log'?(8+92*(Math.log10(v)-Math.log10(mn))/(Math.log10(mx)-Math.log10(mn))):(100*v/mx);
-  $('ruler').innerHTML=tr.map(id=>{const it=p.items[id];return `<div class="row"><span>${esc(it.l)}</span><div class="bar"><i style="width:${w(it.v).toFixed(1)}%"></i></div></div>`}).join('');
+  $('ruler').innerHTML=tr.map(id=>{const it=p.items[id];return `<div class="row"><div class="rl"><span>${esc(it.l)}</span><b>${esc(it.t)}</b></div><div class="bar"><i style="width:${w(it.v).toFixed(1)}%"></i></div></div>`}).join('');
   $('scaleNote').textContent=p.scale==='log'?`Log scale - the biggest is ${Math.round(mx/mn).toLocaleString()}× the smallest.`:'Bars are to scale.';
   $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
