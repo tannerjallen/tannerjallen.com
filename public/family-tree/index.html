@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allen family tree</title>
+<meta name="claude:search" content="An interactive family tree graph of Tanner Allen's ancestors. Drag to pan, zoom, expand generations, search by name, and select a person to see dates, evidence and sources and highlight the line back to Tanner. Line styles show which parent links are proven, probable or only leads. Like a genealogy or ancestry chart.">
+<meta name="description" content="Explore the Allen, Schoenfeldt, Junker, Matheney and Bell families, traced back to Quebec, Wales, England, Germany and Poland, with the evidence for each link.">
+<script>
+  // Match tannerjallen.com's theme preference before first paint.
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #101113);
+  --panel: light-dark(#ffffff, #18191c);
+  --ink: light-dark(#141518, #f2f2f3);
+  --soft: light-dark(#5e616a, #a4a7b0);
+  --rule: light-dark(#dfe0e4, #303238);
+  --dot: light-dark(#d9dbe0, #2a2c31);
+  --focus: light-dark(#141518, #ffffff);
+  /* One colour per grandparent's family: fill and line. */
+  --f0: light-dark(#e9e9ec, #2b2d32); --l0: light-dark(#6b6e78, #9a9ea8);
+  --f1: light-dark(#d9e8ff, #16304f); --l1: light-dark(#1f6fe0, #6aa8ff);
+  --f2: light-dark(#ffe1d6, #4c2416); --l2: light-dark(#dc4a1c, #ff8a63);
+  --f3: light-dark(#d2f3e6, #0f3b2d); --l3: light-dark(#07845a, #3ecf9a);
+  --f4: light-dark(#f0dffb, #3a2150); --l4: light-dark(#9333c9, #cd8bf5);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 360px; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.5 Geist, system-ui, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 3px; }
+
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px 20px; padding: 10px 20px; border-bottom: 1px solid var(--rule); }
+h1 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+header > a { font-size: 14px; color: var(--soft); }
+header form { margin-left: auto; width: 260px; }
+header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+#about { display: none; }
+
+#stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 24px 24px; }
+#stage.drag { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#edges { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+#edges path { fill: none; stroke-width: 2.5; transition: opacity .2s; }
+#edges .probable { stroke-dasharray: 7 5; }
+#edges .lead { stroke-dasharray: 1 6; stroke-linecap: round; }
+.person { position: absolute; left: 0; top: 0; width: 216px; height: 58px; transition: opacity .2s; }
+.card { width: 100%; height: 100%; padding: 0 22px 0 14px; text-align: left; border: 0; border-radius: 12px; background: var(--f); line-height: 1.25; }
+.card b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card small { display: block; font-size: 13px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.card:hover { box-shadow: inset 0 0 0 1.5px var(--l); }
+.sel .card { background: var(--l); color: var(--bg); }
+.sel .card small { color: inherit; }
+.more { position: absolute; right: -15px; top: 14px; width: 30px; height: 30px; padding: 0; border: 2px solid var(--l); border-radius: 50%; background: var(--bg); font-size: 13px; font-weight: 600; line-height: 1; }
+.more::after { content: ""; position: absolute; inset: -9px; }
+.more:hover { background: var(--l); color: var(--bg); }
+.focus .person:not(.on), .focus #edges path:not(.on) { opacity: .28; }
+.focus #edges path.on { stroke-width: 4; }
+
+#gens { position: absolute; inset: 0 0 auto; height: 34px; background: var(--bg); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--soft); overflow: hidden; pointer-events: none; }
+#gens span { position: absolute; top: 7px; white-space: nowrap; }
+.tools { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; cursor: default; }
+.tools button, #about, .panel button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); font-size: 14px; font-weight: 500; }
+.tools button:hover, #about:hover, .panel button:hover { border-color: var(--ink); }
+
+.panel { border-left: 1px solid var(--rule); background: var(--panel); padding: 22px 22px 32px; overflow-y: auto; }
+.panel h2 { font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.panel h3 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.panel p { margin: 10px 0; }
+.panel .rel { margin: 6px 0 0; color: var(--soft); }
+.panel dl { margin: 18px 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 12px; }
+.panel dt { color: var(--soft); }
+.panel dd { margin: 0; }
+.panel ul { list-style: none; margin: 0; padding: 0; }
+.panel li { margin: 6px 0; }
+.kin { display: flex; flex-wrap: wrap; gap: 8px; }
+.kin button { text-align: left; }
+.key svg { display: block; width: 56px; height: 8px; margin: 14px 0 4px; }
+.key path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.fams { display: grid; gap: 6px; }
+.fams button { width: 100%; text-align: left; border-color: transparent; background: var(--f); }
+.panel .foot { font-size: 14px; color: var(--soft); margin-top: 24px; }
+#close { margin-top: 24px; }
+
+@media (max-width: 820px) {
+  body { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  header { flex-wrap: wrap; padding: 10px 14px; }
+  header > a { display: none; }
+  #about { display: block; margin-left: auto; }
+  header form { order: 3; width: 100%; margin: 0; }
+  .panel { position: fixed; inset: auto 0 0; max-height: 56dvh; border: 0; border-top: 1px solid var(--rule); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 40px rgb(0 0 0 / .18); z-index: 2; }
+  body:not(.open) .panel { display: none; }
+  .tools { left: 10px; bottom: 10px; }
+}
+@media (min-width: 821px) { body:not(.picked) #close { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Allen family tree</h1>
+  <a href="https://tannerjallen.com/">tannerjallen.com</a>
+  <button type="button" id="about">About</button>
+  <form id="find" role="search"><input id="q" type="search" list="names" placeholder="Find a person" aria-label="Find a person" autocomplete="off"><datalist id="names"></datalist></form>
+</header>
+
+<main id="stage" aria-label="Family tree. Drag to move, use the buttons to zoom, arrow keys to move between relatives.">
+  <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
+  <div id="gens" aria-hidden="true"></div>
+  <div class="tools">
+    <button type="button" id="in" aria-label="Zoom in">+</button>
+    <button type="button" id="out" aria-label="Zoom out">−</button>
+    <button type="button" id="fit">Fit</button>
+    <button type="button" id="all">Expand all</button>
+  </div>
+</main>
+
+<aside class="panel" id="panel" aria-live="polite"><div id="body"></div><button type="button" id="close">Close</button></aside>
+
+<template id="intro">
+  <h2>Eight generations, back to about 1805</h2>
+  <p id="count"></p>
+  <p>Drag to move around. Select a person for the evidence, or a numbered circle to show the parents behind it.</p>
+  <h3>Jump to a family</h3>
+  <div class="fams" id="fams"></div>
+  <h3>How sure is each link?</h3>
+  <div class="key">
+    <svg aria-hidden="true"><path d="M2 4H54"/></svg><strong>Proven.</strong> A record or obituary names the relationship, or it is close living family.
+    <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="7 5"/></svg><strong>Probable.</strong> The evidence fits, but no record we have checked states it, or only one weak record does.
+    <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="1 6" stroke-linecap="round"/></svg><strong>Lead.</strong> Only an online tree or a doubtful match, or sources conflict. Do not copy it as fact.
+  </div>
+  <h3>Still missing</h3>
+  <ul>
+    <li>Proof that Gerald Allen’s parents were Everett and Annie, and any record of Everett’s parents</li>
+    <li>Birth dates for Thomas Allen, Diane Schoenfeldt, JoAnne Junker and Beryl Boyer</li>
+    <li>Augusta Schultz’s 1948 death record, which should name her parents</li>
+    <li>Herman Junker and Sophia Ohlenkamp’s 1868 marriage, and Ruby Love’s parents</li>
+    <li>Juanita Womble’s 1911 birth record, and the parents of Mary Robinson and Ada Perkins</li>
+    <li>Raymond Bell’s birth record, and Abraham and Fannie Bell’s marriage</li>
+  </ul>
+  <p class="foot">Most records were read as indexes and transcriptions, not original images. Obituaries that name living relatives are cited without a link. Updated 24 December 2026.</p>
+</template>
+
+<script>
+{
+// One line per person. id; of = the child they connect to; sex; n = name; b/d = birth and death;
+// l = how sure the link to that child is; w = why; s = sources [label, url].
+// living = living or may be, so no death row is shown.
+// dup = a second appearance of someone shown elsewhere.
+const FS = 'https://www.familysearch.org/ark:/61903/1:1:', FT = 'https://www.familysearch.org/en/tree/person/details/', FG = 'https://www.findagrave.com/memorial/', FP = 'https://www.familysearch.org/en/tree/pedigree/landscape/';
+const people = [
+  { id: 1, n: 'Tanner Allen', living: true, b: '2 Mar 2000', w: 'The starting point of this tree.', s: [['Family file']] },
+  { id: 2, of: 1, sex: 'm', n: 'Tim Allen', living: true, b: '4 Jan 1980', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
+  { id: 3, of: 2, sex: 'm', n: 'Thomas Allen', living: true, l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
+  { id: 4, of: 3, sex: 'm', n: 'Jackie Lee “Jack” Allen', b: '3 Jun 1931, Peoria, Illinois', d: '1 Oct 2013, Peoria, Illinois', l: 'proven', w: 'His obituary names his son Thomas. He married at Cuba, Illinois, on 29 Jan 1949 and worked at Caterpillar for 36 years.', s: [['Jackie Allen obituary, Dignity Memorial']] },
+  { id: 5, of: 4, sex: 'm', n: 'Gerald Lee Allen', b: '7 Nov 1909, Morley, Missouri', d: '26 May 1997', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris. He married Amelia on 18 Aug 1928 in Mississippi County, Arkansas. Social Security gives his birth year as 1908.', s: [['Morris Dean Allen obituary, Dignity Memorial'], ['Draft card', FS + 'QPWM-9MBV'], ['Social Security record', FS + '6K31-11Y4'], ['1940 census', FS + 'KWCR-PZF'], ['Marriage', FS + 'Q21Q-DJ7N']] },
+  { id: 70, of: 5, sex: 'm', n: 'Everett B. Allen', b: 'About 1885, Illinois', l: 'probable', w: 'The 1920 census shows his son Gerald, 11, in Scott County, Missouri, where Gerald’s draft card says he was born, and Everett later lived in Peoria too. No record found names him as father of the Gerald who married Amelia. His own parents are unknown, so the Allen line stops here.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K'], ['1940 census', FS + 'KWTF-FVF']] },
+  { id: 71, of: 5, sex: 'f', n: 'Annie Penny', b: 'About 1887, Missouri', l: 'probable', w: 'Same evidence as Everett. They married on 24 Nov 1904 in Cape Girardeau, Missouri.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K']] },
+  { id: 72, of: 71, sex: 'm', n: 'G. Columbus Penny', l: 'proven', w: 'Named as a parent of Annie. The family lived at Appleton, Cape Girardeau County, Missouri, in 1900.', s: [['Annie’s marriage', FS + 'QKZW-SJPQ'], ['1900 census', FS + 'M3CM-VXM']] },
+  { id: 73, of: 72, sex: 'm', n: 'John Monroe Penny', b: '1833', d: '1911', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
+  { id: 74, of: 72, sex: 'f', n: 'Susana Drum', b: '1835', d: '1914', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
+  { id: 75, of: 71, sex: 'f', n: 'Julia Penny', l: 'proven', w: 'Named as a parent of Annie. The family lived at Appleton, Cape Girardeau County, Missouri, in 1900. Her maiden name is unknown.', s: [['Annie’s marriage', FS + 'QKZW-SJPQ'], ['1900 census', FS + 'M3CM-VXM']] },
+  { id: 6, of: 4, sex: 'f', n: 'Amelia M. Rockett', b: '15 Apr 1910, Oran, Missouri', d: '10 Oct 1993', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris.', s: [['Morris Dean Allen obituary, Dignity Memorial'], ['Amelia Allen obituary record, 1993'], ['Marriage', FS + 'Q21Q-DJ7N']] },
+  { id: 76, of: 6, sex: 'm', n: 'Albert M. Rockett', b: '10 Nov 1862, Missouri', d: '20 Oct 1935', l: 'proven', w: 'Named as Amelia’s father in her obituary record, and the 1920 census agrees. He married Amelia Waggoner on 1 Oct 1908 in Scott County, Missouri.', s: [['Amelia Allen obituary record, 1993'], ['1920 census', FS + 'M888-2PT'], ['1908 marriage', FS + '7916-3V2M'], ['Grave', FS + '6B5H-BCF2']] },
+  { id: 77, of: 76, sex: 'm', n: 'Leander Washington Rockett', b: '1827', d: '1869', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
+  { id: 78, of: 76, sex: 'f', n: 'Mary Jane Watters', b: '1838', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
+  { id: 79, of: 6, sex: 'f', n: 'Amelia Waggoner', b: '28 Sep 1866, Germany', d: '1 Sep 1949', l: 'proven', w: 'Named as Amelia’s mother in her obituary record, and the 1920 census agrees. She was Mrs. Britt when she married Albert. Most censuses give Germany as her birthplace.', s: [['Amelia Allen obituary record, 1993'], ['1920 census', FS + 'M888-2PT'], ['1908 marriage', FS + '7916-3V2M'], ['Grave', FS + 'QVGD-36B8']] },
+  { id: 7, of: 3, sex: 'f', n: 'Bonnie Lou Sweet', b: '30 Nov 1931', d: '20 Mar 2020', l: 'proven', w: 'Named as Jackie’s wife in his obituary, which also names their son Thomas.', s: [['Jackie Allen obituary, Dignity Memorial'], ['Bonnie Allen obituary record, 2020']] },
+  { id: 80, of: 7, sex: 'm', n: 'Henry B. Sweet', b: '2 Jun 1880', d: '28 Jan 1968', l: 'proven', w: 'Named as Bonnie’s father in her obituary record. He is buried in Canton, Illinois.', s: [['Bonnie Allen obituary record, 2020'], ['Grave', FS + 'QVVR-B8LV']] },
+  { id: 81, of: 80, sex: 'm', n: 'George Sweet', l: 'proven', w: 'Listed as Henry’s parent in the census. The family lived in Banner Township, Fulton County, Illinois, in 1900.', s: [['1900 census', FS + 'MSW9-L9H'], ['1920 census', FS + 'MJW1-4X5']] },
+  { id: 82, of: 80, sex: 'f', n: 'Christina H. Sweet', l: 'proven', w: 'Listed as Henry’s parent in the census. The family lived in Banner Township, Fulton County, Illinois, in 1900. Her maiden name is unknown.', s: [['1900 census', FS + 'MSW9-L9H'], ['1920 census', FS + 'MJW1-4X5']] },
+  { id: 83, of: 7, sex: 'f', n: 'Flora M. Irons', b: '3 Oct 1888', d: '22 Dec 1977', l: 'proven', w: 'Named as Bonnie’s mother in her obituary record. She is buried in Canton, Illinois.', s: [['Bonnie Allen obituary record, 2020'], ['Grave', FS + 'QVVR-B8LJ']] },
+  { id: 84, of: 83, sex: 'm', n: 'William H. Irons', l: 'proven', w: 'Listed as Flora’s parent in the 1900 census, in Fulton County, Illinois.', s: [['1900 census', FS + 'MSW9-W4K']] },
+  { id: 85, of: 83, sex: 'f', n: 'Martha M. Irons', l: 'proven', w: 'Listed as Flora’s parent in the 1900 census, in Fulton County, Illinois. Her maiden name is unknown.', s: [['1900 census', FS + 'MSW9-W4K']] },
+  { id: 8, of: 2, sex: 'f', n: 'Diane Schoenfeldt', living: true, l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
+  { id: 9, of: 8, sex: 'm', n: 'Veryl Dean Schoenfeldt', b: '10 Aug 1929, Elma, Iowa', d: '26 Jul 2003, Pekin, Illinois', l: 'proven', w: 'A 2006 family obituary ties him to Diane’s family as a great-grandparent.', s: [['Family obituary, 2006'], ['Veryl Schoenfeldt obituary, 2003']] },
+  { id: 10, of: 9, sex: 'm', n: 'Emil Dean Schoenfeldt', b: '25 Sep 1895, Elma, Iowa', d: '7 Jun 1963, Iowa', l: 'proven', w: 'Named as Veryl’s father in Veryl’s obituary. His draft card, bonus file and old-age record all give Elma as his birthplace. He married Ruth on 24 Jul 1922 in Howard County.', s: [['Veryl Schoenfeldt obituary, 2003'], ['WWI draft card', FS + '7T7T-JPPZ'], ['1922 marriage', FS + 'KLWN-HL7'], ['VA index', FS + 'WQQF-SM6Z']] },
+  { id: 11, of: 10, sex: 'm', n: 'August Gottlieb Schoenfeldt', b: '3 Mar 1861, Posen, Prussia', d: '1946', l: 'proven', w: 'Emil is with him in the 1910 and 1920 censuses, and Emil’s marriage record names him as Gottlieb.', s: [['1910 census', FS + 'MGM3-1MN'], ['1920 census', FS + 'M817-961'], ['Emil’s 1922 marriage', FS + 'KLWN-HL7'], ['Headstone on Find a Grave', FG + '151899691/august-schoenfeldt']] },
+  { id: 12, of: 11, sex: 'm', n: 'Christoph Schönfeldt', l: 'proven', w: 'Named on August’s 1946 death record. A baptism at Lindenwerder, Posen, has the same birth date and parents.', s: [['August’s 1946 death record', FS + '68CG-YM14'], ['Lindenwerder baptism', FS + '6FC3-FTYH']] },
+  { id: 13, of: 11, sex: 'f', n: 'Juliane Schmidt', l: 'proven', w: 'Named as Julia “Smith” on August’s 1946 death record, and as Juliane Schmidt in the Lindenwerder baptism.', s: [['August’s 1946 death record', FS + '68CG-YM14'], ['Lindenwerder baptism', FS + '6FC3-FTYH']] },
+  { id: 14, of: 10, sex: 'f', n: 'Augusta Schultz', b: '19 Jan 1868', d: '1948', l: 'proven', w: 'Emil is with her in the 1910 and 1920 censuses, and his marriage record names her as Gusta Schultz.', s: [['1910 census', FS + 'MGM3-1MN'], ['Emil’s 1922 marriage', FS + 'KLWN-HL7'], ['Headstone on Find a Grave', FG + '151899691/august-schoenfeldt']] },
+  { id: 15, of: 14, sex: 'm', n: 'William Schultz', sub: 'Also Ruth’s grandfather', dup: true, b: '1828', d: '1915', l: 'probable', w: 'The 1880 census has a Gusta, 12, in his home. No record of Augusta’s own that has been checked names her parents.', s: [['1880 census', FS + 'MD2M-KDZ'], ['Baptism in Posen', FS + '6FC8-26L2']] },
+  { id: 16, of: 14, sex: 'f', n: 'Julia Perske', sub: 'Also Ruth’s grandmother', dup: true, b: '1841', d: '1934', l: 'probable', w: 'The 1880 census has a Gusta, 12, in her home, and her 1934 death notice lists a daughter “A. Shanafelt”.', s: [['1880 census', FS + 'MD2M-KDZ'], ['1934 death notice', FS + 'XHWD-VS73']] },
+  { id: 17, of: 9, sex: 'f', n: 'Ruth Minnie Martha Schultz', b: '6 Feb 1906, Chickasaw County, Iowa', d: '12 Sep 1976, Spring Valley, Minnesota', l: 'proven', w: 'Named as Veryl’s mother in Veryl’s obituary. Her baptism and two censuses put her birth in 1906, though other records differ. The Minnesota death index lists her as Ruth Marie Boyer, probably from a later marriage.', s: [['Veryl Schoenfeldt obituary, 2003'], ['1906 baptism', FS + 'QVNY-28RM'], ['1922 marriage', FS + 'KLWN-HLH'], ['Minnesota death index', 'https://www.mnhs.org/search/people/record?uuid=600db926-9361-47d5-bd11-6f033297c028&record_type=death-records&recordType=death-records']] },
+  { id: 18, of: 17, sex: 'm', n: 'Emil J. Schultz', b: 'About 1875, Wisconsin', d: '1950', l: 'proven', w: 'Named in Ruth’s baptism and marriage records. She is with him in the 1910 and 1920 censuses.', s: [['Ruth’s 1906 baptism', FS + 'QVNY-28RM'], ['1910 census', FS + 'ML1X-9W2'], ['1920 census', FS + 'M8BH-9H5']] },
+  { id: 19, of: 18, sex: 'm', n: 'William Schultz', b: '1828', d: '1915', l: 'proven', w: 'Named in Emil J.’s 1901 marriage record. The 1880 census agrees.', s: [['1901 marriage', FS + 'XJDT-S2W'], ['1880 census', FS + 'MD2M-KDZ']] },
+  { id: 20, of: 19, sex: 'm', n: 'John Schultz', l: 'probable', w: 'Named only on William’s 1915 death record.', s: [['1915 death record', FS + '78QT-1NT2']] },
+  { id: 21, of: 19, sex: 'f', n: 'Carolina', sub: 'Surname unclear', l: 'probable', w: 'Named only on William’s 1915 death record, where her surname is indexed as “Teheos”, probably garbled.', s: [['1915 death record', FS + '78QT-1NT2']] },
+  { id: 22, of: 18, sex: 'f', n: 'Julia Perske', b: '1841', d: '1934', l: 'proven', w: 'Named as Julia “Paskey” in Emil J.’s 1901 marriage record. She is living with his family in the 1920 census.', s: [['1901 marriage', FS + 'XJDT-S2W'], ['1920 census', FS + 'M8BH-9H5']] },
+  { id: 23, of: 22, sex: 'm', n: 'John Perske', l: 'proven', w: 'Named on Julia’s 1934 death record.', s: [['1934 death record', FS + '68CR-TSGZ']] },
+  { id: 24, of: 22, sex: 'f', n: 'Wilhelmine Hartfiel', l: 'lead', w: 'A Lindenwerder baptism names her as mother of an Anna Juliane Perske, but the birth date is a year off from Julia’s. It may be someone else.', s: [['Lindenwerder baptism', FS + '6FC3-6S4G']] },
+  { id: 25, of: 17, sex: 'f', n: 'Helen Wichmann', b: '3 May 1882, Clayton County, Iowa', d: '1979', l: 'proven', w: 'Named in Ruth’s baptism and old-age records. Also spelled Wickman.', s: [['Ruth’s 1906 baptism', FS + 'QVNY-28RM'], ['Old-age tax record', FS + 'QGNG-5R11']] },
+  { id: 26, of: 25, sex: 'm', n: 'Fred Wichmann', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry. Records disagree on his birth year, 1835 or 1843.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W']] },
+  { id: 27, of: 25, sex: 'f', n: 'Minnie Kramer', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W']] },
+  { id: 28, of: 8, sex: 'f', n: 'JoAnne Junker', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
+  { id: 29, of: 28, sex: 'm', n: 'Arthur Herman Junker', b: '24 Jul 1898, Beecher, Illinois', d: '31 Aug 1980, Hopkinsville, Kentucky', l: 'proven', w: 'The 1940 census and two family obituaries fit JoAnne as his daughter. His draft card settles his birthplace as Beecher in Will County, not Beecher City.', s: [['1942 draft card', FS + 'QLF9-XCHJ'], ['1940 census']] },
+  { id: 30, of: 29, sex: 'm', n: 'August D. Junker', b: 'Aug 1871, Illinois', d: '4 Jan 1929, Trimont, Minnesota', l: 'proven', w: 'Arthur is in his household in the 1900 census. He married Alvina on 26 Dec 1897 at Eagle Lake.', s: [['1900 census', FS + 'MSCQ-ZFV'], ['1910 census', FS + 'M2PQ-FXF'], ['Death record', FS + 'CBLH-LPMM']] },
+  { id: 31, of: 30, sex: 'm', n: 'Herman Junker', b: 'Jul 1838, Germany', d: '15 Jan 1926', l: 'proven', w: 'He came to the United States in 1866, according to the 1900 census. His death date comes only from an online tree, which also gives a birth date of 31 Jul 1840.', s: [['1900 census', FS + 'MSWG-PJ5'], ['Online tree', FT + 'L8H1-5ZJ']] },
+  { id: 32, of: 30, sex: 'f', n: 'Sophia Ohlenkamp', b: '6 Apr 1847, Germany', d: '14 Dec 1907', l: 'proven', w: 'Online trees mix up her parents with those of another Sophie Ohlenkamp, so none are shown.', s: [['Find a Grave index', FS + 'QVL5-4PL2'], ['Beecher Herald index', 'https://will-ilgw.genealogyvillage.com/vitalrecs/deaths/obits/beecher.htm']] },
+  { id: 33, of: 29, sex: 'f', n: 'Alvina Thuernau', b: 'About 1877, Illinois', d: '7 May 1965, Trimont, Minnesota', l: 'proven', w: 'Arthur is in her household in the 1900 census. Indexes also spell her surname Thurman and Thurnau.', s: [['1897 marriage', FS + 'Q28D-FM9V'], ['Death record', FS + '74D2-BM2M']] },
+  { id: 34, of: 33, sex: 'm', n: 'Herman Thuernau', b: '29 Sep 1853, Eagle Lake, Illinois', d: '26 Jul 1932, Chicago Heights, Illinois', l: 'proven', w: 'Identified as Alvina’s father from records.', s: [['Alvina’s 1897 marriage', FS + 'Q28D-FM9V'], ['Death record', FS + 'NQDT-LH7']] },
+  { id: 35, of: 34, sex: 'm', n: 'William Thuernau', b: 'Germany', l: 'lead', w: 'Herman’s death record names William Thuernau and Dorothy Stock. An online tree gives Georg Wilhelm Thuernau and Wilhelmine Dorothea Oberheide instead.', s: [['Herman’s death record', FS + 'NQDT-LH7'], ['Online tree', FT + '9944-BYT']] },
+  { id: 36, of: 34, sex: 'f', n: 'Dorothy, surname disputed', b: 'Germany', l: 'lead', w: 'Stock on the death record, Oberheide in an online tree. Stock is also the maiden name of Herman’s wife, so the death record may be wrong.', s: [['Herman’s death record', FS + 'NQDT-LH7'], ['Online tree', FT + '9944-BYT']] },
+  { id: 37, of: 33, sex: 'f', n: 'Sophie Stock', b: '16 Sep 1856, Horsten, Germany', d: '13 Nov 1934', l: 'proven', w: 'Named in Alvina’s marriage record. Her dates come only from an online tree.', s: [['Alvina’s 1897 marriage', FS + 'Q28D-FM9V'], ['Online tree', FT + 'K6QK-VRT']] },
+  { id: 38, of: 37, sex: 'm', n: 'Johann Heinrich Christoph Stock', b: '1824', d: '1896', l: 'lead', w: 'From an online tree only. It says he married Charlotte at Groß Nenndorf in 1855.', s: [['Online tree', FT + 'K6QK-VRT']] },
+  { id: 39, of: 37, sex: 'f', n: 'Charlotte Engel Marie Hartmann', b: '1826', d: '1910', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'K6QK-VRT']] },
+  { id: 40, of: 28, sex: 'f', n: 'Ruby Delia Love', b: '3 Oct 1906, Triumph, Minnesota', d: '12 Apr 1996, Hopkinsville, Kentucky', l: 'probable', w: 'Very likely. The 1940 census and two family obituaries fit, but the birth record that would prove it has not been seen. She married Arthur on 10 Oct 1923 in Jackson County, Minnesota.', s: [['1940 census'], ['Family file (marriage and dates)']] },
+  { id: 41, of: 1, sex: 'f', n: 'Amber Matheney', living: true, b: '2 Jan 1980', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
+  { id: 42, of: 41, sex: 'm', n: 'Thomas Matheney', living: true, b: '29 Nov 1954', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
+  { id: 43, of: 42, sex: 'm', n: 'Thomas L. “Thom” Matheney', b: '21 Mar 1931, Deavertown, Ohio', d: '24 Oct 2018, Pekin, Illinois', l: 'proven', w: 'Jennie’s obituary names a son Thomas and a granddaughter matching Amber. He is buried at Lakeside Cemetery, Pekin.', s: [['Thomas and Jennie Matheney obituaries, Dignity Memorial']] },
+  { id: 44, of: 43, sex: 'm', n: 'Thomas Granville Matheney', b: '21 May 1907, Deavertown, Ohio', d: '5 Sep 1941, Manteno, Illinois', l: 'proven', w: 'Named as Thom’s father in Thom’s obituary. He married Juanita on 19 Apr 1930 at Petersburg, Illinois.', s: [['Thomas Matheney obituary, Dignity Memorial'], ['Death record', FS + 'NQTH-DKC'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB']] },
+  { id: 86, of: 44, sex: 'm', n: 'Chalmer Matheney', b: '13 Jan 1878, West Virginia', l: 'proven', w: 'Named on Thomas’s birth record. He married Nellie on 30 Nov 1905 in Morgan County, Ohio.', s: [['Thomas’s birth record', FS + 'X663-RG4'], ['Marriage', FS + 'XZTH-FXL'], ['Draft card', FS + 'X5W2-6ZF']] },
+  { id: 87, of: 86, sex: 'm', n: 'Winfield Scott Matheney', b: '16 Nov 1848', d: '15 Mar 1919', l: 'proven', w: 'Named in Chalmer’s marriage record. He married Sallie on 15 Nov 1866 in Noble County, Ohio, and is buried in Deavertown.', s: [['Chalmer’s marriage', FS + 'XZTH-FXL'], ['Marriage', FS + 'XZC9-JG4'], ['Grave', FS + 'QVVW-XP43']] },
+  { id: 88, of: 87, sex: 'm', n: 'Eliab Matheney', b: '1817', d: '1898', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + '9C3B-4T7']] },
+  { id: 89, of: 87, sex: 'f', n: 'Berthena Hayes', b: '1821', d: '1907', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + '9C3B-4T7']] },
+  { id: 90, of: 86, sex: 'f', n: 'Sallie Lincicome', l: 'proven', w: 'Named in Chalmer’s marriage record.', s: [['Chalmer’s marriage', FS + 'XZTH-FXL'], ['Marriage', FS + 'XZC9-JG4']] },
+  { id: 91, of: 90, sex: 'm', n: 'James Lincicome', b: '1812', d: '1910', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + '9C3B-4T7']] },
+  { id: 92, of: 90, sex: 'f', n: 'Mary Ann Weekley', b: '1820', d: '1882', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + '9C3B-4T7']] },
+  { id: 93, of: 44, sex: 'f', n: 'Nellie Florence Milligan', b: 'Deavertown, Ohio', l: 'proven', w: 'Named on Thomas’s birth record.', s: [['Thomas’s birth record', FS + 'X663-RG4'], ['Marriage', FS + 'XZTH-FX5']] },
+  { id: 94, of: 93, sex: 'm', n: 'Thomas C. Milligan', l: 'proven', w: 'Named as Nellie’s father in her 1905 marriage record.', s: [['Nellie’s marriage', FS + 'XZTH-FX5']] },
+  { id: 95, of: 94, sex: 'm', n: 'Alfred Perry Milligan', b: '1831', d: '1914', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KC5S-JRQ']] },
+  { id: 96, of: 94, sex: 'f', n: 'Rachel Iliff', b: '1840', d: '1917', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KC5S-JRQ']] },
+  { id: 97, of: 93, sex: 'f', n: 'Alice Driggs', l: 'proven', w: 'Named as Nellie’s mother in her 1905 marriage record. A user tree calls her Almeda.', s: [['Nellie’s marriage', FS + 'XZTH-FX5']] },
+  { id: 98, of: 97, sex: 'm', n: 'Joseph Brown Driggs', b: '1833', d: '1923', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KC5S-JRQ']] },
+  { id: 99, of: 97, sex: 'f', n: 'Henrietta Brown', b: '1839', d: '1934', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KC5S-JRQ']] },
+  { id: 45, of: 43, sex: 'f', n: 'Juanita Womble (Wamsley)', b: '23 Jan 1911', d: '27 Dec 2000', l: 'proven', w: 'Named as Thom’s mother in Thom’s obituary. Her marriage record and the 1930 census say Womble, which is likelier to be her birth name. Her grave and Thom’s obituary say Wamsley. By 1950 she had married Bernard Abel of Pekin.', s: [['Thomas Matheney obituary, Dignity Memorial'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB'], ['1950 census', FS + '6X1Z-Y1PP'], ['Grave', FS + 'QVL4-G2Y8']] },
+  { id: 100, of: 45, sex: 'm', n: 'James Stanley Womble', b: '1881', d: '1936', l: 'lead', w: 'The surname Womble fits Juanita’s early records, but his first name and dates come from a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'L6DQ-Z6K']] },
+  { id: 101, of: 45, sex: 'f', n: 'Lillian, later Martin', b: 'About 1892, Illinois', l: 'proven', w: 'Juanita’s mother in the census, later Mrs. Elmer Martin. She was living with Thomas and Juanita in 1940. A user tree calls her Lillian Etta Gray, which has not been checked.', s: [['1930 census', FS + 'XSY4-V1B'], ['1940 census', FS + 'KWZT-4BB']] },
+  { id: 46, of: 42, sex: 'f', n: 'Jennie L. Carroll', b: '8 Sep 1930, Cabot, Vermont', d: '16 Mar 2018, Pekin, Illinois', l: 'proven', w: 'Her obituary names a son Thomas and a granddaughter matching Amber. She married Thom on 28 Nov 1953 at Granby, Connecticut.', s: [['Jennie Matheney obituary, Dignity Memorial']] },
+  { id: 47, of: 46, sex: 'm', n: 'Stuart J. Carroll', b: 'About 1898, Canada', l: 'proven', w: 'Named as Jennie’s father in her obituary, and the 1940 census agrees. He married Edna on 19 Jul 1924 at Cabot, Vermont.', s: [['Jennie Matheney obituary, Dignity Memorial'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
+  { id: 102, of: 47, sex: 'm', n: 'John McNally Carroll', b: '10 Apr 1862, Quebec', d: '7 Dec 1935, Vermont', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55'], ['Death record', FS + 'F8RC-NXN']] },
+  { id: 103, of: 102, sex: 'm', n: 'James Carroll', l: 'proven', w: 'Named as a parent on John’s death record.', s: [['John’s death record', FS + 'F8RC-NXN']] },
+  { id: 104, of: 102, sex: 'f', n: 'Mary J. Ready', l: 'proven', w: 'Named as a parent on John’s death record.', s: [['John’s death record', FS + 'F8RC-NXN']] },
+  { id: 105, of: 47, sex: 'f', n: 'Mary Robinson', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55']] },
+  { id: 48, of: 46, sex: 'f', n: 'Edna A. Harvey', b: 'About 1900', l: 'proven', w: 'Named as Jennie’s mother in her obituary, and the 1940 census agrees.', s: [['Jennie Matheney obituary, Dignity Memorial'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
+  { id: 106, of: 48, sex: 'm', n: 'Charles Ivers Harvey', b: '3 Apr 1871, Woodbury, Vermont', d: '11 Aug 1958, Cabot, Vermont', l: 'proven', w: 'Named in Edna’s marriage record. He married Ada on 5 Jun 1894.', s: [['Edna’s marriage', FS + 'QPQR-BBRM'], ['Death record', FS + 'KFBJ-468']] },
+  { id: 107, of: 106, sex: 'm', n: 'Thomas Harvey', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records.', s: [['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
+  { id: 108, of: 106, sex: 'f', n: 'Abbie Bliss', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records.', s: [['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
+  { id: 109, of: 48, sex: 'f', n: 'Ada A. Perkins', l: 'proven', w: 'Named in Edna’s marriage record.', s: [['Edna’s marriage', FS + 'QPQR-BBRM']] },
+  { id: 49, of: 41, sex: 'f', n: 'Deborah Bell', living: true, b: '20 Nov 1959', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
+  { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
+  { id: 51, of: 50, sex: 'm', n: 'Orel L. (Oral Leo) Bell', b: '23 May 1901, Henry, Illinois', d: '7 Oct 1959, Peoria, Illinois', l: 'probable', w: 'The link to Raymond comes from the family file. No record has been checked for it yet. Orel’s draft card confirms Henry, Illinois.', s: [['Family file'], ['Draft card', FS + '78WS-R33Z']] },
+  { id: 52, of: 51, sex: 'm', n: 'Abraham Bell', b: '22 Dec 1869', d: '22 Jul 1934, Peoria County, Illinois', l: 'proven', w: 'Three censuses list Orel as his son.', s: [['1910 census', FS + 'MK6L-FBX'], ['1920 census', FS + 'MJHN-1X2'], ['1930 census', FS + 'XS1L-BHH']] },
+  { id: 53, of: 52, sex: 'm', n: 'James Bell', b: '1833, England', d: '16 May 1906, Henry, Illinois', l: 'proven', w: 'Named on Abraham’s death record, and Abraham is his son in the 1880 census.', s: [['Abraham’s death record', FS + 'NQ4G-FKQ'], ['1880 census', FS + 'MXN7-FFN'], ['Find a Grave', FG + '280857694/james-bell']] },
+  { id: 54, of: 52, sex: 'f', n: 'Mary Ann Dodd', b: 'About 1838, Cumberland, England', d: '27 Jul 1876, Saratoga Township, Illinois', l: 'probable', w: 'Abraham is a baby in her home in the 1870 census. His death record gives his mother as unknown.', s: [['1870 census', FS + 'M6HZ-46K'], ['Death notice', 'http://genealogytrails.com/ill/marshall/deaths/be-death.html']] },
+  { id: 55, of: 51, sex: 'f', n: 'Fannie C. Horner', b: 'About 1875', l: 'proven', w: 'Three censuses list Orel as her son. Her surname is only probable: a daughter’s death record is indexed as “Homer”, probably a misreading of Horner.', s: [['1910 census', FS + 'MK6L-FBX'], ['Bertha Bell’s death record', FS + 'NQGG-8SK']] },
+  { id: 56, of: 55, sex: 'm', n: 'Samuel Horner', b: 'New Jersey', d: '20 Sep 1900', l: 'probable', w: 'A Fannie of the right age is his daughter at Henry in the 1880 census, and his New Jersey birth matches what Fannie Bell reported for her father.', s: [['1880 census', FS + 'MXV5-HKX']] },
+  { id: 57, of: 56, sex: 'm', n: 'Joel P. Horner', b: '1815', d: '1889', l: 'lead', w: 'From an online tree only. It says he married Ann on 9 May 1837 at Camden, New Jersey.', s: [['Online tree', FT + 'LWVZ-4SQ']] },
+  { id: 58, of: 56, sex: 'f', n: 'Ann Garwood', b: '1811', d: '1895', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'LWVZ-4SQ']] },
+  { id: 59, of: 55, sex: 'f', n: 'Emily Anna Wood', l: 'probable', w: 'Same 1880 census evidence as Samuel. The birthplace given for Fannie Bell’s mother varies between records.', s: [['1880 census', FS + 'MXV5-HKX']] },
+  { id: 60, of: 50, sex: 'f', n: 'Martha Eva Evans', b: '9 Dec 1900, Lucas, Iowa', d: 'May 1977, Peoria, Illinois', l: 'probable', w: 'The link to Raymond comes from the family file. No record has been checked for it yet. Obituaries confirm that she married O. L. Bell and lived in Peoria.', s: [['Family file'], ['Brother John’s 1923 obituary', FG + '69219311/john-evans']] },
+  { id: 61, of: 60, sex: 'm', n: 'William E. Evans', b: '26 Mar 1859, Aberdare, Wales', d: '6 Feb 1935, Des Moines, Iowa', l: 'proven', w: 'His obituary names his daughter Martha Bell of Peoria, and her delayed birth record names him. He left Wales at age four.', s: [['Obituary on Find a Grave', FG + '58039413/william_e-evans'], ['Martha’s delayed birth record', FS + 'Q246-V3RN']] },
+  { id: 62, of: 61, sex: 'm', n: 'John R. Evans', b: '11 Dec 1836, Llanelli, Wales', d: '5 Mar 1917, Lucas, Iowa', l: 'proven', w: 'Named in William’s obituary. His dates come only from Find a Grave.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['Find a Grave', FG + '44613492/john_r-evans']] },
+  { id: 63, of: 61, sex: 'f', n: 'Lucy Williams', b: 'Feb 1837, Neath, Wales', d: '1928, Lucas, Iowa', l: 'proven', w: 'William’s obituary names her as Lucy. Her maiden name and dates come only from Find a Grave.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['Find a Grave', FG + '44613538/lucy-evans']] },
+  { id: 64, of: 60, sex: 'f', n: 'Martha Dinah Griffiths', b: '16 Jun 1866, near Bozeman, Montana', d: '17 Jan 1935, Des Moines, Iowa', l: 'proven', w: 'Her obituary names her daughter Martha Bell of Peoria. Her family came to Lucas in 1876.', s: [['Obituary on Find a Grave', FG + '58041938/martha_dinah-evans']] },
+  { id: 65, of: 64, sex: 'm', n: 'John T. Griffiths', l: 'proven', w: 'Named in Martha Dinah’s obituary.', s: [['Martha Dinah’s obituary', FG + '58041938/martha_dinah-evans']] },
+  { id: 66, of: 65, sex: 'm', n: 'David Griffiths', b: 'About 1805, South Wales', d: '26 Dec 1871, Bevier, Missouri', l: 'probable', w: 'Martha Dinah’s obituary calls Gomer T. Griffiths her uncle, and Gomer’s biography names these parents. That John was their son is an inference.', s: [['Biography of Gomer T. Griffiths', 'https://restorationbookstore.org/pages/apostle-gomer-t-griffiths']] },
+  { id: 67, of: 65, sex: 'f', n: 'Martha Davis', b: '12 Feb 1819, Llandovery, Wales', l: 'probable', w: 'Same evidence as David.', s: [['Biography of Gomer T. Griffiths', 'https://restorationbookstore.org/pages/apostle-gomer-t-griffiths']] },
+  { id: 68, of: 64, sex: 'f', n: 'Amelia Griffiths', sub: 'Maiden name likely Jones', l: 'proven', w: 'Named as Amelia in Martha Dinah’s obituary. Memorials for two sons give her maiden name as Jones, and one page says Janes.', s: [['Martha Dinah’s obituary', FG + '58041938/martha_dinah-evans'], ['Son John J.’s page', FG + '59777937/john-j-griffiths'], ['Son Lorenzo’s page', FG + '59777932/lorenzo-griffiths']] },
+  { id: 69, of: 49, sex: 'f', n: 'Beryl Boyer', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const W = 216, H = 58, COL = 272, ROW = 72, TOP = 34;
+const by = new Map(people.map(p => [p.id, p]));
+for (const p of people) {
+  p.up = people.filter(x => x.of === p.id);
+}
+// Generation and family colour are set from the root outward, so row order in the list doesn't matter.
+const root = people.find(p => !p.of);
+const rank = (p, g, fam) => { p.g = g; p.fam = fam; p.up.forEach((x, i) => rank(x, g + 1, g === 1 ? (p.sex === 'm' ? 1 : 3) + i : fam)); };
+rank(root, 0, 0);
+const stage = $('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const small = () => innerWidth <= 820;
+const behind = p => p.up.reduce((n, x) => n + 1 + behind(x), 0);
+const line = p => { const out = []; for (let x = p; x; x = by.get(x.of)) out.push(x); return out; };
+
+// Text
+const year = s => (String(s).match(/\d{4}/) || [''])[0];
+const span = p => {
+  if (p.sub) return p.sub;
+  const b = p.b && year(p.b) ? (/^about/i.test(p.b) ? 'c. ' : '') + year(p.b) : '', d = p.d ? (/^before/i.test(p.d) ? 'by ' : '') + year(p.d) : '';
+  return b && d ? b + '–' + d : b ? 'Born ' + b : d ? 'Died ' + d : 'Dates unknown';
+};
+const great = g => g === 3 ? 'Great-' : `${g - 2}× great-`;
+const relation = p => {
+  const m = p.sex === 'm';
+  if (!p.g) return '';
+  if (p.g === 1) return m ? 'Father' : 'Mother';
+  return p.g === 2 ? (m ? 'Grandfather' : 'Grandmother') : great(p.g) + (m ? 'grandfather' : 'grandmother');
+};
+const genName = g => ['Tanner', 'Parents', 'Grandparents'][g] || great(g) + 'grandparents';
+// Cards have room for about 24 characters; the panel always shows the full name.
+const brief = n => { const t = n.replace(/ [“(].*?[”)]/, ''); return t.length > 24 && !t.includes(',') ? t.split(' ')[0] + ' ' + t.split(' ').pop() : t; };
+const label = { proven: 'Proven', probable: 'Probable', lead: 'Unproven' };
+
+// Build every card once; layout decides which are shown.
+const nodes = $('nodes'), edges = $('edges');
+for (const p of people) {
+  p.open = p.g < (small() ? 2 : 3) && p.up.length > 0;
+  p.el = document.createElement('div');
+  p.el.className = 'person';
+  p.el.style.cssText = `--f:var(--f${p.fam});--l:var(--l${p.fam})`;
+  p.el.innerHTML = `<button type="button" class="card" data-id="${p.id}"><b>${esc(brief(p.n))}</b><small>${esc(span(p))}</small></button>${p.up.length ? `<button type="button" class="more" data-more="${p.id}"></button>` : ''}`;
+  nodes.append(p.el);
+  if (p.of) {
+    p.path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.path.setAttribute('class', p.l);
+    p.path.style.stroke = `var(--l${p.fam})`;
+    edges.append(p.path);
+  }
+}
+$('names').innerHTML = people.filter(p => !p.dup).map(p => `<option value="${esc(p.n)}">`).join('');
+$('gens').innerHTML = Array.from({ length: Math.max(...people.map(p => p.g)) + 1 }, (_, g) => `<span>${genName(g)}</span>`).join('');
+
+// Layout: columns are generations, rows are the outermost visible people.
+let row, shown = [];
+const place = p => {
+  shown.push(p);
+  p.tx = p.g * COL;
+  if (p.open) { p.up.forEach(place); p.ty = (p.up[0].ty + p.up[p.up.length - 1].ty) / 2; }
+  else { p.ty = row * ROW; row++; }
+};
+const draw = () => {
+  for (const p of shown) {
+    p.el.style.transform = `translate(${p.x}px,${p.y}px)`;
+    if (p.path) {
+      const c = by.get(p.of), x1 = c.x + W + 14, y1 = c.y + H / 2, x2 = p.x, y2 = p.y + H / 2, m = (x1 + x2) / 2 + 6;
+      p.path.setAttribute('d', `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);
+    }
+  }
+};
+let view = { x: 0, y: 0, k: 1 }, raf = 0;
+const paint = () => {
+  $('world').style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
+  stage.style.backgroundPosition = `${view.x}px ${view.y}px`;
+  [...$('gens').children].forEach((s, g) => {
+    s.style.transform = `translateX(${view.x + g * COL * view.k + 14 * view.k}px)`;
+    s.style.visibility = COL * view.k > 150 ? '' : 'hidden';
+  });
+};
+const tween = step => {
+  cancelAnimationFrame(raf);
+  if (calm.matches) return step(1);
+  const t0 = performance.now();
+  const tick = t => { const u = Math.min(1, Math.max(0, (t - t0) / 320)); step(1 - (1 - u) ** 3); if (u < 1) raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick);
+};
+const clampK = k => Math.min(2, Math.max(.15, k));
+const room = () => ({ w: stage.clientWidth, h: stage.clientHeight - (small() && document.body.classList.contains('open') ? $('panel').offsetHeight - 10 : 0) });
+const box = list => ({ x0: Math.min(...list.map(p => p.tx)), x1: Math.max(...list.map(p => p.tx)) + W + 20, y0: Math.min(...list.map(p => p.ty)), y1: Math.max(...list.map(p => p.ty)) + H });
+const fitTo = (list, max = 1.1, min = .15) => {
+  const b = box(list), r = room(), pad = small() ? 14 : 36, h = r.h - TOP - 70;
+  const k = Math.max(min, Math.min(max, (r.w - pad * 2) / (b.x1 - b.x0), (h - 24) / (b.y1 - b.y0)));
+  return { k, x: Math.max(pad, (r.w - (b.x1 - b.x0) * k) / 2) - b.x0 * k, y: TOP + h / 2 + 8 - (b.y0 + b.y1) / 2 * k };
+};
+// Move just enough to bring people into view.
+const reveal = (list, v) => {
+  const b = box(list), r = room(), pad = 24, n = { ...v };
+  if (b.x1 * n.k + n.x > r.w - pad) n.x = r.w - pad - b.x1 * n.k;
+  if (b.x0 * n.k + n.x < pad) n.x = pad - b.x0 * n.k;
+  if (b.y1 * n.k + n.y > r.h - 76) n.y = r.h - 76 - b.y1 * n.k;
+  if (b.y0 * n.k + n.y < TOP + 16) n.y = TOP + 16 - b.y0 * n.k;
+  return n;
+};
+const go = target => {
+  const a = { ...view };
+  tween(u => { for (const q of ['x', 'y', 'k']) view[q] = a[q] + (target[q] - a[q]) * u; paint(); });
+};
+const update = aim => {
+  const was = new Set(shown);
+  shown = []; row = 0; place(root);
+  for (const p of people) {
+    const on = shown.includes(p);
+    p.el.hidden = !on;
+    if (p.path) p.path.style.display = on ? '' : 'none';
+    const m = p.el.querySelector('.more');
+    if (m) { m.textContent = p.open ? '−' : behind(p); m.setAttribute('aria-expanded', p.open); m.setAttribute('aria-label', `${p.open ? 'Hide' : 'Show'} parents of ${p.n}`); }
+  }
+  for (const p of shown) {
+    const c = by.get(p.of);
+    p.ax = was.has(p) ? p.x : c ? c.ax : p.tx;
+    p.ay = was.has(p) ? p.y : c ? c.ay : p.ty;
+  }
+  $('all').textContent = people.every(p => p.open || !p.up.length) ? 'Collapse' : 'Expand all';
+  const a = { ...view }, target = aim();
+  tween(u => {
+    for (const p of shown) { p.x = p.ax + (p.tx - p.ax) * u; p.y = p.ay + (p.ty - p.ay) * u; }
+    for (const q of ['x', 'y', 'k']) view[q] = a[q] + (target[q] - a[q]) * u;
+    draw(); paint();
+  });
+};
+const toggle = p => {
+  p.open = !p.open;
+  const sy = p.y * view.k + view.y;
+  update(() => { const v = { ...view, y: sy - p.ty * view.k }; return reveal(p.open ? [p, ...p.up] : [p], v); });
+};
+
+// Selection
+let picked = null;
+const intro = () => {
+  $('body').replaceChildren($('intro').content.cloneNode(true));
+  const all = people.filter(p => p.g && !p.dup), n = all.length;
+  $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri and Vermont to Quebec, Wales, England, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
+  $('fams').innerHTML = people.filter(p => p.g === 2).map(p => `<button type="button" data-fam="${p.id}" style="--f:var(--f${p.fam})">${['Allen', 'Schoenfeldt and Junker', 'Matheney and Carroll', 'Bell and Evans'][p.fam - 1]}</button>`).join('');
+};
+const kin = (title, list) => list.length ? `<h3>${title}</h3><div class="kin">${list.map(p => `<button type="button" data-go="${p.id}">${esc(p.n)}</button>`).join('')}</div>` : '';
+const select = (p, move = true) => {
+  picked = p;
+  document.body.classList.toggle('open', !!p);
+  document.body.classList.toggle('picked', !!p);
+  stage.classList.toggle('focus', !!p && p !== root);
+  const on = new Set(p ? line(p) : []);
+  for (const x of people) {
+    x.el.classList.toggle('on', on.has(x)); x.el.classList.toggle('sel', x === p);
+    x.path?.classList.toggle('on', on.has(x));
+  }
+  $('panel').scrollTop = 0;
+  if (!p) { $('q').value = ''; return intro(); }
+  const child = by.get(p.of);
+  $('body').innerHTML = `<h2>${esc(p.n)}</h2>${p.g ? `<p class="rel">Tanner’s ${relation(p)[0].toLowerCase() + relation(p).slice(1)}${p.sub ? '. ' + esc(p.sub) : ''}</p>` : ''}`
+    + `<dl><dt>Born</dt><dd>${esc(p.b || 'Unknown')}</dd>${p.living ? '' : `<dt>Died</dt><dd>${esc(p.d || 'Unknown')}</dd>`}</dl>`
+    + (child ? `<h3>${label[p.l]} link to ${esc(child.n)}</h3>` : '') + `<p>${esc(p.w)}</p>`
+    + kin('Parents', p.up) + kin('Child', child ? [child] : [])
+    + (child ? `<h3>Sources</h3><ul>${p.s.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul>` : '');
+  if (!move) return;
+  const hidden = line(p).slice(1).filter(x => !x.open);
+  if (hidden.length) { hidden.forEach(x => { x.open = true; }); update(() => reveal([p], { ...view, k: Math.max(view.k, .75) })); }
+  else go(reveal([p], view));
+};
+const visit = id => { const p = by.get(+id); select(p); p.el.querySelector('.card').focus({ preventScroll: true }); };
+
+document.addEventListener('click', e => {
+  if (moved) return;
+  const t = e.target.closest('[data-id],[data-more],[data-go],[data-fam]');
+  if (!t) { if (e.target === stage || e.target === $('world')) select(null); return; }
+  if (t.dataset.id) select(by.get(+t.dataset.id));
+  else if (t.dataset.more) toggle(by.get(+t.dataset.more));
+  else if (t.dataset.go) visit(t.dataset.go);
+  else {
+    const p = by.get(+t.dataset.fam), all = [];
+    const walk = x => { all.push(x); x.open = x.up.length > 0; x.up.forEach(walk); };
+    root.open = by.get(p.of).open = true;
+    for (const x of people) if (x.g >= 2) x.open = false;
+    walk(p);
+    if (small()) document.body.classList.remove('open');
+    update(() => fitTo(all, 1, .5));
+  }
+});
+$('close').onclick = () => select(null);
+$('about').onclick = () => { const o = document.body.classList.contains('open') && !picked; select(null); document.body.classList.toggle('open', !o); $('panel').scrollTop = 0; };
+$('fit').onclick = () => go(fitTo(shown));
+$('all').onclick = () => {
+  const full = people.every(p => p.open || !p.up.length);
+  for (const p of people) p.open = p.up.length > 0 && (!full || p.g < 3);
+  update(() => fitTo(shown));
+};
+const seek = v => { v = v.trim().toLowerCase(); return v && (people.find(p => p.n.toLowerCase() === v) || people.find(p => v.split(/\s+/).every(w => p.n.toLowerCase().includes(w)))); };
+$('q').addEventListener('input', e => { const p = people.find(x => x.n === e.target.value); if (p) select(p); });
+$('find').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = seek($('q').value);
+  $('q').setCustomValidity(p || !$('q').value ? '' : 'No one by that name');
+  if (p) select(p); else $('q').reportValidity();
+});
+$('q').addEventListener('input', () => $('q').setCustomValidity(''));
+
+// Pan and zoom
+const zoom = (f, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) => { const k = clampK(view.k * f), r = k / view.k; return { k, x: cx - (cx - view.x) * r, y: cy - (cy - view.y) * r }; };
+$('in').onclick = () => go(zoom(1.35));
+$('out').onclick = () => go(zoom(1 / 1.35));
+// Finish a running layout animation at once, so a gesture never leaves cards half way.
+const settle = () => { cancelAnimationFrame(raf); for (const p of shown) { p.x = p.tx; p.y = p.ty; } draw(); };
+stage.addEventListener('wheel', e => {
+  e.preventDefault(); settle();
+  const s = stage.getBoundingClientRect(), u = e.deltaMode ? 16 : 1;
+  view = e.ctrlKey || e.metaKey ? zoom(Math.exp(-e.deltaY * u * .01), e.clientX - s.left, e.clientY - s.top) : { ...view, x: view.x - e.deltaX * u, y: view.y - e.deltaY * u };
+  paint();
+}, { passive: false });
+const fingers = new Map();
+let moved = false, start = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.tools')) { moved = false; return; }
+  if (!fingers.size) { moved = false; start = [e.clientX, e.clientY]; }
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+});
+addEventListener('pointermove', e => {
+  const old = fingers.get(e.pointerId);
+  if (!old) return;
+  if (!moved && fingers.size < 2 && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 5) return;
+  if (!moved) { moved = true; settle(); stage.classList.add('drag'); }
+  const pts = [...fingers.values()], now = [e.clientX, e.clientY];
+  if (fingers.size === 1) view = { ...view, x: view.x + now[0] - old[0], y: view.y + now[1] - old[1] };
+  else {
+    const other = pts.find(p => p !== old), s = stage.getBoundingClientRect();
+    view = zoom(Math.hypot(now[0] - other[0], now[1] - other[1]) / Math.max(1, Math.hypot(old[0] - other[0], old[1] - other[1])), other[0] - s.left, other[1] - s.top);
+  }
+  fingers.set(e.pointerId, now);
+  paint();
+});
+const lift = e => { fingers.delete(e.pointerId); if (!fingers.size) { stage.classList.remove('drag'); setTimeout(() => { moved = false; }); } };
+addEventListener('pointerup', lift);
+addEventListener('pointercancel', lift);
+
+// Keyboard: left to the child, right to the father, up and down within a generation.
+stage.addEventListener('keydown', e => {
+  const card = e.target.closest('.card');
+  if (!card || !/^Arrow/.test(e.key)) return;
+  e.preventDefault();
+  const p = by.get(+card.dataset.id), peers = shown.filter(x => x.g === p.g), i = peers.indexOf(p);
+  const to = { ArrowLeft: by.get(p.of), ArrowRight: p.up[0], ArrowUp: peers[i - 1], ArrowDown: peers[i + 1] }[e.key];
+  if (to) visit(to.id);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.matches('.open,.picked')) select(null); });
+stage.addEventListener('scroll', () => { stage.scrollLeft = stage.scrollTop = 0; });
+
+intro();
+shown = []; row = 0; place(root);
+for (const p of shown) { p.x = p.tx; p.y = p.ty; }
+const first = () => {
+  if (small()) { view = fitTo(shown, 1, .9); view.x = 14; } else view = fitTo(shown);
+};
+first(); update(() => ({ ...view })); settle(); paint();
+addEventListener('resize', () => { go(fitTo(picked ? [picked] : shown, view.k, small() ? .9 : .15)); });
+}
+</script>
+</body>
+</html>
