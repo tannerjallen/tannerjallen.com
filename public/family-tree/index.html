@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allen family tree</title>
-<meta name="claude:search" content="An interactive family tree graph of Tanner Allen's ancestors. Drag to pan, zoom, expand generations, search by name, and select a person to see dates, evidence and sources and highlight the line back to Tanner. Line styles show which parent links are proven, probable or only leads. Like a genealogy or ancestry chart.">
+<meta name="claude:search" content="An interactive family tree graph of Tanner Allen's ancestors. Drag to pan, zoom, expand generations, search by name, and select a person to see dates and what each record says and highlight the line back to Tanner. Line styles show which parent links are proven, probable or only leads. Like a genealogy or ancestry chart.">
 <meta name="description" content="Explore the Allen, Schoenfeldt, Junker, Matheney and Bell families, traced back to Quebec, Wales, England, Germany and Poland, with the evidence for each link.">
 <script>
   // Match tannerjallen.com's theme preference before first paint.
@@ -27,6 +27,7 @@
   --soft: light-dark(#5e616a, #a4a7b0);
   --rule: light-dark(#dfe0e4, #303238);
   --dot: light-dark(#d9dbe0, #2a2c31);
+  --card: light-dark(#f3f3f5, #232529);
   --focus: light-dark(#141518, #ffffff);
   /* One colour per grandparent's family: fill and line. */
   --f0: light-dark(#e9e9ec, #2b2d32); --l0: light-dark(#6b6e78, #9a9ea8);
@@ -94,6 +95,12 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 .key path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .fams { display: grid; gap: 6px; }
 .fams button { width: 100%; text-align: left; border-color: transparent; background: var(--f); }
+.panel article { background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 8px 0; }
+.panel h4 { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+.panel article p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.panel article a { display: inline-block; padding: 8px 0 2px; font-size: 14px; font-weight: 500; }
+.panel .also { color: var(--soft); font-size: 14px; }
+.panel .also button { min-height: 0; min-width: 0; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
 .panel .foot { font-size: 14px; color: var(--soft); margin-top: 24px; }
 #close { margin-top: 24px; }
 
@@ -134,7 +141,7 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 <template id="intro">
   <h2>Eight generations, back to about 1805</h2>
   <p id="count"></p>
-  <p>Drag to move around. Select a person for the evidence, or a numbered circle to show the parents behind it.</p>
+  <p>Drag to move around. Select a person to see the records behind them, or a numbered circle to show the parents behind it.</p>
   <h3>Jump to a family</h3>
   <div class="fams" id="fams"></div>
   <h3>How sure is each link?</h3>
@@ -152,7 +159,7 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
     <li>Juanita Womble’s 1911 birth record, and the parents of Mary Robinson and Ada Perkins</li>
     <li>Raymond Bell’s birth record, and Abraham and Fannie Bell’s marriage</li>
   </ul>
-  <p class="foot">Most records were read as indexes and transcriptions, not original images. Obituaries that name living relatives are cited without a link. Updated 24 December 2026.</p>
+  <p class="foot">Most records were read as indexes and transcriptions, not original images. FamilySearch records need a free sign-in to open. Updated 24 December 2026.</p>
 </template>
 
 <script>
@@ -166,36 +173,36 @@ const people = [
   { id: 1, n: 'Tanner Allen', living: true, b: '2 Mar 2000', w: 'The starting point of this tree.', s: [['Family file']] },
   { id: 2, of: 1, sex: 'm', n: 'Tim Allen', living: true, b: '4 Jan 1980', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 3, of: 2, sex: 'm', n: 'Thomas Allen', living: true, l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
-  { id: 4, of: 3, sex: 'm', n: 'Jackie Lee “Jack” Allen', b: '3 Jun 1931, Peoria, Illinois', d: '1 Oct 2013, Peoria, Illinois', l: 'proven', w: 'His obituary names his son Thomas. He married at Cuba, Illinois, on 29 Jan 1949 and worked at Caterpillar for 36 years.', s: [['Jackie Allen obituary, Dignity Memorial']] },
-  { id: 5, of: 4, sex: 'm', n: 'Gerald Lee Allen', b: '7 Nov 1909, Morley, Missouri', d: '26 May 1997', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris. He married Amelia on 18 Aug 1928 in Mississippi County, Arkansas. Social Security gives his birth year as 1908.', s: [['Morris Dean Allen obituary, Dignity Memorial'], ['Draft card', FS + 'QPWM-9MBV'], ['Social Security record', FS + '6K31-11Y4'], ['1940 census', FS + 'KWCR-PZF'], ['Marriage', FS + 'Q21Q-DJ7N']] },
+  { id: 4, of: 3, sex: 'm', n: 'Jackie Lee “Jack” Allen', b: '3 Jun 1931, Peoria, Illinois', d: '1 Oct 2013, Peoria, Illinois', l: 'proven', w: 'His obituary names his son Thomas. He married at Cuba, Illinois, on 29 Jan 1949 and worked at Caterpillar for 36 years.', s: [['Jackie Allen obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jackie-allen-9362149']] },
+  { id: 5, of: 4, sex: 'm', n: 'Gerald Lee Allen', b: '7 Nov 1909, Morley, Missouri', d: '26 May 1997', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris. He married Amelia on 18 Aug 1928 in Mississippi County, Arkansas. Social Security gives his birth year as 1908.', s: [['Morris Dean Allen obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/m-allen-11372696'], ['Draft card', FS + 'QPWM-9MBV'], ['Social Security record', FS + '6K31-11Y4'], ['1940 census', FS + 'KWCR-PZF'], ['Marriage', FS + 'Q21Q-DJ7N']] },
   { id: 70, of: 5, sex: 'm', n: 'Everett B. Allen', b: 'About 1885, Illinois', l: 'probable', w: 'The 1920 census shows his son Gerald, 11, in Scott County, Missouri, where Gerald’s draft card says he was born, and Everett later lived in Peoria too. No record found names him as father of the Gerald who married Amelia. His own parents are unknown, so the Allen line stops here.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K'], ['1940 census', FS + 'KWTF-FVF']] },
   { id: 71, of: 5, sex: 'f', n: 'Annie Penny', b: 'About 1887, Missouri', l: 'probable', w: 'Same evidence as Everett. They married on 24 Nov 1904 in Cape Girardeau, Missouri.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K']] },
   { id: 72, of: 71, sex: 'm', n: 'G. Columbus Penny', l: 'proven', w: 'Named as a parent of Annie. The family lived at Appleton, Cape Girardeau County, Missouri, in 1900.', s: [['Annie’s marriage', FS + 'QKZW-SJPQ'], ['1900 census', FS + 'M3CM-VXM']] },
   { id: 73, of: 72, sex: 'm', n: 'John Monroe Penny', b: '1833', d: '1911', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
   { id: 74, of: 72, sex: 'f', n: 'Susana Drum', b: '1835', d: '1914', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
   { id: 75, of: 71, sex: 'f', n: 'Julia Penny', l: 'proven', w: 'Named as a parent of Annie. The family lived at Appleton, Cape Girardeau County, Missouri, in 1900. Her maiden name is unknown.', s: [['Annie’s marriage', FS + 'QKZW-SJPQ'], ['1900 census', FS + 'M3CM-VXM']] },
-  { id: 6, of: 4, sex: 'f', n: 'Amelia M. Rockett', b: '15 Apr 1910, Oran, Missouri', d: '10 Oct 1993', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris.', s: [['Morris Dean Allen obituary, Dignity Memorial'], ['Amelia Allen obituary record, 1993'], ['Marriage', FS + 'Q21Q-DJ7N']] },
-  { id: 76, of: 6, sex: 'm', n: 'Albert M. Rockett', b: '10 Nov 1862, Missouri', d: '20 Oct 1935', l: 'proven', w: 'Named as Amelia’s father in her obituary record, and the 1920 census agrees. He married Amelia Waggoner on 1 Oct 1908 in Scott County, Missouri.', s: [['Amelia Allen obituary record, 1993'], ['1920 census', FS + 'M888-2PT'], ['1908 marriage', FS + '7916-3V2M'], ['Grave', FS + '6B5H-BCF2']] },
+  { id: 6, of: 4, sex: 'f', n: 'Amelia M. Rockett', b: '15 Apr 1910, Oran, Missouri', d: '10 Oct 1993', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris.', s: [['Morris Dean Allen obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/m-allen-11372696'], ['Amelia Allen obituary record, 1993', FS + 'QK4Z-2W7C'], ['Marriage', FS + 'Q21Q-DJ7N']] },
+  { id: 76, of: 6, sex: 'm', n: 'Albert M. Rockett', b: '10 Nov 1862, Missouri', d: '20 Oct 1935', l: 'proven', w: 'Named as Amelia’s father in her obituary record, and the 1920 census agrees. He married Amelia Waggoner on 1 Oct 1908 in Scott County, Missouri.', s: [['Amelia Allen obituary record, 1993', FS + 'QK4Z-2W7C'], ['1920 census', FS + 'M888-2PT'], ['1908 marriage', FS + '7916-3V2M'], ['Grave', FS + '6B5H-BCF2']] },
   { id: 77, of: 76, sex: 'm', n: 'Leander Washington Rockett', b: '1827', d: '1869', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
   { id: 78, of: 76, sex: 'f', n: 'Mary Jane Watters', b: '1838', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KCTQ-HWF']] },
-  { id: 79, of: 6, sex: 'f', n: 'Amelia Waggoner', b: '28 Sep 1866, Germany', d: '1 Sep 1949', l: 'proven', w: 'Named as Amelia’s mother in her obituary record, and the 1920 census agrees. She was Mrs. Britt when she married Albert. Most censuses give Germany as her birthplace.', s: [['Amelia Allen obituary record, 1993'], ['1920 census', FS + 'M888-2PT'], ['1908 marriage', FS + '7916-3V2M'], ['Grave', FS + 'QVGD-36B8']] },
-  { id: 7, of: 3, sex: 'f', n: 'Bonnie Lou Sweet', b: '30 Nov 1931', d: '20 Mar 2020', l: 'proven', w: 'Named as Jackie’s wife in his obituary, which also names their son Thomas.', s: [['Jackie Allen obituary, Dignity Memorial'], ['Bonnie Allen obituary record, 2020']] },
-  { id: 80, of: 7, sex: 'm', n: 'Henry B. Sweet', b: '2 Jun 1880', d: '28 Jan 1968', l: 'proven', w: 'Named as Bonnie’s father in her obituary record. He is buried in Canton, Illinois.', s: [['Bonnie Allen obituary record, 2020'], ['Grave', FS + 'QVVR-B8LV']] },
+  { id: 79, of: 6, sex: 'f', n: 'Amelia Waggoner', b: '28 Sep 1866, Germany', d: '1 Sep 1949', l: 'proven', w: 'Named as Amelia’s mother in her obituary record, and the 1920 census agrees. She was Mrs. Britt when she married Albert. Most censuses give Germany as her birthplace.', s: [['Amelia Allen obituary record, 1993', FS + 'QK4Z-2W7C'], ['1920 census', FS + 'M888-2PT'], ['1908 marriage', FS + '7916-3V2M'], ['Grave', FS + 'QVGD-36B8']] },
+  { id: 7, of: 3, sex: 'f', n: 'Bonnie Lou Sweet', b: '30 Nov 1931', d: '20 Mar 2020', l: 'proven', w: 'Named as Jackie’s wife in his obituary, which also names their son Thomas.', s: [['Jackie Allen obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jackie-allen-9362149'], ['Bonnie Allen obituary record, 2020', FS + 'XMKW-RM1C']] },
+  { id: 80, of: 7, sex: 'm', n: 'Henry B. Sweet', b: '2 Jun 1880', d: '28 Jan 1968', l: 'proven', w: 'Named as Bonnie’s father in her obituary record. He is buried in Canton, Illinois.', s: [['Bonnie Allen obituary record, 2020', FS + 'XMKW-RM1C'], ['Grave', FS + 'QVVR-B8LV']] },
   { id: 81, of: 80, sex: 'm', n: 'George Sweet', l: 'proven', w: 'Listed as Henry’s parent in the census. The family lived in Banner Township, Fulton County, Illinois, in 1900.', s: [['1900 census', FS + 'MSW9-L9H'], ['1920 census', FS + 'MJW1-4X5']] },
   { id: 82, of: 80, sex: 'f', n: 'Christina H. Sweet', l: 'proven', w: 'Listed as Henry’s parent in the census. The family lived in Banner Township, Fulton County, Illinois, in 1900. Her maiden name is unknown.', s: [['1900 census', FS + 'MSW9-L9H'], ['1920 census', FS + 'MJW1-4X5']] },
-  { id: 83, of: 7, sex: 'f', n: 'Flora M. Irons', b: '3 Oct 1888', d: '22 Dec 1977', l: 'proven', w: 'Named as Bonnie’s mother in her obituary record. She is buried in Canton, Illinois.', s: [['Bonnie Allen obituary record, 2020'], ['Grave', FS + 'QVVR-B8LJ']] },
+  { id: 83, of: 7, sex: 'f', n: 'Flora M. Irons', b: '3 Oct 1888', d: '22 Dec 1977', l: 'proven', w: 'Named as Bonnie’s mother in her obituary record. She is buried in Canton, Illinois.', s: [['Bonnie Allen obituary record, 2020', FS + 'XMKW-RM1C'], ['Grave', FS + 'QVVR-B8LJ']] },
   { id: 84, of: 83, sex: 'm', n: 'William H. Irons', l: 'proven', w: 'Listed as Flora’s parent in the 1900 census, in Fulton County, Illinois.', s: [['1900 census', FS + 'MSW9-W4K']] },
   { id: 85, of: 83, sex: 'f', n: 'Martha M. Irons', l: 'proven', w: 'Listed as Flora’s parent in the 1900 census, in Fulton County, Illinois. Her maiden name is unknown.', s: [['1900 census', FS + 'MSW9-W4K']] },
   { id: 8, of: 2, sex: 'f', n: 'Diane Schoenfeldt', living: true, l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
-  { id: 9, of: 8, sex: 'm', n: 'Veryl Dean Schoenfeldt', b: '10 Aug 1929, Elma, Iowa', d: '26 Jul 2003, Pekin, Illinois', l: 'proven', w: 'A 2006 family obituary ties him to Diane’s family as a great-grandparent.', s: [['Family obituary, 2006'], ['Veryl Schoenfeldt obituary, 2003']] },
-  { id: 10, of: 9, sex: 'm', n: 'Emil Dean Schoenfeldt', b: '25 Sep 1895, Elma, Iowa', d: '7 Jun 1963, Iowa', l: 'proven', w: 'Named as Veryl’s father in Veryl’s obituary. His draft card, bonus file and old-age record all give Elma as his birthplace. He married Ruth on 24 Jul 1922 in Howard County.', s: [['Veryl Schoenfeldt obituary, 2003'], ['WWI draft card', FS + '7T7T-JPPZ'], ['1922 marriage', FS + 'KLWN-HL7'], ['VA index', FS + 'WQQF-SM6Z']] },
+  { id: 9, of: 8, sex: 'm', n: 'Veryl Dean Schoenfeldt', b: '10 Aug 1929, Elma, Iowa', d: '26 Jul 2003, Pekin, Illinois', l: 'proven', w: 'A 2006 family obituary ties him to Diane’s family as a great-grandparent.', s: [['Family obituary, 2006'], ['Veryl Schoenfeldt obituary, 2003', 'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763']] },
+  { id: 10, of: 9, sex: 'm', n: 'Emil Dean Schoenfeldt', b: '25 Sep 1895, Elma, Iowa', d: '7 Jun 1963, Iowa', l: 'proven', w: 'Named as Veryl’s father in Veryl’s obituary. His draft card, bonus file and old-age record all give Elma as his birthplace. He married Ruth on 24 Jul 1922 in Howard County.', s: [['Veryl Schoenfeldt obituary, 2003', 'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763'], ['WWI draft card', FS + '7T7T-JPPZ'], ['1922 marriage', FS + 'KLWN-HL7'], ['VA index', FS + 'WQQF-SM6Z'], ['Old-age tax record', FS + 'QGNG-5R1T']] },
   { id: 11, of: 10, sex: 'm', n: 'August Gottlieb Schoenfeldt', b: '3 Mar 1861, Posen, Prussia', d: '1946', l: 'proven', w: 'Emil is with him in the 1910 and 1920 censuses, and Emil’s marriage record names him as Gottlieb.', s: [['1910 census', FS + 'MGM3-1MN'], ['1920 census', FS + 'M817-961'], ['Emil’s 1922 marriage', FS + 'KLWN-HL7'], ['Headstone on Find a Grave', FG + '151899691/august-schoenfeldt']] },
   { id: 12, of: 11, sex: 'm', n: 'Christoph Schönfeldt', l: 'proven', w: 'Named on August’s 1946 death record. A baptism at Lindenwerder, Posen, has the same birth date and parents.', s: [['August’s 1946 death record', FS + '68CG-YM14'], ['Lindenwerder baptism', FS + '6FC3-FTYH']] },
   { id: 13, of: 11, sex: 'f', n: 'Juliane Schmidt', l: 'proven', w: 'Named as Julia “Smith” on August’s 1946 death record, and as Juliane Schmidt in the Lindenwerder baptism.', s: [['August’s 1946 death record', FS + '68CG-YM14'], ['Lindenwerder baptism', FS + '6FC3-FTYH']] },
   { id: 14, of: 10, sex: 'f', n: 'Augusta Schultz', b: '19 Jan 1868', d: '1948', l: 'proven', w: 'Emil is with her in the 1910 and 1920 censuses, and his marriage record names her as Gusta Schultz.', s: [['1910 census', FS + 'MGM3-1MN'], ['Emil’s 1922 marriage', FS + 'KLWN-HL7'], ['Headstone on Find a Grave', FG + '151899691/august-schoenfeldt']] },
   { id: 15, of: 14, sex: 'm', n: 'William Schultz', sub: 'Also Ruth’s grandfather', dup: true, b: '1828', d: '1915', l: 'probable', w: 'The 1880 census has a Gusta, 12, in his home. No record of Augusta’s own that has been checked names her parents.', s: [['1880 census', FS + 'MD2M-KDZ'], ['Baptism in Posen', FS + '6FC8-26L2']] },
   { id: 16, of: 14, sex: 'f', n: 'Julia Perske', sub: 'Also Ruth’s grandmother', dup: true, b: '1841', d: '1934', l: 'probable', w: 'The 1880 census has a Gusta, 12, in her home, and her 1934 death notice lists a daughter “A. Shanafelt”.', s: [['1880 census', FS + 'MD2M-KDZ'], ['1934 death notice', FS + 'XHWD-VS73']] },
-  { id: 17, of: 9, sex: 'f', n: 'Ruth Minnie Martha Schultz', b: '6 Feb 1906, Chickasaw County, Iowa', d: '12 Sep 1976, Spring Valley, Minnesota', l: 'proven', w: 'Named as Veryl’s mother in Veryl’s obituary. Her baptism and two censuses put her birth in 1906, though other records differ. The Minnesota death index lists her as Ruth Marie Boyer, probably from a later marriage.', s: [['Veryl Schoenfeldt obituary, 2003'], ['1906 baptism', FS + 'QVNY-28RM'], ['1922 marriage', FS + 'KLWN-HLH'], ['Minnesota death index', 'https://www.mnhs.org/search/people/record?uuid=600db926-9361-47d5-bd11-6f033297c028&record_type=death-records&recordType=death-records']] },
+  { id: 17, of: 9, sex: 'f', n: 'Ruth Minnie Martha Schultz', b: '6 Feb 1906, Chickasaw County, Iowa', d: '12 Sep 1976, Spring Valley, Minnesota', l: 'proven', w: 'Named as Veryl’s mother in Veryl’s obituary. Her baptism and two censuses put her birth in 1906, though other records differ. The Minnesota death index lists her as Ruth Marie Boyer, probably from a later marriage.', s: [['Veryl Schoenfeldt obituary, 2003', 'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763'], ['1906 baptism', FS + 'QVNY-28RM'], ['1922 marriage', FS + 'KLWN-HLH'], ['Minnesota death index', 'https://www.mnhs.org/search/people/record?uuid=600db926-9361-47d5-bd11-6f033297c028&record_type=death-records&recordType=death-records']] },
   { id: 18, of: 17, sex: 'm', n: 'Emil J. Schultz', b: 'About 1875, Wisconsin', d: '1950', l: 'proven', w: 'Named in Ruth’s baptism and marriage records. She is with him in the 1910 and 1920 censuses.', s: [['Ruth’s 1906 baptism', FS + 'QVNY-28RM'], ['1910 census', FS + 'ML1X-9W2'], ['1920 census', FS + 'M8BH-9H5']] },
   { id: 19, of: 18, sex: 'm', n: 'William Schultz', b: '1828', d: '1915', l: 'proven', w: 'Named in Emil J.’s 1901 marriage record. The 1880 census agrees.', s: [['1901 marriage', FS + 'XJDT-S2W'], ['1880 census', FS + 'MD2M-KDZ']] },
   { id: 20, of: 19, sex: 'm', n: 'John Schultz', l: 'probable', w: 'Named only on William’s 1915 death record.', s: [['1915 death record', FS + '78QT-1NT2']] },
@@ -207,7 +214,7 @@ const people = [
   { id: 26, of: 25, sex: 'm', n: 'Fred Wichmann', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry. Records disagree on his birth year, 1835 or 1843.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W']] },
   { id: 27, of: 25, sex: 'f', n: 'Minnie Kramer', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W']] },
   { id: 28, of: 8, sex: 'f', n: 'JoAnne Junker', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
-  { id: 29, of: 28, sex: 'm', n: 'Arthur Herman Junker', b: '24 Jul 1898, Beecher, Illinois', d: '31 Aug 1980, Hopkinsville, Kentucky', l: 'proven', w: 'The 1940 census and two family obituaries fit JoAnne as his daughter. His draft card settles his birthplace as Beecher in Will County, not Beecher City.', s: [['1942 draft card', FS + 'QLF9-XCHJ'], ['1940 census']] },
+  { id: 29, of: 28, sex: 'm', n: 'Arthur Herman Junker', b: '24 Jul 1898, Beecher, Illinois', d: '31 Aug 1980, Hopkinsville, Kentucky', l: 'proven', w: 'The 1940 census and two family obituaries fit JoAnne as his daughter. His draft card settles his birthplace as Beecher in Will County, not Beecher City.', s: [['1942 draft card', FS + 'QLF9-XCHJ'], ['1940 census', FS + 'KSJ1-BF6'], ['Son Arthur’s 1930 birth certificate', FS + 'QVPH-1YH7'], ['Robert Junker obituary', 'https://www.kentuckynewera.com/obituaries/article_be0a4378-258c-5ea5-ab4c-b169208963fb.html'], ['Dale Junker obituary', 'https://www.tomblinsonfuneralhome.com/obituaries/dale-junker']] },
   { id: 30, of: 29, sex: 'm', n: 'August D. Junker', b: 'Aug 1871, Illinois', d: '4 Jan 1929, Trimont, Minnesota', l: 'proven', w: 'Arthur is in his household in the 1900 census. He married Alvina on 26 Dec 1897 at Eagle Lake.', s: [['1900 census', FS + 'MSCQ-ZFV'], ['1910 census', FS + 'M2PQ-FXF'], ['Death record', FS + 'CBLH-LPMM']] },
   { id: 31, of: 30, sex: 'm', n: 'Herman Junker', b: 'Jul 1838, Germany', d: '15 Jan 1926', l: 'proven', w: 'He came to the United States in 1866, according to the 1900 census. His death date comes only from an online tree, which also gives a birth date of 31 Jul 1840.', s: [['1900 census', FS + 'MSWG-PJ5'], ['Online tree', FT + 'L8H1-5ZJ']] },
   { id: 32, of: 30, sex: 'f', n: 'Sophia Ohlenkamp', b: '6 Apr 1847, Germany', d: '14 Dec 1907', l: 'proven', w: 'Online trees mix up her parents with those of another Sophie Ohlenkamp, so none are shown.', s: [['Find a Grave index', FS + 'QVL5-4PL2'], ['Beecher Herald index', 'https://will-ilgw.genealogyvillage.com/vitalrecs/deaths/obits/beecher.htm']] },
@@ -218,11 +225,11 @@ const people = [
   { id: 37, of: 33, sex: 'f', n: 'Sophie Stock', b: '16 Sep 1856, Horsten, Germany', d: '13 Nov 1934', l: 'proven', w: 'Named in Alvina’s marriage record. Her dates come only from an online tree.', s: [['Alvina’s 1897 marriage', FS + 'Q28D-FM9V'], ['Online tree', FT + 'K6QK-VRT']] },
   { id: 38, of: 37, sex: 'm', n: 'Johann Heinrich Christoph Stock', b: '1824', d: '1896', l: 'lead', w: 'From an online tree only. It says he married Charlotte at Groß Nenndorf in 1855.', s: [['Online tree', FT + 'K6QK-VRT']] },
   { id: 39, of: 37, sex: 'f', n: 'Charlotte Engel Marie Hartmann', b: '1826', d: '1910', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'K6QK-VRT']] },
-  { id: 40, of: 28, sex: 'f', n: 'Ruby Delia Love', b: '3 Oct 1906, Triumph, Minnesota', d: '12 Apr 1996, Hopkinsville, Kentucky', l: 'probable', w: 'Very likely. The 1940 census and two family obituaries fit, but the birth record that would prove it has not been seen. She married Arthur on 10 Oct 1923 in Jackson County, Minnesota.', s: [['1940 census'], ['Family file (marriage and dates)']] },
+  { id: 40, of: 28, sex: 'f', n: 'Ruby Delia Love', b: '3 Oct 1906, Triumph, Minnesota', d: '12 Apr 1996, Hopkinsville, Kentucky', l: 'probable', w: 'Very likely. The 1940 census and two family obituaries fit, but the birth record that would prove it has not been seen. She married Arthur on 10 Oct 1923 in Jackson County, Minnesota.', s: [['1940 census', FS + 'KSJ1-BF6'], ['Robert Junker obituary', 'https://www.kentuckynewera.com/obituaries/article_be0a4378-258c-5ea5-ab4c-b169208963fb.html'], ['Dale Junker obituary', 'https://www.tomblinsonfuneralhome.com/obituaries/dale-junker'], ['Family file (marriage and dates)']] },
   { id: 41, of: 1, sex: 'f', n: 'Amber Matheney', living: true, b: '2 Jan 1980', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 42, of: 41, sex: 'm', n: 'Thomas Matheney', living: true, b: '29 Nov 1954', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
-  { id: 43, of: 42, sex: 'm', n: 'Thomas L. “Thom” Matheney', b: '21 Mar 1931, Deavertown, Ohio', d: '24 Oct 2018, Pekin, Illinois', l: 'proven', w: 'Jennie’s obituary names a son Thomas and a granddaughter matching Amber. He is buried at Lakeside Cemetery, Pekin.', s: [['Thomas and Jennie Matheney obituaries, Dignity Memorial']] },
-  { id: 44, of: 43, sex: 'm', n: 'Thomas Granville Matheney', b: '21 May 1907, Deavertown, Ohio', d: '5 Sep 1941, Manteno, Illinois', l: 'proven', w: 'Named as Thom’s father in Thom’s obituary. He married Juanita on 19 Apr 1930 at Petersburg, Illinois.', s: [['Thomas Matheney obituary, Dignity Memorial'], ['Death record', FS + 'NQTH-DKC'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB']] },
+  { id: 43, of: 42, sex: 'm', n: 'Thomas L. “Thom” Matheney', b: '21 Mar 1931, Deavertown, Ohio', d: '24 Oct 2018, Pekin, Illinois', l: 'proven', w: 'Jennie’s obituary names a son Thomas and a granddaughter matching Amber. He is buried at Lakeside Cemetery, Pekin.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669']] },
+  { id: 44, of: 43, sex: 'm', n: 'Thomas Granville Matheney', b: '21 May 1907, Deavertown, Ohio', d: '5 Sep 1941, Manteno, Illinois', l: 'proven', w: 'Named as Thom’s father in Thom’s obituary. He married Juanita on 19 Apr 1930 at Petersburg, Illinois.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Death record', FS + 'NQTH-DKC'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB']] },
   { id: 86, of: 44, sex: 'm', n: 'Chalmer Matheney', b: '13 Jan 1878, West Virginia', l: 'proven', w: 'Named on Thomas’s birth record. He married Nellie on 30 Nov 1905 in Morgan County, Ohio.', s: [['Thomas’s birth record', FS + 'X663-RG4'], ['Marriage', FS + 'XZTH-FXL'], ['Draft card', FS + 'X5W2-6ZF']] },
   { id: 87, of: 86, sex: 'm', n: 'Winfield Scott Matheney', b: '16 Nov 1848', d: '15 Mar 1919', l: 'proven', w: 'Named in Chalmer’s marriage record. He married Sallie on 15 Nov 1866 in Noble County, Ohio, and is buried in Deavertown.', s: [['Chalmer’s marriage', FS + 'XZTH-FXL'], ['Marriage', FS + 'XZC9-JG4'], ['Grave', FS + 'QVVW-XP43']] },
   { id: 88, of: 87, sex: 'm', n: 'Eliab Matheney', b: '1817', d: '1898', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + '9C3B-4T7']] },
@@ -237,16 +244,16 @@ const people = [
   { id: 97, of: 93, sex: 'f', n: 'Alice Driggs', l: 'proven', w: 'Named as Nellie’s mother in her 1905 marriage record. A user tree calls her Almeda.', s: [['Nellie’s marriage', FS + 'XZTH-FX5']] },
   { id: 98, of: 97, sex: 'm', n: 'Joseph Brown Driggs', b: '1833', d: '1923', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KC5S-JRQ']] },
   { id: 99, of: 97, sex: 'f', n: 'Henrietta Brown', b: '1839', d: '1934', l: 'lead', w: 'From a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'KC5S-JRQ']] },
-  { id: 45, of: 43, sex: 'f', n: 'Juanita Womble (Wamsley)', b: '23 Jan 1911', d: '27 Dec 2000', l: 'proven', w: 'Named as Thom’s mother in Thom’s obituary. Her marriage record and the 1930 census say Womble, which is likelier to be her birth name. Her grave and Thom’s obituary say Wamsley. By 1950 she had married Bernard Abel of Pekin.', s: [['Thomas Matheney obituary, Dignity Memorial'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB'], ['1950 census', FS + '6X1Z-Y1PP'], ['Grave', FS + 'QVL4-G2Y8']] },
+  { id: 45, of: 43, sex: 'f', n: 'Juanita Womble (Wamsley)', b: '23 Jan 1911', d: '27 Dec 2000', l: 'proven', w: 'Named as Thom’s mother in Thom’s obituary. Her marriage record and the 1930 census say Womble, which is likelier to be her birth name. Her grave and Thom’s obituary say Wamsley. By 1950 she had married Bernard Abel of Pekin.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB'], ['1950 census', FS + '6X1Z-Y1PP'], ['Grave', FS + 'QVL4-G2Y8']] },
   { id: 100, of: 45, sex: 'm', n: 'James Stanley Womble', b: '1881', d: '1936', l: 'lead', w: 'The surname Womble fits Juanita’s early records, but his first name and dates come from a FamilySearch user tree only. No supporting record has been checked.', s: [['FamilySearch user tree', FP + 'L6DQ-Z6K']] },
   { id: 101, of: 45, sex: 'f', n: 'Lillian, later Martin', b: 'About 1892, Illinois', l: 'proven', w: 'Juanita’s mother in the census, later Mrs. Elmer Martin. She was living with Thomas and Juanita in 1940. A user tree calls her Lillian Etta Gray, which has not been checked.', s: [['1930 census', FS + 'XSY4-V1B'], ['1940 census', FS + 'KWZT-4BB']] },
-  { id: 46, of: 42, sex: 'f', n: 'Jennie L. Carroll', b: '8 Sep 1930, Cabot, Vermont', d: '16 Mar 2018, Pekin, Illinois', l: 'proven', w: 'Her obituary names a son Thomas and a granddaughter matching Amber. She married Thom on 28 Nov 1953 at Granby, Connecticut.', s: [['Jennie Matheney obituary, Dignity Memorial']] },
-  { id: 47, of: 46, sex: 'm', n: 'Stuart J. Carroll', b: 'About 1898, Canada', l: 'proven', w: 'Named as Jennie’s father in her obituary, and the 1940 census agrees. He married Edna on 19 Jul 1924 at Cabot, Vermont.', s: [['Jennie Matheney obituary, Dignity Memorial'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
+  { id: 46, of: 42, sex: 'f', n: 'Jennie L. Carroll', b: '8 Sep 1930, Cabot, Vermont', d: '16 Mar 2018, Pekin, Illinois', l: 'proven', w: 'Her obituary names a son Thomas and a granddaughter matching Amber. She married Thom on 28 Nov 1953 at Granby, Connecticut.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669']] },
+  { id: 47, of: 46, sex: 'm', n: 'Stuart J. Carroll', b: 'About 1898, Canada', l: 'proven', w: 'Named as Jennie’s father in her obituary, and the 1940 census agrees. He married Edna on 19 Jul 1924 at Cabot, Vermont.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
   { id: 102, of: 47, sex: 'm', n: 'John McNally Carroll', b: '10 Apr 1862, Quebec', d: '7 Dec 1935, Vermont', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55'], ['Death record', FS + 'F8RC-NXN']] },
   { id: 103, of: 102, sex: 'm', n: 'James Carroll', l: 'proven', w: 'Named as a parent on John’s death record.', s: [['John’s death record', FS + 'F8RC-NXN']] },
   { id: 104, of: 102, sex: 'f', n: 'Mary J. Ready', l: 'proven', w: 'Named as a parent on John’s death record.', s: [['John’s death record', FS + 'F8RC-NXN']] },
   { id: 105, of: 47, sex: 'f', n: 'Mary Robinson', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55']] },
-  { id: 48, of: 46, sex: 'f', n: 'Edna A. Harvey', b: 'About 1900', l: 'proven', w: 'Named as Jennie’s mother in her obituary, and the 1940 census agrees.', s: [['Jennie Matheney obituary, Dignity Memorial'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
+  { id: 48, of: 46, sex: 'f', n: 'Edna A. Harvey', b: 'About 1900', l: 'proven', w: 'Named as Jennie’s mother in her obituary, and the 1940 census agrees.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
   { id: 106, of: 48, sex: 'm', n: 'Charles Ivers Harvey', b: '3 Apr 1871, Woodbury, Vermont', d: '11 Aug 1958, Cabot, Vermont', l: 'proven', w: 'Named in Edna’s marriage record. He married Ada on 5 Jun 1894.', s: [['Edna’s marriage', FS + 'QPQR-BBRM'], ['Death record', FS + 'KFBJ-468']] },
   { id: 107, of: 106, sex: 'm', n: 'Thomas Harvey', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records.', s: [['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
   { id: 108, of: 106, sex: 'f', n: 'Abbie Bliss', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records.', s: [['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
@@ -263,7 +270,7 @@ const people = [
   { id: 58, of: 56, sex: 'f', n: 'Ann Garwood', b: '1811', d: '1895', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'LWVZ-4SQ']] },
   { id: 59, of: 55, sex: 'f', n: 'Emily Anna Wood', l: 'probable', w: 'Same 1880 census evidence as Samuel. The birthplace given for Fannie Bell’s mother varies between records.', s: [['1880 census', FS + 'MXV5-HKX']] },
   { id: 60, of: 50, sex: 'f', n: 'Martha Eva Evans', b: '9 Dec 1900, Lucas, Iowa', d: 'May 1977, Peoria, Illinois', l: 'probable', w: 'The link to Raymond comes from the family file. No record has been checked for it yet. Obituaries confirm that she married O. L. Bell and lived in Peoria.', s: [['Family file'], ['Brother John’s 1923 obituary', FG + '69219311/john-evans']] },
-  { id: 61, of: 60, sex: 'm', n: 'William E. Evans', b: '26 Mar 1859, Aberdare, Wales', d: '6 Feb 1935, Des Moines, Iowa', l: 'proven', w: 'His obituary names his daughter Martha Bell of Peoria, and her delayed birth record names him. He left Wales at age four.', s: [['Obituary on Find a Grave', FG + '58039413/william_e-evans'], ['Martha’s delayed birth record', FS + 'Q246-V3RN']] },
+  { id: 61, of: 60, sex: 'm', n: 'William E. Evans', b: '26 Mar 1859, Aberdare, Wales', d: '6 Feb 1935, Des Moines, Iowa', l: 'proven', w: 'His obituary names his daughter Martha Bell of Peoria, and her delayed birth record names him. He left Wales at age four.', s: [['Obituary on Find a Grave', FG + '58039413/william_e-evans'], ['Martha’s delayed birth record', FS + 'Q246-V3RN'], ['1920 census', FS + 'M81D-Q65']] },
   { id: 62, of: 61, sex: 'm', n: 'John R. Evans', b: '11 Dec 1836, Llanelli, Wales', d: '5 Mar 1917, Lucas, Iowa', l: 'proven', w: 'Named in William’s obituary. His dates come only from Find a Grave.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['Find a Grave', FG + '44613492/john_r-evans']] },
   { id: 63, of: 61, sex: 'f', n: 'Lucy Williams', b: 'Feb 1837, Neath, Wales', d: '1928, Lucas, Iowa', l: 'proven', w: 'William’s obituary names her as Lucy. Her maiden name and dates come only from Find a Grave.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['Find a Grave', FG + '44613538/lucy-evans']] },
   { id: 64, of: 60, sex: 'f', n: 'Martha Dinah Griffiths', b: '16 Jun 1866, near Bozeman, Montana', d: '17 Jan 1935, Des Moines, Iowa', l: 'proven', w: 'Her obituary names her daughter Martha Bell of Peoria. Her family came to Lucas in 1876.', s: [['Obituary on Find a Grave', FG + '58041938/martha_dinah-evans']] },
@@ -271,7 +278,120 @@ const people = [
   { id: 66, of: 65, sex: 'm', n: 'David Griffiths', b: 'About 1805, South Wales', d: '26 Dec 1871, Bevier, Missouri', l: 'probable', w: 'Martha Dinah’s obituary calls Gomer T. Griffiths her uncle, and Gomer’s biography names these parents. That John was their son is an inference.', s: [['Biography of Gomer T. Griffiths', 'https://restorationbookstore.org/pages/apostle-gomer-t-griffiths']] },
   { id: 67, of: 65, sex: 'f', n: 'Martha Davis', b: '12 Feb 1819, Llandovery, Wales', l: 'probable', w: 'Same evidence as David.', s: [['Biography of Gomer T. Griffiths', 'https://restorationbookstore.org/pages/apostle-gomer-t-griffiths']] },
   { id: 68, of: 64, sex: 'f', n: 'Amelia Griffiths', sub: 'Maiden name likely Jones', l: 'proven', w: 'Named as Amelia in Martha Dinah’s obituary. Memorials for two sons give her maiden name as Jones, and one page says Janes.', s: [['Martha Dinah’s obituary', FG + '58041938/martha_dinah-evans'], ['Son John J.’s page', FG + '59777937/john-j-griffiths'], ['Son Lorenzo’s page', FG + '59777932/lorenzo-griffiths']] },
-  { id: 69, of: 49, sex: 'f', n: 'Beryl Boyer', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },];
+  { id: 69, of: 49, sex: 'f', n: 'Beryl Boyer', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
+];
+// What each record says, in our own words, taken from its index entry or transcription.
+const says = {
+  'https://www.dignitymemorial.com/obituaries/pekin-il/jackie-allen-9362149': 'Names his wife Bonnie and their son Thomas.',
+  'https://www.dignitymemorial.com/obituaries/pekin-il/m-allen-11372696': 'Names Morris’s parents as Gerald Lee Allen and Amelia Rockett. Morris was Jackie’s brother.',
+  'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047': 'Names his parents as Thomas G. Matheney and Juanita L. Wamsley. Born at Deavertown, Ohio.',
+  'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669': 'Names her parents as Stuart and Edna Carroll, a son Thomas, and a granddaughter matching Amber.',
+  'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763': 'Names his parents as Emil Dean Schoenfeldt and Ruth Martha Schultz.',
+  'https://www.kentuckynewera.com/obituaries/article_be0a4378-258c-5ea5-ab4c-b169208963fb.html': 'Names his parents as Arthur and Ruby, and lists a sister matching JoAnne.',
+  'https://www.tomblinsonfuneralhome.com/obituaries/dale-junker': 'Names his parents as Arthur and Ruby, and lists a sister matching JoAnne.',
+  'https://www.mnhs.org/search/people/record?uuid=600db926-9361-47d5-bd11-6f033297c028&record_type=death-records&recordType=death-records': 'Ruth Marie Boyer, died 12 Sep 1976 in Fillmore County. Mother’s maiden name Wickman. Birth indexed as 6 Feb 1917.',
+  'https://will-ilgw.genealogyvillage.com/vitalrecs/deaths/obits/beecher.htm': 'Newspaper death index used for Sophia’s death.',
+  'http://genealogytrails.com/ill/marshall/deaths/be-death.html': 'Died 27 Jul 1876 in Saratoga Township, age 38, a native of Cumberland, England.',
+  'https://restorationbookstore.org/pages/apostle-gomer-t-griffiths': 'Names Gomer’s parents as David Griffiths and Martha Davis. Does not list his siblings.',
+  [FS + 'QPWM-9MBV']: 'Gives Gerald’s birthplace in Scott County, Missouri.',
+  [FS + '6K31-11Y4']: 'Gives his birth year as 1908.',
+  [FS + 'KWCR-PZF']: 'Gerald’s household.',
+  [FS + 'Q21Q-DJ7N']: 'Gerald Allen and Amelia Rockett, 18 Aug 1928, Mississippi County, Arkansas.',
+  [FS + 'M888-CTT']: 'Everett and Annie Allen’s household in Scott County, Missouri, with a son Gerald, 11.',
+  [FS + 'QKZ7-661K']: 'Everett Allen and Annie Penny, 24 Nov 1904, Cape Girardeau, Missouri.',
+  [FS + 'KWTF-FVF']: 'Everett Allen living in Peoria.',
+  [FS + 'QKZW-SJPQ']: 'Names Annie’s parents as G. Columbus and Julia Penny.',
+  [FS + 'M3CM-VXM']: 'The Penny household at Appleton, Cape Girardeau County, Missouri.',
+  [FS + 'QK4Z-2W7C']: 'Names her parents as Albert Rockett and Amelia Waggoner.',
+  [FS + 'M888-2PT']: 'The Rockett household, agreeing with Amelia’s parents.',
+  [FS + '7916-3V2M']: 'Albert Rockett and Amelia Waggoner, then Mrs. Britt, 1 Oct 1908, Scott County, Missouri.',
+  [FS + '6B5H-BCF2']: '10 Nov 1862 to 20 Oct 1935.',
+  [FS + 'QVGD-36B8']: '28 Sep 1866 to 1 Sep 1949.',
+  [FS + 'XMKW-RM1C']: 'Bonnie, 30 Nov 1931 to 20 Mar 2020. Names her parents as Henry Sweet and Flora Irons.',
+  [FS + 'QVVR-B8LV']: 'Henry B. Sweet, 2 Jun 1880 to 28 Jan 1968, buried in Canton, Illinois.',
+  [FS + 'QVVR-B8LJ']: 'Flora, 3 Oct 1888 to 22 Dec 1977, buried in Canton, Illinois.',
+  [FS + 'MSW9-L9H']: 'George and Christina Sweet’s household with Henry, Banner Township, Fulton County, Illinois.',
+  [FS + 'MJW1-4X5']: 'Lists Henry with the Sweet family.',
+  [FS + 'MSW9-W4K']: 'William and Martha Irons’s household with Flora, Fulton County, Illinois.',
+  [FS + '7T7T-JPPZ']: 'Gives Emil’s birthplace as Elma, Iowa.',
+  [FS + 'KLWN-HL7']: 'Names Emil’s parents as Gottlieb Schoenfeldt and Gusta Schultz.',
+  [FS + 'WQQF-SM6Z']: 'Born 25 Sep 1895, died 7 Jun 1963.',
+  [FS + 'QGNG-5R1T']: 'Born 25 Sep 1895 at Elma. Father G. Schoenfeldt, mother Augusta Scholtz.',
+  [FS + 'MGM3-1MN']: 'Emil in the household of his parents August and Augusta, Howard Township.',
+  [FS + 'M817-961']: 'Emil with his parents Gottlieb and Augusta, in Elma.',
+  [FG + '151899691/august-schoenfeldt']: 'A shared headstone marked Father and Mother: 1861–1946 and 1868–1948. The page has a photo.',
+  [FS + '68CG-YM14']: 'Names August’s parents as Christoph and Julia “Smith”.',
+  [FS + '6FC3-FTYH']: 'A baptism in Posen with August’s birth date, 3 Mar 1861, and the same parents.',
+  [FS + 'MD2M-KDZ']: 'William and Julia Schultz’s household, with Emil and Gusta, 12.',
+  [FS + '6FC8-26L2']: 'A baptism that fits Augusta and these parents.',
+  [FS + 'XHWD-VS73']: 'Lists a daughter “A. Shanafelt”. Gives Julia’s birth as 15 Jul 1841.',
+  [FS + 'QVNY-28RM']: 'Ruth Minnie Martha Schultz, born 6 Feb 1906, baptized 16 Jun 1906. Parents Emil Schultz and Helina Wichmann.',
+  [FS + 'KLWN-HLH']: 'Ruth and Emil Schoenfeldt, 24 Jul 1922. Parents Emil Schultz and Helen “Wilhman”.',
+  [FS + 'ML1X-9W2']: 'Ruth, 4, with Emil and Helen in Dayton Township.',
+  [FS + 'M8BH-9H5']: 'Ruth, 14, with Emil, Helen and Emil’s mother Julia in Dayton Township.',
+  [FS + 'XJDT-S2W']: 'Emil J. Schultz and Helen Wichmann. Names his parents as William and Julia “Paskey”, and hers as Fred Wichmann and Minnie Kramer.',
+  [FS + '78QT-1NT2']: 'Names William’s parents as John Schultz and Carolina “Teheos”.',
+  [FS + '68CR-TSGZ']: 'Names Julia’s father as John Perske. Her mother is not named.',
+  [FS + '6FC3-6S4G']: 'Anna Juliane, born 2 Aug 1840, daughter of Johann Perske and Wilhelmine Hartfiel.',
+  [FS + 'QGNG-5R11']: 'Names Ruth’s parents as Emil Scholtz and Helen Wickman.',
+  [FS + '6KW9-SH54']: 'Names Helen’s parents as Fred Wichmann and Minnie Kramer.',
+  [FS + 'QLF9-XCHJ']: 'Arthur Junker, born 24 Jul 1898 in Beecher, Illinois.',
+  [FS + 'KSJ1-BF6']: 'Arthur and Ruby’s household in Ormsby, Minnesota, with a daughter matching JoAnne.',
+  [FS + 'QVPH-1YH7']: 'Cook County birth certificate that gives the father’s birthplace as Beecher.',
+  [FS + 'MSCQ-ZFV']: 'August and Alvina’s household in Steger, with Arthur, born July 1898.',
+  [FS + 'M2PQ-FXF']: 'August’s household.',
+  [FS + 'CBLH-LPMM']: 'August Junker, died 4 Jan 1929 at Trimont, Minnesota.',
+  [FS + 'MSWG-PJ5']: 'Herman Junker, born July 1838 in Germany, came to the United States in 1866.',
+  [FT + 'L8H1-5ZJ']: 'Gives a birth date of 31 Jul 1840 and a death date of 15 Jan 1926. User-edited.',
+  [FS + 'QVL5-4PL2']: 'Sophia, 6 Apr 1847 to 14 Dec 1907.',
+  [FS + 'Q28D-FM9V']: 'August Junker and Alvina Thuernau, 26 Dec 1897, Eagle Lake, Will County. Names Sophie Stock as Alvina’s mother.',
+  [FS + '74D2-BM2M']: 'Alvina, died 7 May 1965 at Trimont, Minnesota.',
+  [FS + 'NQDT-LH7']: 'Herman Thuernau, 29 Sep 1853 to 26 Jul 1932. Names his parents as William Thuernau and Dorothy Stock, both born in Germany.',
+  [FT + '9944-BYT']: 'Gives Herman’s parents as Georg Wilhelm Thuernau and Wilhelmine Dorothea Oberheide. User-edited.',
+  [FT + 'K6QK-VRT']: 'Gives Sophie’s dates and her parents as Johann Stock and Charlotte Hartmann. User-edited.',
+  [FS + 'NQTH-DKC']: 'Thomas Matheney, died 5 Sep 1941 at Manteno, Illinois.',
+  [FS + 'HSHV-32MM']: 'Thomas Matheney and Juanita Womble, 19 Apr 1930, Petersburg, Illinois.',
+  [FS + 'KWZT-4BB']: 'Thomas and Juanita’s household, with her mother Lillian.',
+  [FS + 'X663-RG4']: 'Names Thomas’s parents as Chalmer Matheney and Nellie Milligan.',
+  [FS + 'XZTH-FXL']: 'Chalmer Matheney and Nellie Milligan, 30 Nov 1905, Morgan County, Ohio. Names his parents as Winfield Matheney and Sallie Lincicome.',
+  [FS + 'XZC9-JG4']: 'Winfield Matheney and Sallie Lincicome, 15 Nov 1866, Noble County, Ohio.',
+  [FS + 'QVVW-XP43']: 'Winfield Matheney, 16 Nov 1848 to 15 Mar 1919, buried in Deavertown, Ohio.',
+  [FS + 'XZTH-FX5']: 'Chalmer Matheney and Nellie Milligan, 30 Nov 1905. Names her parents as Thomas C. Milligan and Alice Driggs.',
+  [FS + '6X1Z-Y1PP']: 'Juanita as the wife of Bernard Abel, with her son Thomas in the household.',
+  [FS + 'QVL4-G2Y8']: 'Juanita, 23 Jan 1911 to 27 Dec 2000, buried in Pekin. Gives the name Wamsley.',
+  [FS + 'XSY4-V1B']: 'Lillian’s household in Fulton County, Illinois. Gives Juanita’s surname as Womble.',
+  [FS + 'F8R8-WV8']: 'Stuart Carroll and Edna Harvey, 19 Jul 1924, Cabot, Vermont.',
+  [FS + 'VYHJ-88Y']: 'Jennie with her parents Stuart and Edna.',
+  [FS + 'QPQR-BB55']: 'Names Stuart’s parents as John Carroll and Mary Robinson.',
+  [FS + 'F8RC-NXN']: 'John McNally Carroll, 10 Apr 1862 to 7 Dec 1935. Names his parents as James Carroll and Mary J. Ready.',
+  [FS + 'QPQR-BBRM']: 'Names Edna’s parents as Charles Harvey and Ada Perkins.',
+  [FS + 'KFBJ-468']: 'Charles Ivers Harvey, 3 Apr 1871 to 11 Aug 1958. Names his parents as Thomas Harvey and Abbie Bliss.',
+  [FS + 'XF8B-6NJ']: 'Charles Harvey and Ada Perkins, 5 Jun 1894. Names his parents as Thomas Harvey and Abbie Bliss.',
+  [FS + '78WS-R33Z']: 'Gives Orel’s birthplace as Henry, Illinois.',
+  [FS + 'MK6L-FBX']: 'Orel as a son of Abraham and Fannie, at Henry.',
+  [FS + 'MJHN-1X2']: 'Orel as a son of Abraham and Fannie, at Henry.',
+  [FS + 'XS1L-BHH']: 'Orel as a son of Abraham and Fannie, at Peoria.',
+  [FS + 'NQ4G-FKQ']: 'Names Abraham’s father as James Bell. Mother unknown.',
+  [FS + 'MXN7-FFN']: 'Abraham as a son of James Bell. Fanny, listed as his mother, was his stepmother.',
+  [FG + '280857694/james-bell']: 'Summarizes an obituary: he married Mary Dodd, then Fanny Daft, then Eva Sharp.',
+  [FS + 'M6HZ-46K']: 'Abraham as a baby in the home of James and Mary Ann, Saratoga Township.',
+  [FS + 'NQGG-8SK']: 'Names Bertha’s mother as “Fanny Homer”, born at Putnam, Illinois.',
+  [FS + 'MXV5-HKX']: 'Samuel and Emily Horner’s household at Henry, with a daughter Fannie of the right age.',
+  [FT + 'LWVZ-4SQ']: 'Gives Samuel’s parents as Joel P. Horner and Ann Garwood. User-edited.',
+  [FG + '69219311/john-evans']: 'Lists a sister, “Mrs. O. L. Bell, of Des Moines”.',
+  [FG + '58039413/william_e-evans']: 'Names his parents as John R. and Lucy Evans, and a daughter, “Mrs. Martha Bell, of Peoria, Ill.”',
+  [FS + 'Q246-V3RN']: 'Names Martha’s parents as William Evans and Martha Griffiths. Born at Lucas, Iowa.',
+  [FS + 'M81D-Q65']: 'Martha with William and Martha Dinah in Jackson Township, Lucas County, Iowa.',
+  [FG + '44613492/john_r-evans']: '11 Dec 1836, Llanelli, to 5 Mar 1917, Lucas.',
+  [FG + '44613538/lucy-evans']: 'Maiden name Williams. Feb 1837, Neath, to 1928, Lucas.',
+  [FG + '58041938/martha_dinah-evans']: 'Names her parents as John T. and Amelia Griffiths, a daughter Martha Bell of Peoria, and an uncle, Gomer T. Griffiths.',
+  [FG + '59777937/john-j-griffiths']: 'Gives his mother’s maiden name as Jones.',
+  [FG + '59777932/lorenzo-griffiths']: 'Gives his mother’s maiden name as Jones.',
+  [FP + 'KCTQ-HWF']: 'User-edited pedigree. No supporting record has been checked.',
+  [FP + '9C3B-4T7']: 'User-edited pedigree. No supporting record has been checked.',
+  [FP + 'KC5S-JRQ']: 'User-edited pedigree. No supporting record has been checked.',
+  [FP + 'L6DQ-Z6K']: 'User-edited pedigree. No supporting record has been checked.',
+};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -419,6 +539,13 @@ const intro = () => {
   $('fams').innerHTML = people.filter(p => p.g === 2).map(p => `<button type="button" data-fam="${p.id}" style="--f:var(--f${p.fam})">${['Allen', 'Schoenfeldt and Junker', 'Matheney and Carroll', 'Bell and Evans'][p.fam - 1]}</button>`).join('');
 };
 const kin = (title, list) => list.length ? `<h3>${title}</h3><div class="kin">${list.map(p => `<button type="button" data-go="${p.id}">${esc(p.n)}</button>`).join('')}</div>` : '';
+// One card per record: what it says, who else it covers, and a link to the original.
+const record = ([t, u], p) => {
+  const also = u ? people.filter(x => x !== p && !x.dup && x.n !== p.n && x.s.some(y => y[1] === u)) : [];
+  const host = u ? new URL(u).hostname.replace(/^www\./, '') : '';
+  const note = u ? says[u] || '' : /^Family file/.test(t) ? 'Tanner’s own Ancestry tree file.' : 'Not linked, for the family’s privacy.';
+  return `<article><h4>${esc(t)}</h4>${note ? `<p>${esc(note)}</p>` : ''}${also.length ? `<p class="also">Also used for ${also.map(x => `<button type="button" data-go="${x.id}">${esc(x.n)}</button>`).join(', ')}</p>` : ''}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(host)}</a>` : ''}</article>`;
+};
 const select = (p, move = true) => {
   picked = p;
   document.body.classList.toggle('open', !!p);
@@ -435,8 +562,8 @@ const select = (p, move = true) => {
   $('body').innerHTML = `<h2>${esc(p.n)}</h2>${p.g ? `<p class="rel">Tanner’s ${relation(p)[0].toLowerCase() + relation(p).slice(1)}${p.sub ? '. ' + esc(p.sub) : ''}</p>` : ''}`
     + `<dl><dt>Born</dt><dd>${esc(p.b || 'Unknown')}</dd>${p.living ? '' : `<dt>Died</dt><dd>${esc(p.d || 'Unknown')}</dd>`}</dl>`
     + (child ? `<h3>${label[p.l]} link to ${esc(child.n)}</h3>` : '') + `<p>${esc(p.w)}</p>`
-    + kin('Parents', p.up) + kin('Child', child ? [child] : [])
-    + (child ? `<h3>Sources</h3><ul>${p.s.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul>` : '');
+    + (child ? `<h3>${p.s.length === 1 ? 'Record' : 'Records'} used</h3>${p.s.map(x => record(x, p)).join('')}` : '')
+    + kin('Parents', p.up) + kin('Child', child ? [child] : []);
   if (!move) return;
   const hidden = line(p).slice(1).filter(x => !x.open);
   if (hidden.length) { hidden.forEach(x => { x.open = true; }); update(() => reveal([p], { ...view, k: Math.max(view.k, .75) })); }
