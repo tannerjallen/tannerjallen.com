@@ -183,7 +183,7 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 <aside class="panel" id="panel" aria-live="polite"><div id="body"></div><button type="button" id="close">Close</button></aside>
 
 <template id="intro">
-  <h2>Eight generations, back to about 1805</h2>
+  <h2>Eight generations, back to about 1790</h2>
   <p id="count"></p>
   <p>Drag to move around. Select a person to see the records behind them, or a numbered circle to show the parents behind it.</p>
   <h3>Jump to a family</h3>
@@ -197,11 +197,12 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
   <h3>Still missing</h3>
   <ul>
     <li>Proof that Gerald Allen’s parents were Everett and Annie, and any record of Everett’s parents</li>
-    <li>Birth dates for Thomas Allen, Diane Schoenfeldt, JoAnne Junker and Beryl Boyer</li>
+    <li>Birth dates for Thomas Allen, Diane Schoenfeldt and JoAnne Junker</li>
     <li>Augusta Schultz’s 1948 death record, which should name her parents</li>
     <li>Herman Junker and Sophia Ohlenkamp’s 1868 marriage, and Ruby Love’s parents</li>
     <li>Juanita Womble’s 1911 birth record, and the parents of Mary Robinson and Ada Perkins</li>
-    <li>Raymond Bell’s birth record, and Abraham and Fannie Bell’s marriage</li>
+    <li>Abraham and Fannie Bell’s marriage, and Alice Brown’s parents</li>
+    <li>Proof of who Samuel Boyer’s and the older Tapscotts’ parents were</li>
   </ul>
   <p class="foot">Most records were read as indexes and transcriptions, not original images. Where a census page is shown, it has been checked by eye. FamilySearch records need a free sign-in to open. Updated 24 December 2026.</p>
 </template>
@@ -253,7 +254,7 @@ const people = [
   { id: 84, of: 83, sex: 'm', n: 'William H. Irons', l: 'proven', w: 'Listed as Flora’s parent in the 1900 census, in Fulton County, Illinois.', s: [['1900 census', FS + 'MSW9-W4K']] },
   { id: 85, of: 83, sex: 'f', n: 'Martha M. Irons', l: 'proven', w: 'Listed as Flora’s parent in the 1900 census, in Fulton County, Illinois. Her maiden name is unknown.', s: [['1900 census', FS + 'MSW9-W4K']] },
   { id: 8, of: 2, sex: 'f', n: 'Diane Schoenfeldt', living: true, l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
-  { id: 9, of: 8, sex: 'm', n: 'Veryl Dean Schoenfeldt', b: '10 Aug 1929, Elma, Iowa', d: '26 Jul 2003, Pekin, Illinois', l: 'proven', w: 'A 2006 family obituary ties him to Diane’s family as a great-grandparent.', s: [['Family obituary, 2006'], ['Veryl Schoenfeldt obituary, 2003', 'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763']] },
+  { id: 9, of: 8, sex: 'm', n: 'Veryl Dean Schoenfeldt', b: '10 Aug 1929, Elma, Iowa', d: '26 Jul 2003, Pekin, Illinois', l: 'proven', w: 'His obituary lists a daughter Diane with the right married name, and a 2006 family obituary agrees.', s: [['Family obituary, 2006'], ['Veryl Schoenfeldt obituary, 2003', 'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763']] },
   { id: 10, of: 9, sex: 'm', n: 'Emil Dean Schoenfeldt', b: '25 Sep 1895, Elma, Iowa', d: '7 Jun 1963, Iowa', l: 'proven', w: 'Named as Veryl’s father in Veryl’s obituary. His draft card, bonus file and old-age record all give Elma as his birthplace. He married Ruth on 24 Jul 1922 in Howard County.', s: [['Veryl Schoenfeldt obituary, 2003', 'https://www.genealogybuff.com/uco/webbbs_config.pl/noframes/read/1763'], ['WWI draft card', FS + '7T7T-JPPZ'], ['1922 marriage', FS + 'KLWN-HL7'], ['VA index', FS + 'WQQF-SM6Z'], ['Old-age tax record', FS + 'QGNG-5R1T']] },
   { id: 11, of: 10, sex: 'm', n: 'August Gottlieb Schoenfeldt', b: '3 Mar 1861, Posen, Prussia', d: '1946', l: 'proven', w: 'Emil is with him in the 1910 and 1920 censuses, and Emil’s marriage record names him as Gottlieb.', s: [['1910 census', FS + 'MGM3-1MN'], ['1920 census', FS + 'M817-961'], ['Emil’s 1922 marriage', FS + 'KLWN-HL7'], ['Headstone on Find a Grave', FG + '151899691/august-schoenfeldt']] },
   { id: 12, of: 11, sex: 'm', n: 'Christoph Schönfeldt', l: 'proven', w: 'Named on August’s 1946 death record. A baptism at Lindenwerder, Posen, has the same birth date and parents. His 1843 marriage suggests he was born about 1813. His own parents have not been found.', s: [['August’s 1946 death record', FS + '68CG-YM14'], ['Lindenwerder baptism', FS + '6FC3-FTYH'], ['1843 marriage', FS + '6FZM-D6CM']] },
@@ -276,7 +277,7 @@ const people = [
   { id: 25, of: 17, sex: 'f', n: 'Helen Wichmann', b: '3 May 1882, Clayton County, Iowa', d: '1979', l: 'proven', w: 'Named in Ruth’s baptism and old-age records. Also spelled Wickman.', s: [['Ruth’s 1906 baptism', FS + 'QVNY-28RM'], ['Old-age tax record', FS + 'QGNG-5R11']] },
   { id: 26, of: 25, sex: 'm', n: 'Fred Wichmann', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry. Records disagree on his birth year, 1835 or 1843.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W']] },
   { id: 27, of: 25, sex: 'f', n: 'Minnie Kramer', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W']] },
-  { id: 28, of: 8, sex: 'f', n: 'JoAnne Junker', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
+  { id: 28, of: 8, sex: 'f', n: 'JoAnne Junker', living: true, l: 'probable', w: 'Very likely. Two family obituaries fit JoAnne as Diane’s mother, but no birth record has been seen.', s: [['Family obituary, 2011'], ['Family obituary, 2006']] },
   { id: 29, of: 28, sex: 'm', n: 'Arthur Herman Junker', b: '24 Jul 1898, Beecher, Illinois', d: '31 Aug 1980, Hopkinsville, Kentucky', l: 'proven', w: 'The 1940 census and two family obituaries fit JoAnne as his daughter. His draft card settles his birthplace as Beecher in Will County, not Beecher City.', s: [['1942 draft card', FS + 'QLF9-XCHJ'], ['1940 census', FS + 'KSJ1-BF6'], ['Son Arthur’s 1930 birth certificate', FS + 'QVPH-1YH7'], ['Robert Junker obituary', 'https://www.kentuckynewera.com/obituaries/article_be0a4378-258c-5ea5-ab4c-b169208963fb.html'], ['Dale Junker obituary', 'https://www.tomblinsonfuneralhome.com/obituaries/dale-junker']] },
   { id: 30, of: 29, sex: 'm', n: 'August D. Junker', b: 'Aug 1871, Illinois', d: '4 Jan 1929, Trimont, Minnesota', l: 'proven', w: 'Arthur is in his household in the 1900 census. He married Alvina on 26 Dec 1897 at Eagle Lake.', s: [['1900 census', FS + 'MSCQ-ZFV'], ['1910 census', FS + 'M2PQ-FXF'], ['Death record', FS + 'CBLH-LPMM']] },
   { id: 31, of: 30, sex: 'm', n: 'Herman Junker', b: 'Jul 1838, Germany', d: '15 Jan 1926', l: 'proven', w: 'He came to the United States in 1866, according to the 1900 census. His death date comes only from an online tree, which also gives a birth date of 31 Jul 1840.', s: [['1900 census', FS + 'MSWG-PJ5'], ['Online tree', FT + 'L8H1-5ZJ']] },
@@ -326,8 +327,8 @@ const people = [
   { id: 116, of: 109, sex: 'm', n: 'Charles Perkins', l: 'proven', w: 'Named as a parent in Ada’s 1894 marriage record.', s: [['Ada’s 1894 marriage', FS + 'XF3D-FRN']] },
   { id: 117, of: 109, sex: 'f', n: 'Ashbeline Gerry', l: 'proven', w: 'Named as a parent in Ada’s 1894 marriage record.', s: [['Ada’s 1894 marriage', FS + 'XF3D-FRN']] },
   { id: 49, of: 41, sex: 'f', n: 'Deborah Bell', living: true, b: '20 Nov 1959', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
-  { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
-  { id: 51, of: 50, sex: 'm', n: 'Orel L. (Oral Leo) Bell', b: '23 May 1901, Henry, Illinois', d: '7 Oct 1959, Peoria, Illinois', l: 'probable', w: 'The link to Raymond comes from the family file. No record has been checked for it yet. Orel’s draft card confirms Henry, Illinois.', s: [['Family file'], ['Draft card', FS + '78WS-R33Z']] },
+  { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'lead', w: 'This link comes from the family file only. No record confirming it has been found yet.', s: [['Family file']] },
+  { id: 51, of: 50, sex: 'm', n: 'Orel L. (Oral Leo) Bell', b: '23 May 1901, Henry, Illinois', d: '7 Oct 1959, Peoria, Illinois', l: 'proven', w: 'Named as Raymond’s father in Raymond’s 1999 obituary. Orel’s draft card confirms Henry, Illinois.', s: [['Raymond’s 1999 obituary'], ['Draft card', FS + '78WS-R33Z']] },
   { id: 52, of: 51, sex: 'm', n: 'Abraham Bell', b: '22 Dec 1869', d: '22 Jul 1934, Peoria County, Illinois', l: 'proven', w: 'Three censuses list Orel as his son.', s: [['1910 census', FS + 'MK6L-FBX'], ['1920 census', FS + 'MJHN-1X2'], ['1930 census', FS + 'XS1L-BHH']] },
   { id: 53, of: 52, sex: 'm', n: 'James Bell', b: '1833, England', d: '16 May 1906, Henry, Illinois', l: 'proven', w: 'Named on Abraham’s death record, and Abraham is his son in the 1880 census.', s: [['Abraham’s death record', FS + 'NQ4G-FKQ'], ['1880 census', FS + 'MXN7-FFN'], ['Find a Grave', FG + '280857694/james-bell']] },
   { id: 54, of: 52, sex: 'f', n: 'Mary Ann Dodd', b: 'About 1838, Cumberland, England', d: '27 Jul 1876, Saratoga Township, Illinois', l: 'probable', w: 'Abraham is a baby in her home in the 1870 census. His death record gives his mother as unknown.', s: [['1870 census', FS + 'M6HZ-46K'], ['Death notice', 'http://genealogytrails.com/ill/marshall/deaths/be-death.html']] },
@@ -336,7 +337,7 @@ const people = [
   { id: 57, of: 56, sex: 'm', n: 'Joel P. Horner', b: '1815', d: '1889', l: 'lead', w: 'From an online tree only. It says he married Ann on 9 May 1837 at Camden, New Jersey.', s: [['Online tree', FT + 'LWVZ-4SQ']] },
   { id: 58, of: 56, sex: 'f', n: 'Ann Garwood', b: '1811', d: '1895', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'LWVZ-4SQ']] },
   { id: 59, of: 55, sex: 'f', n: 'Emily Anna Wood', l: 'probable', w: 'Same 1880 census evidence as Samuel. The birthplace given for Fannie Bell’s mother varies between records.', s: [['1880 census', FS + 'MXV5-HKX']] },
-  { id: 60, of: 50, sex: 'f', n: 'Martha Eva Evans', b: '9 Dec 1900, Lucas, Iowa', d: 'May 1977, Peoria, Illinois', l: 'probable', w: 'The link to Raymond comes from the family file. No record has been checked for it yet. Obituaries confirm that she married O. L. Bell and lived in Peoria.', s: [['Family file'], ['Brother John’s 1923 obituary', FG + '69219311/john-evans']] },
+  { id: 60, of: 50, sex: 'f', n: 'Martha Eva Evans', b: '9 Dec 1900, Lucas, Iowa', d: 'May 1977, Peoria, Illinois', l: 'proven', w: 'Named as Raymond’s mother in Raymond’s 1999 obituary. Other obituaries confirm that she married O. L. Bell and lived in Peoria.', s: [['Raymond’s 1999 obituary'], ['Brother John’s 1923 obituary', FG + '69219311/john-evans']] },
   { id: 61, of: 60, sex: 'm', n: 'William E. Evans', b: '26 Mar 1859, Aberdare, Wales', d: '6 Feb 1935, Des Moines, Iowa', l: 'proven', w: 'His obituary names his daughter Martha Bell of Peoria, and her delayed birth record names him. He left Wales at age four.', s: [['Obituary on Find a Grave', FG + '58039413/william_e-evans'], ['Martha’s delayed birth record', FS + 'Q246-V3RN'], ['1920 census', FS + 'M81D-Q65']] },
   { id: 62, of: 61, sex: 'm', n: 'John R. Evans', b: 'About 1838, Wales', d: '5 Mar 1917, Lucas, Iowa', l: 'proven', w: 'Named in William’s obituary, and William, 2, is in his home in the 1861 census. Find a Grave says he was born at Llanelli on 11 Dec 1836, but the census says Merthyr. Records conflict on his parents, so none are shown.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['1861 census, Wales', FS + 'M715-4DN'], ['Iowa death record', FS + 'QPDZ-GJW6'], ['Find a Grave', FG + '44613492/john_r-evans']] },
   { id: 63, of: 61, sex: 'f', n: 'Lucy Williams', b: 'About 1837, Neath, Wales', d: '9 Feb 1928, Lucas, Iowa', l: 'proven', w: 'Named in William’s obituary, and William, 2, is in her home in the 1861 census.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['1861 census, Wales', FS + 'M715-4DN'], ['Iowa death record', FS + '68CT-GCPL'], ['1838 baptism', FS + 'FM9K-796'], ['Find a Grave', FG + '44613538/lucy-evans']] },
@@ -349,7 +350,27 @@ const people = [
   { id: 120, of: 67, sex: 'm', n: 'John Davies', l: 'probable', w: 'Named as a parent in a Llandovery baptism of 23 May 1819. The birth day differs from Gomer’s biography, but the month, year and town match.', s: [['1819 baptism', FS + 'FMMX-FM4']] },
   { id: 121, of: 67, sex: 'f', n: 'Margret Meredith', l: 'probable', w: 'Named as a parent in a Llandovery baptism of 23 May 1819. The birth day differs from Gomer’s biography, but the month, year and town match.', s: [['1819 baptism', FS + 'FMMX-FM4']] },
   { id: 68, of: 64, sex: 'f', n: 'Amelia Griffiths', sub: 'Maiden name likely Jones', l: 'proven', w: 'Named as Amelia in Martha Dinah’s obituary. Memorials for two sons give her maiden name as Jones, and one page says Janes.', s: [['Martha Dinah’s obituary', FG + '58041938/martha_dinah-evans'], ['Son John J.’s page', FG + '59777937/john-j-griffiths'], ['Son Lorenzo’s page', FG + '59777932/lorenzo-griffiths']] },
-  { id: 69, of: 49, sex: 'f', n: 'Beryl Boyer', living: true, l: 'probable', w: 'This link comes from the family file. No record has been checked for it yet.', s: [['Family file']] },
+  { id: 69, of: 49, sex: 'f', n: 'Beryl Boyer (Hess)', b: '3 Jul 1933, Hartselle, Alabama', d: '22 Feb 2021, Pekin, Illinois', l: 'probable', w: 'Very likely. The obituary of Beryl “BB” Hess gives her maiden name as Boyer, places her in Pekin and lists a daughter with the right first name. Tanner also identified her.', s: [['Obituary on Find a Grave', FG + '223480371/beryl-hess'], ['Family file']] },
+  { id: 122, of: 69, sex: 'm', n: 'Robert Edgar Boyer', b: 'About 1887, Kentucky', d: '30 Jul 1962, Hartselle, Alabama', l: 'proven', w: 'Named as Beryl’s father in her obituary record, and the 1940 census agrees. He married Mary Tapscott on 24 Dec 1919 in Morgan County, Alabama. Records give his birth as 8 Jul in 1886, 1887 or 1888.', s: [['Beryl’s obituary record', FS + 'XMK4-775R'], ['1940 census', FS + 'V1PY-C3M'], ['1919 marriage', FS + 'VRVZ-S84'], ['Death record', FS + 'JFW9-7GQ']] },
+  { id: 124, of: 122, sex: 'm', n: 'Albert Boyer', b: '18 Mar 1847', d: '14 Apr 1923, Boone County, Kentucky', l: 'proven', w: 'Named on Robert’s death record. The 1900 census lists a son Edgar. Also called Albertus.', s: [['Robert’s death record', FS + 'JFW9-7GQ'], ['1900 census', FS + 'M9WZ-5RV'], ['His death record', FS + 'N96K-RHD']] },
+  { id: 126, of: 124, sex: 'm', n: 'Samuel Boyer', l: 'proven', w: 'Named on Albert’s death record. Albertus, 4, is with him in the 1850 census. He married Tabitha on 10 Oct 1841 in Boone County, Kentucky.', s: [['Albert’s death record', FS + 'N96K-RHD'], ['1850 census', FS + 'M653-XNS'], ['1841 marriage', FS + 'Q28C-M9GY']] },
+  { id: 134, of: 126, sex: 'm', n: 'Michael Boyer', b: '1793, Pennsylvania', l: 'lead', w: 'From an online tree. One hint supports it: a son of Samuel has a 1932 death record that names Samuel as “Michael Lefesque Boyer”.', s: [['Online tree', FT + 'LCXH-SQZ'], ['Son’s 1932 death record', FS + 'N9B7-65J']] },
+  { id: 135, of: 126, sex: 'f', n: 'Sarah Levesque', l: 'lead', w: 'From an online tree. A Michael Boyer married a Sarah in Bourbon County, Kentucky, in Dec 1814, but her surname is indexed as “Leverall”.', s: [['Online tree', FT + 'LCXH-SQZ'], ['1814 marriage', FS + 'V5Z4-H72']] },
+  { id: 127, of: 124, sex: 'f', n: 'Tabitha Arnold', l: 'proven', w: 'Named on Albert’s death record. Albertus, 4, is with her in the 1850 census.', s: [['Albert’s death record', FS + 'N96K-RHD'], ['1850 census', FS + 'M653-XNS'], ['1841 marriage', FS + 'Q28C-M9GY']] },
+  { id: 136, of: 127, sex: 'm', n: 'Lewis Arnold', l: 'lead', w: 'From an online tree only. It says he married Eliza on 21 Apr 1825 in Boone County, Kentucky.', s: [['Online tree', FT + 'L29J-PF6']] },
+  { id: 137, of: 127, sex: 'f', n: 'Eliza Noell', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'L29J-PF6']] },
+  { id: 125, of: 122, sex: 'f', n: 'Mary Frances Conner', b: '4 Oct 1846', d: '24 Jun 1916, Boone County, Kentucky', l: 'proven', w: 'Named on Robert’s death record.', s: [['Robert’s death record', FS + 'JFW9-7GQ'], ['Her death record', FS + 'N9J6-WL5']] },
+  { id: 128, of: 125, sex: 'm', n: 'James Conner', l: 'proven', w: 'Named on Mary Frances’s death record. Boone County has two marriage entries for him and Mary, dated 29 Nov and 4 Dec 1836. Online trees disagree about his parents, so none are shown.', s: [['Mary Frances’s death record', FS + 'N9J6-WL5'], ['Marriage, 29 Nov 1836', FS + 'Q28C-JZWG'], ['Marriage, 4 Dec 1836', FS + 'Q28H-1T3G']] },
+  { id: 129, of: 125, sex: 'f', n: 'Mary Fullilove', l: 'proven', w: 'Named on Mary Frances’s death record.', s: [['Mary Frances’s death record', FS + 'N9J6-WL5'], ['Marriage, 29 Nov 1836', FS + 'Q28C-JZWG'], ['Marriage, 4 Dec 1836', FS + 'Q28H-1T3G']] },
+  { id: 123, of: 69, sex: 'f', n: 'Mary Ellen Tapscott', b: '11 Sep 1898, Alabama', d: '1980, Hartselle, Alabama', l: 'proven', w: 'Named as Beryl’s mother in her obituary record, and the 1940 census agrees.', s: [['Beryl’s obituary record', FS + 'XMK4-775R'], ['1940 census', FS + 'V1PY-C3M'], ['1919 marriage', FS + 'VRVZ-S84']] },
+  { id: 130, of: 123, sex: 'm', n: 'Archibald Taylor Tapscott Jr.', b: '22 Jan 1856', d: '16 Jun 1938', l: 'proven', w: 'Mary Ellen is his daughter in the 1900 and 1910 censuses.', s: [['1900 census', FS + 'M9DG-3ZH'], ['1910 census', FS + 'MK7Y-VKT']] },
+  { id: 132, of: 130, sex: 'm', n: 'Archibald Taylor Tapscott Sr.', b: '1818', d: '1862', l: 'probable', w: 'Archibald, 3, is in his home in the 1860 census, which does not state relationships. He married Mary Jane on 9 Jan 1840 in Morgan County, Alabama.', s: [['1860 census', FS + 'MHDF-S8P'], ['1840 marriage', FS + 'VRVC-M3Y']] },
+  { id: 138, of: 132, sex: 'm', n: 'Robert Henry Tapscott', b: 'About 1780', d: '1826', l: 'lead', w: 'Named by a Tapscott family historian who cites a 1987 book. It has not been checked against records. He was an Alabama legislator.', s: [['Tapscott family history blog', 'https://tapscottfamilyhistory.blogspot.com/2015/06/alabama-tapscotts.html']] },
+  { id: 139, of: 132, sex: 'f', n: 'Jane Taylor', l: 'lead', w: 'Named by a Tapscott family historian who cites a 1987 book. It has not been checked against records.', s: [['Tapscott family history blog', 'https://tapscottfamilyhistory.blogspot.com/2015/06/alabama-tapscotts.html']] },
+  { id: 133, of: 130, sex: 'f', n: 'Mary Jane Tapscott', l: 'proven', w: 'Archibald is her son in the 1880 census. She was born a Tapscott as well as marrying one.', s: [['1880 census', FS + 'M4VH-94N'], ['1860 census', FS + 'MHDF-S8P'], ['1840 marriage', FS + 'VRVC-M3Y']] },
+  { id: 140, of: 133, sex: 'm', n: 'Albion Tapscott', l: 'lead', w: 'From an online tree, which would make Mary Jane and her husband first cousins. A Tapscott historian lists a Mary Jane among Robert Henry’s children instead.', s: [['Online tree', FT + 'KCQV-TX8'], ['Tapscott family history blog', 'https://tapscottfamilyhistory.blogspot.com/2015/06/alabama-tapscotts.html']] },
+  { id: 141, of: 133, sex: 'f', n: 'Margaret Epley', l: 'lead', w: 'From an online tree only.', s: [['Online tree', FT + 'KCQV-TX8']] },
+  { id: 131, of: 123, sex: 'f', n: 'Alice Brown', l: 'proven', w: 'Mary Ellen is her daughter in the 1900 and 1910 censuses. She also appears as Sarah Alice and as Hannah. Her parents are not known.', s: [['1900 census', FS + 'M9DG-3ZH'], ['1910 census', FS + 'MK7Y-VKT']] },
 ];
 // What each record says, in our own words, taken from its index entry or transcription.
 const says = {
@@ -505,6 +526,29 @@ const says = {
   [FP + '9C3B-4T7']: 'User-edited pedigree. No supporting record has been checked.',
   [FP + 'KC5S-JRQ']: 'User-edited pedigree. No supporting record has been checked.',
   [FP + 'L6DQ-Z6K']: 'User-edited pedigree. No supporting record has been checked.',
+  [FG + '223480371/beryl-hess']: 'Beryl “BB” Hess, born Boyer, 3 Jul 1933 to 22 Feb 2021, of Pekin.',
+  [FS + 'XMK4-775R']: 'Names her parents as Robert Boyer and Mary Ellen Tapscott.',
+  [FS + 'V1PY-C3M']: 'Beryl with her parents in Morgan County, Alabama.',
+  [FS + 'VRVZ-S84']: 'Robert Boyer and Mary Tapscott, 24 Dec 1919, Morgan County, Alabama.',
+  [FS + 'JFW9-7GQ']: 'Robert Edgar Boyer, died 30 Jul 1962. Names his parents as Albert Boyer and Mary Frances Conner.',
+  [FS + 'M9WZ-5RV']: 'Albert’s household in Boone County, Kentucky, with a son Edgar.',
+  [FS + 'N96K-RHD']: 'Albert Boyer, died 14 Apr 1923. Names his parents as Samuel Boyer and Tabitha Arnold.',
+  [FS + 'M653-XNS']: 'Albertus, 4, with Samuel and Tabitha in Gallatin County, Kentucky.',
+  [FS + 'Q28C-M9GY']: 'Samuel Boyer and Tabitha Arnold, 10 Oct 1841, Boone County, Kentucky.',
+  [FT + 'LCXH-SQZ']: 'Gives Samuel’s parents as Michael Boyer and Sarah Levesque. User-edited.',
+  [FS + 'N9B7-65J']: 'Names the father as “Michael Lefesque Boyer”.',
+  [FS + 'V5Z4-H72']: 'Michael Boyer and Sarah “Leverall”, Dec 1814, Bourbon County, Kentucky.',
+  [FT + 'L29J-PF6']: 'Gives Tabitha’s parents as Lewis Arnold and Eliza Noell. User-edited.',
+  [FS + 'N9J6-WL5']: 'Mary Frances Boyer, died 24 Jun 1916. Names her parents as James Conner and Mary Fullilove.',
+  [FS + 'Q28C-JZWG']: 'James Conner and Mary Fullilove, Boone County, Kentucky.',
+  [FS + 'Q28H-1T3G']: 'A second Boone County entry for the same couple.',
+  [FS + 'M9DG-3ZH']: 'Mary Ellen as a daughter of Archibald and Alice Tapscott.',
+  [FS + 'MK7Y-VKT']: 'Mary Ellen as a daughter of Archibald and Alice Tapscott.',
+  [FS + 'MHDF-S8P']: 'Archibald, 3, in the home of Archibald and Mary J. Tapscott.',
+  [FS + 'VRVC-M3Y']: 'Archibald Tapscott and Mary Jane Tapscott, 9 Jan 1840, Morgan County, Alabama.',
+  [FS + 'M4VH-94N']: 'Archibald as a son of Mary J. Tapscott.',
+  [FT + 'KCQV-TX8']: 'Gives Mary Jane’s parents as Albion Tapscott and Margaret Epley. User-edited.',
+  'https://tapscottfamilyhistory.blogspot.com/2015/06/alabama-tapscotts.html': 'Lists Archibald as a son of Robert Henry Tapscott and Jane Taylor, citing a 1987 book.',
 };
 
 // Census pages we host, by FamilySearch record id: crop width, crop height, caption, and 1 if scanned by the Internet Archive. Images from the US National Archives, public domain.
@@ -550,6 +594,7 @@ const places = {
   'Spring Valley, Minnesota': [43.687, -92.389], 'Trimont, Minnesota': [43.762, -94.707], 'Ormsby, Minnesota': [43.848, -94.698], 'Swift County, Minnesota': [45.283, -95.683, 1], 'Jackson County, Minnesota': [43.674, -95.153, 1],
   'Hopkinsville, Kentucky': [36.866, -87.489], 'Bozeman, Montana': [45.68, -111.039, 1],
   'Deavertown, Ohio': [39.734, -82.038], 'Malta, Ohio': [39.649, -81.862], 'Syracuse, Ohio': [38.998, -81.974], 'Morgan County, Ohio': [39.621, -81.853, 1], 'Monroe County, Ohio': [39.727, -81.083, 1], 'Noble County, Ohio': [39.766, -81.456, 1], 'Perry County, Ohio': [39.738, -82.237, 1], 'Muskingum County, Ohio': [39.966, -81.945, 1],
+  'Hartselle, Alabama': [34.443, -86.935], 'Morgan County, Alabama': [34.454, -86.853, 1], 'Boone County, Kentucky': [38.97, -84.728, 1], 'Gallatin County, Kentucky': [38.757, -84.859, 1], 'Alabama': [32.8, -86.8, 2], 'Kentucky': [37.5, -85.3, 2], 'Pennsylvania': [40.9, -77.8, 2],
   'Loudoun County, Virginia': [39.091, -77.636, 1], 'Camden, New Jersey': [39.926, -75.12], 'Granby, Connecticut': [41.954, -72.789],
   'Cabot, Vermont': [44.401, -72.312], 'Woodbury, Vermont': [44.441, -72.416], 'Berlin, Vermont': [44.21, -72.576],
   'Aberdare, Wales': [51.714, -3.449], 'Merthyr Tydfil, Wales': [51.748, -3.378], 'Neath, Wales': [51.663, -3.804], 'Llandovery, Wales': [51.994, -3.796], 'Cumberland, England': [54.7, -3.1, 1],
@@ -583,6 +628,9 @@ const events = [
   [[51, 52, 55], lived, 1910, 'Henry, Illinois'], [[51, 52, 55], lived, 1920, 'Henry, Illinois'], [[51, 52, 55], lived, 1930, 'Peoria, Illinois'], [[57, 58], married, 1837, 'Camden, New Jersey'],
   [[60, 61, 64], lived, 1920, 'Lucas County, Iowa'], [[61, 62, 63, 118, 119], lived, 1861, 'Aberdare, Wales'], [[63], 'Baptized', 1838, 'Neath, Wales'], [[118, 119], married, 1837, 'Neath, Wales'],
   [[64], lived, 1876, 'Lucas, Iowa'], [[65, 66, 67], lived, 1851, 'Merthyr Tydfil, Wales'], [[66, 67], married, 1835, 'Merthyr Tydfil, Wales'], [[66, 67], lived, 1860, 'Syracuse, Ohio'], [[120, 121], kid, 1819, 'Llandovery, Wales'],
+  [[69, 122, 123], lived, 1940, 'Morgan County, Alabama'], [[122, 123], married, 1919, 'Morgan County, Alabama'], [[122, 124, 125], lived, 1900, 'Boone County, Kentucky'],
+  [[124, 126, 127], lived, 1850, 'Gallatin County, Kentucky'], [[126, 127], married, 1841, 'Boone County, Kentucky'], [[128, 129], married, 1836, 'Boone County, Kentucky'],
+  [[136, 137], married, 1825, 'Boone County, Kentucky'], [[132, 133], married, 1840, 'Morgan County, Alabama'],
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -729,8 +777,8 @@ const intro = () => {
   $('body').replaceChildren($(mapped ? 'map-intro' : 'intro').content.cloneNode(true));
   const all = people.filter(p => p.g && !p.dup), n = all.length;
   if (mapped) $('tally').textContent = `${all.filter(p => trail(p).length).length} of Tanner’s ${n} ancestors have a recorded place, from Montana to Posen, now in Poland.`;
-  else $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri and Vermont to Quebec, Wales, England, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
-  $('fams').innerHTML = people.filter(p => p.g === 2).map(p => `<button type="button" data-fam="${p.id}" style="--f:var(--f${p.fam})">${['Allen', 'Schoenfeldt and Junker', 'Matheney and Carroll', 'Bell and Evans'][p.fam - 1]}</button>`).join('');
+  else $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri, Kentucky, Alabama and Vermont to Quebec, Wales, England, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
+  $('fams').innerHTML = people.filter(p => p.g === 2).map(p => `<button type="button" data-fam="${p.id}" style="--f:var(--f${p.fam})">${['Allen', 'Schoenfeldt and Junker', 'Matheney and Carroll', 'Bell and Boyer'][p.fam - 1]}</button>`).join('');
 };
 const kin = (title, list) => list.length ? `<h3>${title}</h3><div class="kin">${list.map(p => `<button type="button" data-go="${p.id}">${esc(p.n)}</button>`).join('')}</div>` : '';
 // One card per record: what it says, who else it covers, and a link to the original.
