@@ -451,7 +451,7 @@ const says = {
   [FP + 'L6DQ-Z6K']: 'User-edited pedigree. No supporting record has been checked.',
 };
 
-// Census pages we host, by FamilySearch record id: crop width, crop height, caption. Images from the US National Archives, public domain.
+// Census pages we host, by FamilySearch record id: crop width, crop height, caption, and 1 if scanned by the Internet Archive. Images from the US National Archives, public domain.
 const scans = {
   'KWCR-PZF': [1300, 505, 'Glasford, Illinois. Gerald is written as “Alan”.'],
   'KWTF-FVF': [1300, 226, 'Peoria, Illinois.'],
@@ -459,6 +459,26 @@ const scans = {
   'KWZT-4BB': [1300, 267, 'Pekin, Illinois.'],
   'VYHJ-88Y': [1300, 462, 'Berlin, Vermont.'],
   '6X1Z-Y1PP': [1224, 258, 'Pekin Township, Illinois.'],
+  'MSW9-L9H': [969, 267, 'Banner Township, Illinois.', 1],
+  'ML1X-9W2': [758, 178, 'Dayton Township, Iowa.', 1],
+  'MK6L-FBX': [953, 246, 'Henry, Illinois. Orel is written as “Oral L.”', 1],
+  'M817-961': [851, 129, 'Elma, Iowa. The name is written “Schaufelt”.', 1],
+  'M2PQ-FXF': [799, 198, 'Swift County, Minnesota.', 1],
+  'M3CM-VXM': [965, 468, 'Appleton, Missouri.', 1],
+  'MSW9-W4K': [958, 260, 'Fulton County, Illinois.', 1],
+  'MSCQ-ZFV': [982, 168, 'Steger, Illinois.', 1],
+  'MSWG-PJ5': [966, 312, 'Grant Park, Illinois.', 1],
+  'MD2M-KDZ': [813, 384, 'Bradford, Iowa.', 1],
+  'MXN7-FFN': [792, 386, 'Wheatland Township, Illinois.', 1],
+  'MXV5-HKX': [788, 348, 'Henry, Illinois.', 1],
+  'M6HZ-46K': [618, 417, 'Saratoga Township, Illinois. “Abram”, five months old, is the last line.', 1],
+  'MJW1-4X5': [887, 166, 'Fairview Township, Illinois. These are the last of the family’s lines. Henry is on the page before, where the film is too dark to read.', 1],
+  'M8BH-9H5': [883, 206, 'Dayton Township, Iowa.', 1],
+  'M888-2PT': [881, 377, 'Morley, Missouri.', 1],
+  'M888-CTT': [873, 292, 'Sylvania Township, Missouri. Gerald is the fifth line.', 1],
+  'M81D-Q65': [904, 218, 'Jackson Township, Iowa.', 1],
+  'MJHN-1X2': [903, 185, 'Henry, Illinois. Orel is written as “Oral”.', 1],
+  'MGM3-1MN': [769, 233, 'Howard Township, Iowa. The name is written “Schanfeldt”.', 1],
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -612,7 +632,7 @@ const record = ([t, u], p) => {
   const host = u ? new URL(u).hostname.replace(/^www\./, '') : '';
   const note = u ? says[u] || '' : /^Family file/.test(t) ? 'Tanner’s own Ancestry tree file.' : 'Not linked, for the family’s privacy.';
   const id = u && u.startsWith(FS) ? u.slice(FS.length) : '', scan = scans[id];
-  const pic = scan ? `<a class="scan" href="records/${id}.jpg" target="_blank" rel="noopener"><img src="records/${id}-family.jpg" width="${scan[0]}" height="${scan[1]}" loading="lazy" alt="The family’s lines on the ${esc(t)} page"></a><p class="credit">${esc(scan[2])} Select for the full page. Image: US National Archives.</p>` : '';
+  const pic = scan ? `<a class="scan" href="records/${id}.jpg" target="_blank" rel="noopener"><img src="records/${id}-family.jpg" width="${scan[0]}" height="${scan[1]}" loading="lazy" alt="The family’s lines on the ${esc(t)} page"></a><p class="credit">${esc(scan[2])} Select for the full page. Image: US National Archives${scan[3] ? ', scanned by the Internet Archive' : ''}.</p>` : '';
   return `<article><h4>${esc(t)}</h4>${pic}${note ? `<p>${esc(note)}</p>` : ''}${also.length ? `<p class="also">Also used for ${also.map(x => `<button type="button" data-go="${x.id}">${esc(x.n)}</button>`).join(', ')}</p>` : ''}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(host)}</a>` : ''}</article>`;
 };
 const select = (p, move = true) => {
