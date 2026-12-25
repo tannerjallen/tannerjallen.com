@@ -241,6 +241,10 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
 .clans button, .find button { align-self: start; min-height: 44px; margin-top: auto; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: var(--l); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .clans button:hover, .find button:hover { text-decoration-thickness: 4px; }
 .page { padding: clamp(36px, 5vw, 72px) var(--edge) 56px; }
+#films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; margin: 26px 0 clamp(48px, 6vw, 84px); }
+#films video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+#films h3 { margin: 14px 0 4px; font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+#films small { font-size: 14px; color: var(--soft); }
 #finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; margin: 26px 0 clamp(48px, 6vw, 84px); }
 .find { display: flex; flex-direction: column; }
 .find time { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--l); font-variant-numeric: tabular-nums; }
@@ -300,7 +304,7 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
   .open .famkey { display: none; }
 }
 @media (max-width: 600px) {
-  .clans, #finds, #spellings { grid-template-columns: minmax(0, 1fr); }
+  .clans, #films, #finds, #spellings { grid-template-columns: minmax(0, 1fr); }
   .clans article { padding: 22px 18px 16px; }
   #finds { gap: 34px; }
 }
@@ -342,6 +346,8 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
   </div>
   <div class="clans" id="clans"></div>
   <div class="page">
+    <h2 id="watch">Watch the story</h2>
+    <div id="films"></div>
     <h2>The best finds</h2>
     <div id="finds"></div>
     <h2>Three census takers, three spellings</h2>
@@ -1184,6 +1190,7 @@ const select = (p, move = true) => {
     + (p.fam ? `<p class="clan" style="--l:var(--l${p.fam})"><span class="dot"></span>${clans[p.fam]} family</p>` : '')
     + `<dl><dt>Born</dt><dd>${esc(p.b || 'Unknown')}</dd>${p.living ? '' : `<dt>Died</dt><dd>${esc(p.d || 'Unknown')}</dd>`}</dl>`
     + (trail(p).length ? `<div class="kin"><button type="button" data-view="${mapped ? 'tree' : 'map'}">Show ${mapped ? 'in the tree' : 'on the map'}</button></div>` : mapped && !p.living ? '<p class="also">No place is recorded, so there is no marker.</p>' : mapped ? '<p class="also">Living relatives are not on the map.</p>' : '')
+    + (p.g && p.g < 3 && films.some(f => line(p).some(x => x.id === f.side)) ? `<div class="kin"><button type="button" data-view="home" data-film="${line(p).find(x => x.g === 1).id}">Watch this side’s story</button></div>` : '')
     + (child ? `<h3>${p.kin ? 'Family-confirmed' : label[p.l]}${p.l === 'book' ? ': ' : ' '}link to ${esc(child.n)}</h3>` : '') + `<p>${esc(p.w)}</p>`
     + (child ? `<h3>${p.s.length === 1 ? 'Record' : 'Records'} used</h3>${p.s.map(x => record(x, p)).join('')}` : '')
     + (mapped && trail(p).some(e => !/^(Born|Died)$/.test(e.what)) ? `<h3>Other recorded places</h3><ul>${trail(p).filter(e => !/^(Born|Died)$/.test(e.what)).map(e => `<li>${e.y} · ${e.what} in ${esc(e.at)}</li>`).join('')}</ul>` : '')
@@ -1203,7 +1210,11 @@ document.addEventListener('click', e => {
   if (fronting || t.dataset.view === 'home') {
     if (fronting && t.dataset.view === 'home') { $('front').scrollTop = 0; return; }
     history.pushState(null, '', location.href);
-    if (!fronting) return front(true);
+    if (!fronting) {
+      front(true);
+      if (t.dataset.film) { const v = $('film-' + t.dataset.film); v.scrollIntoView({ block: 'center' }); v.querySelector('video').focus({ preventScroll: true }); }
+      return;
+    }
     front(false);
     if (t.dataset.file) { file(true); return show(files.find(f => f.key === t.dataset.file)); }
     if (!t.dataset.view) { turn(false); address(); }
@@ -1548,11 +1559,31 @@ const kinfolk = [
 const finds = [
   ['1598', 'There is a statue of him', 'Samuel Chapin was baptized in Paignton, England, and became an early settler of Springfield, Massachusetts. In 1887 Augustus Saint-Gaudens cast him in bronze as “The Puritan”. No portrait of Samuel survived, so the face is a guess.', 197],
   ['1643', 'Among the first in Andover', 'George Abbott was one of the first settlers of Andover, Massachusetts. Two of his descendants later married each other, so the family descends from him twice over.', 175],
-  ['1676', 'Shot through one arm, the other broken', 'Deacon John Hitchcock came home wounded from the fight at Turners Falls. He lived another 35 years.', 193],
+  ['1676', 'Shot through one arm, the other broken', 'Deacon John Hitchcock was wounded when colonial militia attacked a sleeping Native camp at Turners Falls. Most of the people they killed were women, children and the old. He lived another 35 years.', 193],
   ['1789', 'The wrong mother, crossed in', 'A clerk in Posen struck out the mother’s name at Gottlieb Schmidt’s baptism and wrote in the one from the next entry. Gottlieb’s burial record, 66 years later, names the original mother.', 112],
   ['1825', 'The Harveys were Trickeys', 'Thomas Harvey of Vermont was recorded at birth as Thomas Trickey. The family changed its name later.', 107],
   ['1860s', 'The sheriff of Noble County', 'Eliab Matheney was born in Virginia in 1817 and kept the peace in Noble County, Ohio. Who his parents were is still a mystery.', 88],
   ['1866', 'Born on the Montana frontier', 'Martha Dinah Griffiths, daughter of a Welsh immigrant, was born near Bozeman, 23 years before Montana was a state.', 64],
+];
+const films = [
+  {
+    "side": 2,
+    "title": "All OK With Me",
+    "text": "The Allens and the Schoenfeldts. How a one-sentence note, a stubborn shepherd and a man named Hope Love led to this family.",
+    "length": "6 min 18 s",
+    "src": "videos/paternal-all-ok-with-me.mp4",
+    "poster": "videos/paternal-all-ok-with-me.jpg",
+    "captions": "videos/paternal-all-ok-with-me.vtt"
+  },
+  {
+    "side": 41,
+    "title": "The Man With the Borrowed Face",
+    "text": "The Matheneys and the Bells. A Puritan statue, a sheriff with missing parents and a girl from Montana Territory.",
+    "length": "6 min 43 s",
+    "src": "videos/maternal-the-man-with-the-borrowed-face.mp4",
+    "poster": "videos/maternal-the-man-with-the-borrowed-face.jpg",
+    "captions": "videos/maternal-the-man-with-the-borrowed-face.vtt"
+  }
 ];
 const misspelt = [['MGM3-1MN', 'Schanfeldt', 'Schoenfeldt, 1910'], ['M817-961', 'Schaufelt', 'Schoenfeldt, 1920'], ['KWCR-PZF', 'Alan', 'Allen, 1940']];
 // Labels on the picture map: place, text, nudge in pixels, class.
@@ -1576,6 +1607,7 @@ const drawHome = () => {
     + `<path class="stop goal" d="M${at.get('Peoria, Illinois').join(' ')}h.01"/></svg>`
     + signs.map(([s, text, move, cls]) => { const [x, y] = at.get(s); return `<span class="${cls}" style="left:${(x - box[0]) / box[2] * 100}%;top:${(y - box[1]) / box[3] * 100}%;transform:${move}">${text}</span>`; }).join('');
   $('clans').innerHTML = kinfolk.map(([id, text]) => { const f = by.get(id).fam; return `<article style="--f:var(--f${f});--l:var(--l${f})"><h3>${clans[f]}</h3><strong>${all.filter(x => x.fam === f).length} ancestors</strong><p>${text}</p><button type="button" data-fam="${id}">See this family</button></article>`; }).join('');
+  $('films').innerHTML = films.map(f => `<article id="film-${f.side}"><video controls playsinline preload="metadata" poster="${f.poster}" src="${f.src}" aria-label="${esc(f.title)}">${f.captions ? `<track kind="captions" srclang="en" label="English" src="${f.captions}">` : ''}</video><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><small>${f.length}</small></article>`).join('');
   $('finds').innerHTML = finds.map(([y, h, text, id], i) => {
     const p = by.get(id), note = `<small>${label[p.l]}</small><button type="button" data-go="${id}">${esc(p.n)}</button>`;
     return `<article class="find${i ? '' : ' first'}" style="--l:var(--l${p.fam})"><time>${y}</time>${i ? '' : '<div>'}<h3>${h}</h3><p>${text}</p>${note}${i ? '' : '</div>'}</article>`;
@@ -1590,6 +1622,7 @@ const front = (on, keep) => {
   document.body.classList.toggle('fronting', on);
   $('front').hidden = !on;
   if (on) $('q').value = '';
+  if (!on) for (const v of document.querySelectorAll('#films video')) v.pause();
   if (!on && resized && !keep) { resized = false; refit(); }
   tabs(); if (on) address();
 };
