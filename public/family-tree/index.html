@@ -247,27 +247,27 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 <aside class="panel" id="panel" aria-live="polite"><div id="body"></div><button type="button" id="close">Close</button></aside>
 
 <template id="intro">
-  <h2>Eight generations, back to about 1790</h2>
+  <h2>Fourteen generations, back to the 1590s</h2>
   <p id="count"></p>
   <p>Drag to move around. Select a person to see the records behind them, or a numbered circle to show the parents behind it.</p>
   <h3>Jump to a family</h3>
   <div class="fams" id="fams"></div>
   <h3>How sure is each link?</h3>
   <div class="key">
-    <svg aria-hidden="true"><path d="M2 4H54"/></svg><strong>Proven.</strong> A record or obituary names the relationship, or it is close living family.
+    <svg aria-hidden="true"><path d="M2 4H54"/></svg><strong>Proven.</strong> A record, obituary or published family genealogy names the relationship, or it is close living family.
     <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="7 5"/></svg><strong>Probable.</strong> The evidence fits, but no record we have checked states it, or only one weak record does.
     <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="1 6" stroke-linecap="round"/></svg><strong>Lead.</strong> Only an online tree or a doubtful match, or sources conflict. Do not copy it as fact.
   </div>
   <h3>Still missing</h3>
   <ul>
-    <li>Proof that Gerald Allen’s parents were Everett and Annie, and any record of Everett’s parents</li>
+    <li>Proof that Gerald Allen’s parents were Everett and Annie, and that Everett’s were Burl and Minda</li>
     <li>Augusta Schultz’s 1948 death record, which should name her parents</li>
     <li>Herman Junker and Sophia Ohlenkamp’s 1868 marriage, and Ruby Love’s parents</li>
-    <li>Juanita Womble’s 1911 birth record, and the parents of Mary Robinson and Ada Perkins</li>
+    <li>Juanita Womble’s 1911 birth record, and the parents of Mary Robinson</li>
     <li>Abraham and Fannie Bell’s marriage, and Alice Brown’s parents</li>
     <li>Proof of who Samuel Boyer’s and the older Tapscotts’ parents were</li>
   </ul>
-  <p class="foot">Most records were read as indexes and transcriptions, not original images. Where a census page is shown, it has been checked by eye. FamilySearch records need a free sign-in to open. Updated 24 December 2026.</p>
+  <p class="foot">Most records were read as indexes and transcriptions, not original images. Where a census page is shown, it has been checked by eye. FamilySearch records need a free sign-in to open. Lines before about 1800 rest mostly on published family genealogies. Updated 25 December 2026.</p>
 </template>
 
 <template id="map-intro">
@@ -297,7 +297,12 @@ const people = [
   { id: 3, of: 2, sex: 'm', n: 'Thomas Allen', living: true, b: '12 Jan 1952', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 4, of: 3, sex: 'm', n: 'Jackie Lee “Jack” Allen', b: '3 Jun 1931, Peoria, Illinois', d: '1 Oct 2013, Peoria, Illinois', l: 'proven', w: 'His obituary names his son Thomas. He married at Cuba, Illinois, on 29 Jan 1949 and worked at Caterpillar for 36 years.', s: [['Jackie Allen obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jackie-allen-9362149']] },
   { id: 5, of: 4, sex: 'm', n: 'Gerald Lee Allen', b: '7 Nov 1909, Morley, Missouri', d: '26 May 1997', l: 'proven', w: 'Named as a parent in the obituary of Jackie’s brother Morris. He married Amelia on 18 Aug 1928 in Mississippi County, Arkansas. Social Security gives his birth year as 1908.', s: [['Morris Dean Allen obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/m-allen-11372696'], ['Draft card', FS + 'QPWM-9MBV'], ['Social Security record', FS + '6K31-11Y4'], ['1940 census', FS + 'KWCR-PZF'], ['Marriage', FS + 'Q21Q-DJ7N']] },
-  { id: 70, of: 5, sex: 'm', n: 'Everett Blaine Allen', b: '28 Jul 1884, Illinois', l: 'probable', w: 'The 1920 census shows his son Gerald, 11, in Scott County, Missouri, where Gerald’s draft card says he was born, and Everett later lived in Peoria too. Gerald also named his first son Monroe Blaine. No record found names him as father of the Gerald who married Amelia. His own parents are unknown, so the Allen line stops here. His two draft cards agree on 28 July but give 1884 and 1890.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K'], ['1940 census', FS + 'KWTF-FVF'], ['Draft card, Scott County', FS + '7B34-QTPZ'], ['Draft card, Peoria', FS + 'V1V5-TTC']] },
+  { id: 70, of: 5, sex: 'm', n: 'Everett Blaine Allen', b: '28 Jul 1884, Illinois', l: 'probable', w: 'The 1920 census shows his son Gerald, 11, in Scott County, Missouri, where Gerald’s draft card says he was born, and Everett later lived in Peoria too. Gerald also named his first son Monroe Blaine. No record found names him as father of the Gerald who married Amelia. His two draft cards agree on 28 July but give 1884 and 1890. He swore he was 20 when he applied to marry in November 1904, which fits 1884.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K'], ['1940 census', FS + 'KWTF-FVF'], ['Draft card, Scott County', FS + '7B34-QTPZ'], ['Draft card, Peoria', FS + 'V1V5-TTC'], ['1904 marriage application', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-89CT-Y6KB']] },
+  { id: 142, of: 70, sex: 'm', n: 'Burl Dodson Allen', b: 'Oct 1864, Illinois', l: 'probable', w: 'His son Evert was born in Illinois in a July, like Everett, and is the only good match found in Missouri. Burl’s family lived in Cape Girardeau County, where Everett married, and Burl remarried in Scott County, where Everett later lived. No record names Everett’s parents, and the 1900 census gives Evert’s birth as 1886, not 1884.', s: [['1900 census', FS + 'M3ZK-GKW'], ['Burl’s 1905 marriage', FS + 'WP33-4CMM'], ['1904 marriage application', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-89CT-Y6KB'], ['Son Kelly’s birth record', FS + 'QPMC-3NK4']] },
+  { id: 144, of: 142, sex: 'm', n: 'John L. Allen', b: '1841', d: '1873, Dongola, Illinois', l: 'probable', w: 'Burl, 6, is in his house in the 1870 census, which does not state relationships. He married Eliza J. Davis on 5 Feb 1863, but a Minerva is in the house by 1870, so Burl’s mother is not settled.', s: [['1870 census', FS + 'M6W2-D85'], ['1863 marriage', FS + 'Q28Z-X7PR'], ['Grave', FS + 'QVGZ-2BNM']] },
+  { id: 145, of: 144, sex: 'm', n: 'John Allen', b: 'About 1812', l: 'lead', w: 'A possible match only. He was in Union County, Illinois, by 1850. Censuses give his birthplace as North or South Carolina.', s: [['1850 census', FS + 'M85Q-KHN'], ['1860 census', FS + 'MXHX-2HF']] },
+  { id: 146, of: 144, sex: 'f', n: 'Sarah Allen', b: 'About 1806, South Carolina', l: 'lead', w: 'A possible match only, in Union County, Illinois, by 1850. Her maiden name is unknown.', s: [['1850 census', FS + 'M85Q-KHN'], ['1860 census', FS + 'MXHX-2HF']] },
+  { id: 143, of: 70, sex: 'f', n: 'Minda Elizabeth Davis', b: 'About 1864', l: 'probable', w: 'Same evidence as Burl. A separate index entry gives her maiden name.', s: [['1900 census', FS + 'M3ZK-GKW'], ['Record naming Minda Davis', FS + '6K7N-QSSR']] },
   { id: 71, of: 5, sex: 'f', n: 'Annie Penny', b: 'About 1887, Missouri', l: 'probable', w: 'Same evidence as Everett. They married on 24 Nov 1904 in Cape Girardeau, Missouri.', s: [['1920 census', FS + 'M888-CTT'], ['1904 marriage', FS + 'QKZ7-661K']] },
   { id: 72, of: 71, sex: 'm', n: 'G. Columbus Penny', b: 'Nov 1855, Missouri', l: 'proven', w: 'Named as a parent of Annie. The family lived at Appleton, Cape Girardeau County, Missouri, in 1900.', s: [['Annie’s marriage', FS + 'QKZW-SJPQ'], ['1900 census', FS + 'M3CM-VXM']] },
   { id: 73, of: 72, sex: 'm', n: 'John M. Penny', b: '1833', d: '1911', l: 'probable', w: 'The 1860 and 1870 censuses have George C. Penny, of the right age, in his home. Those censuses do not state relationships. The dates come from a user tree.', s: [['1860 census', FS + 'MHZG-WWX'], ['1870 census', FS + 'M4XZ-NNG'], ['FamilySearch user tree', FP + 'KCTQ-HWF']] },
@@ -365,11 +370,29 @@ const people = [
   { id: 92, of: 90, sex: 'f', n: 'Mary Lincicome', b: 'About 1821, Ohio', l: 'probable', w: 'The 1850 census has a Sarah, 1, in her home at Enoch Township, Monroe County, Ohio. It does not state relationships. A user tree calls her Mary Ann Weekley.', s: [['1850 census', FS + 'MX3Q-F1Q'], ['FamilySearch user tree', FP + '9C3B-4T7']] },
   { id: 93, of: 44, sex: 'f', n: 'Nellie Florence Milligan', b: 'Deavertown, Ohio', l: 'proven', w: 'Named on Thomas’s birth record.', s: [['Thomas’s birth record', FS + 'X663-RG4'], ['Marriage', FS + 'XZTH-FX5']] },
   { id: 94, of: 93, sex: 'm', n: 'Thomas C. Milligan', b: '3 Aug 1862, Ohio', d: '6 May 1928, Deavertown, Ohio', l: 'proven', w: 'Named as Nellie’s father in her 1905 marriage record.', s: [['Death record', FS + 'X8GS-VVZ'], ['Nellie’s marriage', FS + 'XZTH-FX5']] },
-  { id: 95, of: 94, sex: 'm', n: 'Alfred Milligan', b: '1831, Ohio', d: '1914', l: 'proven', w: 'Named on Thomas’s death record, and Thomas is a son in his home in the 1880 census. The dates come from a user tree.', s: [['Thomas’s death record', FS + 'X8GS-VVZ'], ['1880 census', FS + 'M8S8-235'], ['FamilySearch user tree', FP + 'KC5S-JRQ']] },
-  { id: 96, of: 94, sex: 'f', n: 'Rachel Iliff', b: '1840, Ohio', d: '1917', l: 'proven', w: 'Named on Thomas’s death record, and Thomas is a son in her home in the 1880 census. The dates come from a user tree.', s: [['Thomas’s death record', FS + 'X8GS-VVZ'], ['1880 census', FS + 'M8S8-235'], ['FamilySearch user tree', FP + 'KC5S-JRQ']] },
+  { id: 95, of: 94, sex: 'm', n: 'Alfred Perry Milligan', b: '1 Sep 1831, Ohio', d: '21 Apr 1914', l: 'proven', w: 'Named on Thomas’s death record, and Thomas is a son in his home in the 1880 census. He married Rachel on 11 Mar 1858 in Perry County, Ohio.', s: [['Thomas’s death record', FS + 'X8GS-VVZ'], ['1880 census', FS + 'M8S8-235'], ['Milligan family history', 'https://www.progenealogists.com/sites/all/themes/progen/images/Milligan_Narrative_Lo-Res.pdf']] },
+  { id: 147, of: 95, sex: 'm', n: 'George Milligan', b: '24 Mar 1801, Westmoreland County, Pennsylvania', d: 'Jul 1879', l: 'proven', w: 'Named as Alfred’s father in the Milligan family history. He married Priscilla on 14 Feb 1822 in Perry County, Ohio. His own father is doubtful, so the line stops here.', s: [['Milligan family history', 'https://www.progenealogists.com/sites/all/themes/progen/images/Milligan_Narrative_Lo-Res.pdf'], ['Perry County marriage list', 'https://ohiogenealogyexpress.com/perry/perryco_marr/perryco_marr_t.htm']] },
+  { id: 148, of: 95, sex: 'f', n: 'Priscilla Thrapp', b: '20 Mar 1796, Loudoun County, Virginia', d: '7 Sep 1876', l: 'proven', w: 'Named as Alfred’s mother in the Milligan family history.', s: [['Milligan family history', 'https://www.progenealogists.com/sites/all/themes/progen/images/Milligan_Narrative_Lo-Res.pdf'], ['Perry County marriage list', 'https://ohiogenealogyexpress.com/perry/perryco_marr/perryco_marr_t.htm']] },
+  { id: 149, of: 148, sex: 'm', n: 'John Thrapp', b: '1761, Baltimore, Maryland', d: '1844, Perry County, Ohio', l: 'probable', w: 'Named in the Milligan family history. No original record has been checked.', s: [['Milligan family history', 'https://www.progenealogists.com/sites/all/themes/progen/images/Milligan_Narrative_Lo-Res.pdf']] },
+  { id: 150, of: 148, sex: 'f', n: 'Elizabeth Thrapp', l: 'probable', w: 'Named in the Milligan family history. Her maiden name is unknown.', s: [['Milligan family history', 'https://www.progenealogists.com/sites/all/themes/progen/images/Milligan_Narrative_Lo-Res.pdf']] },
+  { id: 96, of: 94, sex: 'f', n: 'Rachel Iliff', b: '16 Feb 1840, Ohio', d: '1917', l: 'proven', w: 'Named on Thomas’s death record, and Thomas is a son in her home in the 1880 census.', s: [['Thomas’s death record', FS + 'X8GS-VVZ'], ['1880 census', FS + 'M8S8-235'], ['Iliff files, volume 28', 'https://archive.org/details/geoelyrussellcoll28']] },
+  { id: 151, of: 96, sex: 'm', n: 'Thomas Iliff', b: 'Apr 1803, Bucks County, Pennsylvania', d: '10 Oct 1874', l: 'proven', w: 'Named as Rachel’s father in the working papers of the genealogist George Ely Russell. Rachel’s brother was John Wesley Iliff, the Colorado cattleman.', s: [['Iliff files, volume 28', 'https://archive.org/details/geoelyrussellcoll28']] },
+  { id: 153, of: 151, sex: 'm', n: 'John Iliff Jr.', b: '10 Dec 1777, Bucks County, Pennsylvania', d: '4 Feb 1857, McLuney, Ohio', l: 'proven', w: 'Named as Thomas’s father in the Iliff files.', s: [['Iliff files, volume 27', 'https://archive.org/details/geoelyrussellcoll27']] },
+  { id: 155, of: 153, sex: 'm', n: 'John Iliff Sr.', d: '6 Jan 1806, Bucks County, Pennsylvania', l: 'proven', w: 'Named as John’s father in the Iliff files. His own father’s will left him the estate.', s: [['Iliff files, volume 27', 'https://archive.org/details/geoelyrussellcoll27'], ['Iliff files, volume 28', 'https://archive.org/details/geoelyrussellcoll28']] },
+  { id: 157, of: 155, sex: 'm', n: 'Richard Iliff', b: 'About 1705', d: 'About 1784, Bucks County, Pennsylvania', l: 'proven', w: 'His will, dated 18 Dec 1783 and proved 16 Jan 1784, left his estate to his son John.', s: [['Iliff files, volume 28', 'https://archive.org/details/geoelyrussellcoll28']] },
+  { id: 158, of: 155, sex: 'f', n: 'Isabel Yates', l: 'probable', w: 'Named in the Iliff files, with less support than for Richard.', s: [['Iliff files, volume 28', 'https://archive.org/details/geoelyrussellcoll28']] },
+  { id: 156, of: 153, sex: 'f', n: 'Margaret Williams', b: '4 Apr 1751', l: 'proven', w: 'Her father’s 1809 will left money to her nine children by John Iliff.', s: [['Iliff files, volume 27', 'https://archive.org/details/geoelyrussellcoll27']] },
+  { id: 159, of: 156, sex: 'm', n: 'Benjamin Williams', d: 'About 1809', l: 'proven', w: 'His 1809 will names Margaret’s children. The family were Quakers who came from Hempstead, New York, in 1750.', s: [['Iliff files, volume 27', 'https://archive.org/details/geoelyrussellcoll27']] },
+  { id: 160, of: 156, sex: 'f', n: 'Mercy Stevenson', l: 'probable', w: 'Named in the Iliff files, with less support than for Benjamin.', s: [['Iliff files, volume 27', 'https://archive.org/details/geoelyrussellcoll27']] },
+  { id: 154, of: 151, sex: 'f', n: 'Anna Pursley', l: 'proven', w: 'Named as Thomas’s mother in the Iliff files.', s: [['Iliff files, volume 27', 'https://archive.org/details/geoelyrussellcoll27']] },
+  { id: 152, of: 96, sex: 'f', n: 'Salome Reed', b: '2 Jun 1807', d: '1 Dec 1848', l: 'proven', w: 'Named as Rachel’s mother in the Iliff files. She married Thomas on 23 Apr 1827. Her own parents are not settled.', s: [['Iliff files, volume 28', 'https://archive.org/details/geoelyrussellcoll28']] },
   { id: 97, of: 93, sex: 'f', n: 'Alice (Almeda) Driggs', b: 'Jan 1861, Ohio', l: 'proven', w: 'Named as Nellie’s mother in her 1905 marriage record. The 1880 census and her husband’s death record call her Almeda.', s: [['1880 census', FS + 'M8SW-49C'], ['Thomas’s death record', FS + 'X8GS-VVZ'], ['Nellie’s marriage', FS + 'XZTH-FX5']] },
   { id: 98, of: 97, sex: 'm', n: 'Joseph Driggs', b: '1833, Virginia', d: '1923', l: 'proven', w: 'Almeda is his daughter in the 1880 census. He married Henrietta in 1860 in Muskingum County, Ohio. His death year comes from a user tree.', s: [['1880 census', FS + 'M8SW-49C'], ['1860 marriage', FS + 'XZDY-646'], ['FamilySearch user tree', FP + 'KC5S-JRQ']] },
-  { id: 99, of: 97, sex: 'f', n: 'Henrietta Brown', b: '1839, Ohio', d: '1934', l: 'proven', w: 'Almeda is her daughter in the 1880 census, and her 1860 marriage gives her surname. Her death year comes from a user tree.', s: [['1880 census', FS + 'M8SW-49C'], ['1860 marriage', FS + 'XZDY-646'], ['FamilySearch user tree', FP + 'KC5S-JRQ']] },
+  { id: 161, of: 98, sex: 'm', n: 'Jeremiah Driggs', d: '25 May 1867, McLuney, Ohio', l: 'probable', w: 'The 1850 census puts Joseph with him, but does not state relationships.', s: [['1850 census', FS + 'MXQY-DLT'], ['Grave', FS + 'QVKX-P8KD']] },
+  { id: 162, of: 98, sex: 'f', n: 'Barbara Driggs', l: 'probable', w: 'The 1850 census puts Joseph with her, but does not state relationships. Her maiden name is unknown.', s: [['1850 census', FS + 'MXQY-DLT']] },
+  { id: 99, of: 97, sex: 'f', n: 'Henrietta Brown', b: '15 Apr 1839, Ohio', d: '26 Mar 1934', l: 'proven', w: 'Almeda is her daughter in the 1880 census, and her 1860 marriage gives her surname.', s: [['1880 census', FS + 'M8SW-49C'], ['1860 marriage', FS + 'XZDY-646'], ['Henrietta’s 1934 death record', FS + 'X6QT-82Y']] },
+  { id: 163, of: 99, sex: 'm', n: 'Samuel Brown', l: 'proven', w: 'Named as a parent on Henrietta’s 1934 death record.', s: [['Henrietta’s 1934 death record', FS + 'X6QT-82Y']] },
+  { id: 164, of: 99, sex: 'f', n: 'Sarah Leech', l: 'proven', w: 'Named as a parent on Henrietta’s 1934 death record.', s: [['Henrietta’s 1934 death record', FS + 'X6QT-82Y']] },
   { id: 45, of: 43, sex: 'f', n: 'Juanita Womble (Wamsley)', b: '23 Jan 1911', d: '27 Dec 2000', l: 'proven', w: 'Named as Thom’s mother in Thom’s obituary. Her marriage record and the 1930 census say Womble, which is likelier to be her birth name. Her grave and Thom’s obituary say Wamsley. By 1950 she had married Bernard Abel of Pekin.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB'], ['1950 census', FS + '6X1Z-Y1PP'], ['Grave', FS + 'QVL4-G2Y8']] },
   { id: 100, of: 45, sex: 'm', n: 'J. Stanley Womble', b: 'About 1881, Missouri', d: '1936', l: 'proven', w: 'Juanita is his daughter in the 1920 census. The 1910 census names him Stanley. His death year comes from a user tree, which calls him James Stanley.', s: [['1920 census', FS + 'MJWB-VL2'], ['1910 census', FS + 'MKX4-ZSF'], ['FamilySearch user tree', FP + 'L6DQ-Z6K']] },
   { id: 101, of: 45, sex: 'f', n: 'Lillian, later Martin', b: 'About 1892, Illinois', l: 'proven', w: 'Juanita’s mother in the census, later Mrs. Elmer Martin. She was living with Thomas and Juanita in 1940. A user tree calls her Lillian Etta Gray, which is possible but unproven.', s: [['1920 census', FS + 'MJWB-VL2'], ['1930 census', FS + 'XSY4-V1B'], ['1940 census', FS + 'KWZT-4BB']] },
@@ -383,11 +406,51 @@ const people = [
   { id: 105, of: 47, sex: 'f', n: 'Mary Robinson', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55']] },
   { id: 48, of: 46, sex: 'f', n: 'Edna A. Harvey', b: 'About 1900', l: 'proven', w: 'Named as Jennie’s mother in her obituary, and the 1940 census agrees.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
   { id: 106, of: 48, sex: 'm', n: 'Charles Ivers Harvey', b: '3 Apr 1871, Woodbury, Vermont', d: '11 Aug 1958, Cabot, Vermont', l: 'proven', w: 'Named in Edna’s marriage record. He married Ada on 5 Jun 1894.', s: [['Edna’s marriage', FS + 'QPQR-BBRM'], ['Death record', FS + 'KFBJ-468']] },
-  { id: 107, of: 106, sex: 'm', n: 'Thomas Harvey', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records. They married on 6 Nov 1855 at Cabot, Vermont.', s: [['1855 marriage', FS + 'XFNF-266'], ['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
-  { id: 108, of: 106, sex: 'f', n: 'Abbie Bliss', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records. They married on 6 Nov 1855 at Cabot, Vermont.', s: [['1855 marriage', FS + 'XFNF-266'], ['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
+  { id: 107, of: 106, sex: 'm', n: 'Thomas Harvey', b: 'Jul 1825, Vermont', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records. They married on 6 Nov 1855 at Cabot, Vermont.', s: [['Son Thomas’s 1825 birth record', FS + 'V89W-R85'], ['1855 marriage', FS + 'XFNF-266'], ['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468']] },
+  { id: 165, of: 107, sex: 'm', n: 'Thomas Harvey (born Trickey)', l: 'proven', w: 'His son was recorded as Thomas Trickey at birth, before the family became Harvey. He was a mason and farmer in Woodbury, Vermont, and married Polly on 9 Jan 1818.', s: [['Son Thomas’s 1825 birth record', FS + 'V89W-R85'], ['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 166, of: 107, sex: 'f', n: 'Polly Blanchard', b: '19 Aug 1797', l: 'proven', w: 'Page 110 of the Abbot register gives her marriage and family.', s: [['Son Thomas’s 1825 birth record', FS + 'V89W-R85'], ['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 167, of: 166, sex: 'm', n: 'Deacon Joseph Blanchard', l: 'proven', w: 'From page 108 of the Abbot register. A carpenter and Revolutionary War pensioner, he moved from Concord to Plainfield, New Hampshire, then to Cabot, Vermont, in 1798.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 168, of: 166, sex: 'f', n: 'Phebe Abbott', b: '22 Feb 1766', d: '3 May 1837', l: 'proven', w: 'From page 108 of the Abbot register.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 169, of: 168, sex: 'm', n: 'Joseph Abbott', b: '23 Oct 1741', d: '10 Jan 1832, Concord, New Hampshire', l: 'proven', w: 'From page 108 of the Abbot register. He married Phebe Lovejoy on 25 Apr 1765.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 171, of: 169, sex: 'm', n: 'Deacon George Abbott', b: '7 Nov 1706, Andover, Massachusetts', l: 'proven', w: 'From page 104 of the Abbot register. He settled in Concord, New Hampshire, by 1732 and married Sarah on 1 Feb 1737.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 173, of: 171, sex: 'm', n: 'Thomas Abbott', b: '6 May 1666, Andover, Massachusetts', d: '28 Apr 1728, Andover, Massachusetts', l: 'proven', w: 'The Abbot register lists George, born 7 Nov 1706, among his children.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 175, of: 173, sex: 'm', n: 'George Abbott', d: '24 Dec 1681, Andover, Massachusetts', l: 'proven', w: 'From the Abbot register. He was one of the first settlers of Andover in 1643 and married Hannah in 1647. His Yorkshire origin is only tradition.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 176, of: 173, sex: 'f', n: 'Hannah Chandler', d: '11 Jun 1711, Andover, Massachusetts', l: 'proven', w: 'From the Abbot register.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 174, of: 171, sex: 'f', n: 'Hannah Gray', b: '30 Nov 1674', l: 'proven', w: 'The Abbot register gives her marriage to Thomas on 7 Dec 1697.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 172, of: 169, sex: 'f', n: 'Sarah Abbott', b: 'Oct 1711', l: 'proven', w: 'From page 104 of the Abbot register. She and George were cousins, both descended from the first George Abbott.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 170, of: 168, sex: 'f', n: 'Phebe Lovejoy', d: '4 Jan 1789', l: 'proven', w: 'From page 108 of the Abbot register.', s: [['Abbot genealogical register', 'https://archive.org/details/genealogicalregi00abbo']] },
+  { id: 108, of: 106, sex: 'f', n: 'Abbie Bliss', b: '19 Apr 1828, Newbury, Vermont', l: 'proven', w: 'Named as a parent in Charles’s marriage and death records. They married on 6 Nov 1855 at Cabot, Vermont.', s: [['1855 marriage', FS + 'XFNF-266'], ['Charles’s marriage', FS + 'XF8B-6NJ'], ['Death record', FS + 'KFBJ-468'], ['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 177, of: 108, sex: 'm', n: 'John Babcock Bliss', b: '17 Feb 1797, Springfield, Massachusetts', l: 'proven', w: 'Number 1013 in the Bliss genealogy, which lists Abbie’s 1855 marriage at Cabot to Thomas Harvey and a son Charlie born on Charles’s exact birth date. He lived in Woodbury, Vermont.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 179, of: 177, sex: 'm', n: 'Zenas Bliss', b: '3 Feb 1756', d: '26 May 1822', l: 'proven', w: 'Number 366 in the Bliss genealogy.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 181, of: 179, sex: 'm', n: 'Jedediah Bliss', b: '7 Feb 1709', d: '30 Nov 1777', l: 'proven', w: 'Number 130 in the Bliss genealogy. He was a tanner in Springfield, Massachusetts. Miriam was his second wife.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis'], ['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 183, of: 181, sex: 'm', n: 'Ebenezer Bliss', b: '29 Jul 1683', d: '7 Sep 1717', l: 'proven', w: 'Number 53 in the Bliss genealogy. He lived in Springfield, Massachusetts.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 185, of: 183, sex: 'm', n: 'Samuel Bliss', d: '23 Mar 1720', l: 'proven', w: 'Number 14 in the Bliss genealogy. He married Mary in Nov 1664 or 1665.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 187, of: 185, sex: 'm', n: 'Thomas Bliss', d: 'About 1651, Hartford, Connecticut', l: 'proven', w: 'He married Margaret on 18 Oct 1621 in Gloucester, England. The Bliss genealogy’s account of his English family is rejected by later research, so his parents are unknown.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis'], ['WikiTree profile of Thomas Bliss', 'https://wikitree.com/wiki/Bliss-1']] },
+  { id: 188, of: 185, sex: 'f', n: 'Margaret Hulins', d: '28 Aug 1684, Springfield, Massachusetts', l: 'proven', w: 'The Bliss genealogy calls her a Lawrence. Later research gives her name as Hulins, from the 1621 marriage in Gloucester.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis'], ['WeRelate profile of Margaret Hulins', 'https://www.werelate.org/wiki/Person:Margaret_Hulins_%287%29']] },
+  { id: 186, of: 183, sex: 'f', n: 'Mary Leonard', b: '14 Sep 1647', d: '1724', l: 'proven', w: 'From the Bliss genealogy.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 184, of: 181, sex: 'f', n: 'Mary Gaylord', l: 'proven', w: 'From the Bliss genealogy. She married Ebenezer in Jan 1707.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 182, of: 179, sex: 'f', n: 'Miriam Hitchcock', b: '14 Jul 1720', d: '19 Nov 1793', l: 'proven', w: 'The Bliss and Hitchcock genealogies agree on her marriage to Jedediah on 19 Aug 1748.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc'], ['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 189, of: 182, sex: 'm', n: 'John Hitchcock', b: '14 Dec 1692', l: 'proven', w: 'From the Hitchcock genealogy. He married Abigail on 1 Aug 1717.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 191, of: 189, sex: 'm', n: 'Ensign John Hitchcock', b: '13 Apr 1670, Springfield, Massachusetts', d: '4 Jul 1751', l: 'proven', w: 'From the Hitchcock genealogy. He married Mary on 24 Sep 1691.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 193, of: 191, sex: 'm', n: 'Deacon John Hitchcock', d: '9 Feb 1712', l: 'proven', w: 'From page 208 of the Hitchcock genealogy. He was wounded in the fight at Turners Falls on 19 May 1676.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 195, of: 193, sex: 'm', n: 'Luke Hitchcock', l: 'proven', w: 'From the Hitchcock genealogy. He lived in New Haven and Wethersfield, Connecticut.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 196, of: 193, sex: 'f', n: 'Elizabeth Gibbons', l: 'proven', w: 'From the Hitchcock genealogy, which mentions her brother William Gibbons of Hartford.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 194, of: 191, sex: 'f', n: 'Hannah Chapin', b: '2 Dec 1644', l: 'proven', w: 'The Hitchcock genealogy names her as a daughter of Deacon Samuel Chapin. She married John on 27 Sep 1666.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 197, of: 194, sex: 'm', n: 'Deacon Samuel Chapin', b: 'About 1598, Paignton, England', d: 'Nov 1675, Springfield, Massachusetts', l: 'proven', w: 'Named as Hannah’s father in the Hitchcock genealogy. He was baptized on 8 Oct 1598.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc'], ['Wikipedia article on Samuel Chapin', 'https://en.wikipedia.org/wiki/Samuel_Chapin']] },
+  { id: 199, of: 197, sex: 'm', n: 'John Chapin', l: 'probable', w: 'Named as Samuel’s father on Wikipedia. The baptism register has not been checked.', s: [['Wikipedia article on Samuel Chapin', 'https://en.wikipedia.org/wiki/Samuel_Chapin']] },
+  { id: 200, of: 197, sex: 'f', n: 'Phillipe Easton', l: 'probable', w: 'Named as Samuel’s mother on Wikipedia. The baptism register has not been checked.', s: [['Wikipedia article on Samuel Chapin', 'https://en.wikipedia.org/wiki/Samuel_Chapin']] },
+  { id: 198, of: 194, sex: 'f', n: 'Cicely Penny', l: 'proven', w: 'The Hitchcock genealogy calls her Cisly. She married Samuel on 9 Feb 1624.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc'], ['Wikipedia article on Samuel Chapin', 'https://en.wikipedia.org/wiki/Samuel_Chapin']] },
+  { id: 192, of: 189, sex: 'f', n: 'Mary Ball', d: '14 Oct 1760', l: 'proven', w: 'From the Hitchcock genealogy.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 190, of: 182, sex: 'f', n: 'Abigail Stebbins', b: '30 Nov 1695', l: 'proven', w: 'From the Hitchcock genealogy, which lists Miriam among her children.', s: [['Hitchcock genealogy', 'https://archive.org/details/genealogyofhitch00hitc']] },
+  { id: 180, of: 177, sex: 'f', n: 'Mary Babcock', b: '20 Aug 1758', d: '25 Sep 1824', l: 'proven', w: 'From the Bliss genealogy.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 178, of: 108, sex: 'f', n: 'Maria Parker', b: '15 Sep 1799, Putney, Vermont', l: 'proven', w: 'From the Bliss genealogy. She married John in Jun 1822.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
   { id: 109, of: 48, sex: 'f', n: 'Ada A. Perkins', b: 'About 1875, Cabot, Vermont', l: 'proven', w: 'Named in Edna’s marriage record.', s: [['Edna’s marriage', FS + 'QPQR-BBRM']] },
   { id: 116, of: 109, sex: 'm', n: 'Charles Perkins', l: 'proven', w: 'Named as a parent in Ada’s 1894 marriage record.', s: [['Ada’s 1894 marriage', FS + 'XF3D-FRN']] },
+  { id: 201, of: 116, sex: 'm', n: 'Jesse Perkins', l: 'proven', w: 'Named as Charles’s father, and was in Charles’s house in Cabot, Vermont, in 1880.', s: [['Charles’s 1871 marriage', FS + 'XF3D-NC5'], ['1880 census', FS + 'M8WN-Z6F']] },
+  { id: 202, of: 116, sex: 'f', n: 'Mary Perkins', l: 'proven', w: 'Named as Charles’s mother. Her maiden name is unknown.', s: [['Charles’s 1871 marriage', FS + 'XF3D-NC5']] },
   { id: 117, of: 109, sex: 'f', n: 'Ashbeline Gerry', l: 'proven', w: 'Named as a parent in Ada’s 1894 marriage record.', s: [['Ada’s 1894 marriage', FS + 'XF3D-FRN']] },
+  { id: 203, of: 117, sex: 'm', n: 'Eli P. Gerry', d: '24 Jan 1865', l: 'probable', w: 'Ashbeline is in his home in the 1860 census, which does not state relationships. He served in the Civil War.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3'], ['Death record', FS + 'XFVD-X96']] },
+  { id: 204, of: 117, sex: 'f', n: 'Sarah Ann Bartlett', l: 'probable', w: 'Ashbeline is in her home in the 1860 census, which does not state relationships. She married Eli on 19 May 1850 in Cabot, Vermont.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3']] },
   { id: 49, of: 41, sex: 'f', n: 'Deborah Bell', living: true, b: '20 Nov 1959', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'lead', w: 'This link comes from the family file only. No record confirming it has been found yet.', s: [['Family file']] },
   { id: 51, of: 50, sex: 'm', n: 'Orel L. (Oral Leo) Bell', b: '23 May 1901, Henry, Illinois', d: '7 Oct 1959, Peoria, Illinois', l: 'proven', w: 'Named as Raymond’s father in Raymond’s 1999 obituary. Orel’s draft card confirms Henry, Illinois.', s: [['Raymond’s 1999 obituary'], ['Draft card', FS + '78WS-R33Z']] },
@@ -612,6 +675,35 @@ const says = {
   [FS + 'M4VH-94N']: 'Archibald as a son of Mary J. Tapscott.',
   [FT + 'KCQV-TX8']: 'Gives Mary Jane’s parents as Albion Tapscott and Margaret Epley. User-edited.',
   'https://tapscottfamilyhistory.blogspot.com/2015/06/alabama-tapscotts.html': 'Lists Archibald as a son of Robert Henry Tapscott and Jane Taylor, citing a 1987 book.',
+  [FS + 'M3ZK-GKW']: 'Burl and Minda Allen in Madison County, Missouri, with a son Evert, born July 1886.',
+  [FS + 'WP33-4CMM']: 'Burl Allen’s second marriage, Scott County, Missouri, Jan 1905.',
+  [FS + 'QPMC-3NK4']: 'Burl’s son Kelly, born Oct 1886. That makes Evert’s July 1886 birth in the census look wrong.',
+  [FS + '6K7N-QSSR']: 'Gives Minda’s maiden name as Davis.',
+  [FS + 'M6W2-D85']: 'John L. Allen’s house, with a Minerva and Burl, 6.',
+  [FS + 'Q28Z-X7PR']: 'John L. Allen and Eliza J. Davis, 5 Feb 1863.',
+  [FS + 'QVGZ-2BNM']: 'John L. Allen, 1841 to 1873, buried in Dongola, Union County, Illinois.',
+  [FS + 'M85Q-KHN']: 'John and Sarah Allen in Union County, Illinois.',
+  [FS + 'MXHX-2HF']: 'John and Sarah Allen in Union County, Illinois.',
+  [FS + 'MXQY-DLT']: 'The household of Jeremiah and Barbara Driggs, with Joseph.',
+  [FS + 'QVKX-P8KD']: 'Jeremiah Driggs, died 25 May 1867, McLuney, Ohio.',
+  [FS + 'X6QT-82Y']: 'Henrietta, 15 Apr 1839 to 26 Mar 1934. Names her parents as Samuel Brown and Sarah Leech.',
+  [FS + 'V89W-R85']: 'Records the younger Thomas Harvey as Thomas Trickey, Jul 1825.',
+  [FS + 'XF3D-NC5']: 'Names Charles Perkins’s parents as Jesse and Mary.',
+  [FS + 'M8WN-Z6F']: 'Jesse Perkins in Charles’s house in Cabot, Vermont.',
+  [FS + 'MFDC-9Q9']: 'The household of Eli and Sarah Gerry, with Ashbeline.',
+  [FS + 'XFNM-1V3']: 'Eli P. Gerry and Sarah Ann Bartlett, 19 May 1850, Cabot, Vermont.',
+  [FS + 'XFVD-X96']: 'Eli P. Gerry, died 24 Jan 1865.',
+  'https://www.familysearch.org/ark:/61903/3:1:3QS7-89CT-Y6KB': 'Everett swore he was 20 in November 1904, which means he was born in July 1884.',
+  'https://archive.org/details/genealogyofbliss00blis': 'Traces the Bliss family from Abbie back to Thomas Bliss of Hartford. A published family genealogy, not original records. Its account of the family in England has been rejected.',
+  'https://archive.org/details/genealogyofhitch00hitc': 'Traces Miriam Hitchcock back to Luke Hitchcock and Samuel Chapin. A published family genealogy, not original records.',
+  'https://archive.org/details/genealogicalregi00abbo': 'Traces Phebe Abbott back to George Abbott and Hannah Chandler of Andover, Massachusetts. A published family genealogy, not original records.',
+  'https://archive.org/details/geoelyrussellcoll28': 'Working papers of the genealogist George Ely Russell, with a transcript of Richard Iliff’s will.',
+  'https://archive.org/details/geoelyrussellcoll27': 'Working papers of the genealogist George Ely Russell, covering the older Iliffs and the Williams family.',
+  'https://www.progenealogists.com/sites/all/themes/progen/images/Milligan_Narrative_Lo-Res.pdf': 'A researched history of the Milligans of Perry County, Ohio. Some of the oldest generations rest on family tradition.',
+  'https://ohiogenealogyexpress.com/perry/perryco_marr/perryco_marr_t.htm': 'George Milligan and Priscilla Thrapp, 14 Feb 1822.',
+  'https://wikitree.com/wiki/Bliss-1': 'Rejects the Bliss genealogy’s English ancestry for Thomas.',
+  'https://www.werelate.org/wiki/Person:Margaret_Hulins_%287%29': 'Gives Margaret’s surname as Hulins, not Lawrence.',
+  'https://en.wikipedia.org/wiki/Samuel_Chapin': 'Gives Samuel’s 1598 baptism, his marriage and his parents.',
 };
 
 // Census pages we host, by FamilySearch record id: crop width, crop height, caption, and 1 if scanned by the Internet Archive. Images from the US National Archives, public domain.
@@ -663,10 +755,15 @@ const places = {
   'Aberdare, Wales': [51.714, -3.449], 'Merthyr Tydfil, Wales': [51.748, -3.378], 'Neath, Wales': [51.663, -3.804], 'Llandovery, Wales': [51.994, -3.796], 'Cumberland, England': [54.7, -3.1, 1],
   'Horsten, Germany': [52.339, 9.351], 'Groß Nenndorf, Germany': [52.337, 9.379], 'Wronke, Posen': [52.711, 16.38], 'Lindenwerder, Posen': [53.067, 17.233], 'Posen': [52.4, 16.93, 2],
   'Illinois': [40, -89.2, 2], 'Missouri': [38.35, -92.5, 2], 'Iowa': [42.05, -93.5, 2], 'Ohio': [40.3, -82.8, 2], 'Wisconsin': [44.5, -89.8, 2], 'Virginia': [37.5, -78.7, 2], 'West Virginia': [38.65, -80.65, 2], 'New Jersey': [40.1, -74.6, 2], 'Vermont': [44, -72.7, 2],
+  'Union County, Illinois': [37.471, -89.255, 1], 'Dongola, Illinois': [37.361, -89.166], 'Madison County, Missouri': [37.478, -90.345, 1],
+  'Westmoreland County, Pennsylvania': [40.311, -79.467, 1], 'Bucks County, Pennsylvania': [40.337, -75.107, 1], 'Baltimore, Maryland': [39.29, -76.612], 'Hempstead, New York': [40.706, -73.619], 'South Carolina': [33.9, -80.9, 2],
+  'Newbury, Vermont': [44.079, -72.058], 'Putney, Vermont': [42.975, -72.522], 'Concord, New Hampshire': [43.207, -71.537], 'Plainfield, New Hampshire': [43.534, -72.356],
+  'Andover, Massachusetts': [42.658, -71.137], 'Springfield, Massachusetts': [42.101, -72.59], 'Hartford, Connecticut': [41.764, -72.685], 'New Haven, Connecticut': [41.308, -72.928], 'Wethersfield, Connecticut': [41.714, -72.653],
+  'Gloucester, England': [51.864, -2.238], 'Paignton, England': [50.436, -3.562],
   'Quebec': [46.8, -71.9, 2], 'Canada': [46.3, -76.5, 2], 'England': [52.6, -1.4, 2], 'Wales': [52.35, -3.7, 2], 'Germany': [51, 10.3, 2],
 };
 // Places in the birth and death lines that share a marker with somewhere above.
-const same = { 'Posen, Prussia': 'Posen', 'Wronke parish, Posen': 'Wronke, Posen', 'near Bozeman, Montana': 'Bozeman, Montana', 'Triumph, Minnesota': 'Trimont, Minnesota', 'Saratoga Township, Illinois': 'Marshall County, Illinois' };
+const same = { 'Posen, Prussia': 'Posen', 'Wronke parish, Posen': 'Wronke, Posen', 'near Bozeman, Montana': 'Bozeman, Montana', 'Triumph, Minnesota': 'Trimont, Minnesota', 'Saratoga Township, Illinois': 'Marshall County, Illinois', 'McLuney, Ohio': 'Perry County, Ohio' };
 // Everything else the records place somewhere, by person id. Births and deaths come from the lines above.
 const lived = 'Lived', married = 'Married', buried = 'Buried', kid = 'Child baptized';
 const events = [
@@ -694,6 +791,10 @@ const events = [
   [[69, 122, 123], lived, 1940, 'Morgan County, Alabama'], [[122, 123], married, 1919, 'Morgan County, Alabama'], [[122, 124, 125], lived, 1900, 'Boone County, Kentucky'],
   [[124, 126, 127], lived, 1850, 'Gallatin County, Kentucky'], [[126, 127], married, 1841, 'Boone County, Kentucky'], [[128, 129], married, 1836, 'Boone County, Kentucky'],
   [[136, 137], married, 1825, 'Boone County, Kentucky'], [[132, 133], married, 1840, 'Morgan County, Alabama'],
+  [[142, 143], lived, 1900, 'Madison County, Missouri'], [[142], married, 1905, 'Scott County, Missouri'], [[145, 146], lived, 1850, 'Union County, Illinois'], [[145, 146], lived, 1860, 'Union County, Illinois'],
+  [[95, 96], married, 1858, 'Perry County, Ohio'], [[147, 148], married, 1822, 'Perry County, Ohio'], [[159], 'Left', 1750, 'Hempstead, New York'],
+  [[165, 166], lived, 1825, 'Woodbury, Vermont'], [[167], lived, 1798, 'Cabot, Vermont'], [[171], lived, 1732, 'Concord, New Hampshire'], [[175], 'Settled', 1643, 'Andover, Massachusetts'],
+  [[181, 183], lived, 1709, 'Springfield, Massachusetts'], [[187, 188], married, 1621, 'Gloucester, England'], [[201], lived, 1880, 'Cabot, Vermont'], [[203, 204], married, 1850, 'Cabot, Vermont'],
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -785,10 +886,10 @@ const tween = step => {
   const tick = t => { const u = Math.min(1, Math.max(0, (t - t0) / 320)); step(1 - (1 - u) ** 3); if (u < 1) raf = requestAnimationFrame(tick); };
   raf = requestAnimationFrame(tick);
 };
-const clampK = k => mapped ? Math.min(160, Math.max(.3, k)) : Math.min(2, Math.max(.15, k));
+const clampK = k => mapped ? Math.min(160, Math.max(.3, k)) : Math.min(2, Math.max(.07, k));
 const room = () => ({ w: stage.clientWidth, h: stage.clientHeight - (small() && document.body.classList.contains('open') ? $('panel').offsetHeight - 10 : 0) });
 const box = list => ({ x0: Math.min(...list.map(p => p.tx)), x1: Math.max(...list.map(p => p.tx)) + W + 20, y0: Math.min(...list.map(p => p.ty)), y1: Math.max(...list.map(p => p.ty)) + H });
-const fitTo = (list, max = 1.1, min = .15) => {
+const fitTo = (list, max = 1.1, min = .07) => {
   const b = box(list), r = room(), pad = small() ? 14 : 36, h = r.h - TOP - 70;
   const k = Math.max(min, Math.min(max, (r.w - pad * 2) / (b.x1 - b.x0), (h - 24) / (b.y1 - b.y0)));
   return { k, x: Math.max(pad, (r.w - (b.x1 - b.x0) * k) / 2) - b.x0 * k, y: TOP + h / 2 + 8 - (b.y0 + b.y1) / 2 * k };
@@ -841,7 +942,7 @@ const intro = () => {
   $('body').replaceChildren($(mapped ? 'map-intro' : 'intro').content.cloneNode(true));
   const all = people.filter(p => p.g && !p.dup), n = all.length;
   if (mapped) $('tally').textContent = `${all.filter(p => trail(p).length).length} of Tanner’s ${n} ancestors have a recorded place, from Montana to Posen, now in Poland.`;
-  else $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri, Kentucky, Alabama and Vermont to Quebec, Wales, England, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
+  else $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri, Kentucky, Alabama, Vermont and Massachusetts to Quebec, Wales, England, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
   if (!mapped) $('fams').innerHTML = people.filter(p => p.g === 2).map(p => `<button type="button" data-fam="${p.id}" style="--f:var(--f${p.fam})">${clans[p.fam]}</button>`).join('');
 };
 const kin = (title, list) => list.length ? `<h3>${title}</h3><div class="kin">${list.map(p => `<button type="button" data-go="${p.id}">${esc(p.n)}</button>`).join('')}</div>` : '';
@@ -919,7 +1020,7 @@ $('all').onclick = () => {
   for (const p of people) p.open = p.up.length > 0 && (!full || p.g < 3);
   update(() => fitTo(shown));
 };
-const find = p => { if (filing) { who = p; shelve(); } else select(p); };
+const find = p => { if (filing) { who = p; shelve(); return; } select(p); if (!mapped && view.k < .6) { settle(); go(reveal([p], { ...view, k: .8 })); } };
 const seek = v => { v = v.trim().toLowerCase(); return v && (people.find(p => p.n.toLowerCase() === v) || people.find(p => v.split(/\s+/).every(w => p.n.toLowerCase().includes(w)))); };
 $('q').addEventListener('input', e => { const p = people.find(x => x.n === e.target.value); if (p) find(p); });
 $('find').addEventListener('submit', e => {
@@ -1118,8 +1219,8 @@ const turn = on => {
 };
 
 // Records: every linked source once, for browsing without the tree.
-const kinds = { page: ['Census pages', 'Census pages'], census: ['Other censuses', 'Other census records'], birth: ['Births', 'Births and baptisms'], marriage: ['Marriages', 'Marriages'], death: ['Deaths', 'Deaths, graves and obituaries'], other: ['Draft cards and more', 'Draft cards, Social Security and more'], tree: ['Online trees', 'Online trees and family histories'] };
-const kindOf = (t, id) => scans[id] ? 'page' : /census/i.test(t) ? 'census' : /marriage/i.test(t) ? 'marriage' : /death|burial|grave|obituar|headstone|herald|page$/i.test(t) ? 'death' : /birth|baptism/i.test(t) ? 'birth' : /tree|blog/i.test(t) ? 'tree' : 'other';
+const kinds = { page: ['Census pages', 'Census pages'], census: ['Other censuses', 'Other census records'], birth: ['Births', 'Births and baptisms'], marriage: ['Marriages', 'Marriages'], death: ['Deaths', 'Deaths, graves and obituaries'], other: ['Draft cards and more', 'Draft cards, Social Security and more'], book: ['Family histories', 'Published family histories'], tree: ['Online trees', 'Online trees and family histories'] };
+const kindOf = (t, id) => scans[id] ? 'page' : /census/i.test(t) ? 'census' : /marriage/i.test(t) ? 'marriage' : /genealogy|register/i.test(t) ? 'book' : /death|burial|grave|obituar|headstone|herald|page$/i.test(t) ? 'death' : /birth|baptism/i.test(t) ? 'birth' : /tree|blog|profile|wikipedia/i.test(t) ? 'tree' : /genealog|files|history/i.test(t) ? 'book' : 'other';
 const files = [];
 {
   const byUrl = new Map();
@@ -1226,7 +1327,7 @@ const follow = () => {
 };
 addEventListener('popstate', follow);
 
-const refit = () => { if (mapped) paint(); else go(fitTo(picked ? [picked] : shown, view.k, small() ? .9 : .15)); };
+const refit = () => { if (mapped) paint(); else go(fitTo(picked ? [picked] : shown, view.k, small() ? .9 : .07)); };
 
 intro();
 shown = []; row = 0; place(root);
