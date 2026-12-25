@@ -256,7 +256,7 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
   <div class="fams" id="fams"></div>
   <h3>How sure is each link?</h3>
   <div class="key">
-    <svg aria-hidden="true"><path d="M2 4H54"/></svg><strong>Proven.</strong> A record or obituary names the relationship, or it is close living family.
+    <svg aria-hidden="true"><path d="M2 4H54"/></svg><strong>Proven.</strong> A record or obituary names the relationship, or close living family confirms it.
     <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="20 5"/></svg><strong>Published genealogy.</strong> A published or researched family history states it, but no original record has been checked.
     <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="7 5"/></svg><strong>Probable.</strong> The evidence fits, but no record we have checked states it, or only one weak record does.
     <svg aria-hidden="true"><path d="M2 4H54" stroke-dasharray="1 6" stroke-linecap="round"/></svg><strong>Lead.</strong> Only an online tree or a doubtful match, or sources conflict. Do not copy it as fact.
@@ -292,6 +292,7 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 // One line per person. id; of = the child they connect to; sex; n = name; b/d = birth and death;
 // l = how sure the link to that child is; w = why; s = sources [label, url].
 // living = living or may be, so no death row is shown.
+// kin = the link is confirmed by family, not by a record.
 // dup = a second appearance of someone shown elsewhere.
 const FS = 'https://www.familysearch.org/ark:/61903/1:1:', FT = 'https://www.familysearch.org/en/tree/person/details/', FG = 'https://www.findagrave.com/memorial/', FP = 'https://www.familysearch.org/en/tree/pedigree/landscape/';
 const people = [
@@ -474,7 +475,7 @@ const people = [
   { id: 203, of: 117, sex: 'm', n: 'Eli P. Gerry', d: '24 Jan 1865', l: 'probable', w: 'Ashbeline is in his home in the 1860 census, which does not state relationships. He served in the Civil War.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3'], ['Death record', FS + 'XFVD-X96']] },
   { id: 204, of: 117, sex: 'f', n: 'Sarah Ann Bartlett', l: 'probable', w: 'Ashbeline is in her home in the 1860 census, which does not state relationships. She married Eli on 19 May 1850 in Cabot, Vermont.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3']] },
   { id: 49, of: 41, sex: 'f', n: 'Deborah Bell', living: true, b: '20 Nov 1959', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
-  { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'lead', w: 'This link comes from the family file only. No record confirming it has been found yet.', s: [['Family file']] },
+  { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'proven', kin: true, w: 'Deborah confirmed to Tanner that Raymond is her father.', s: [['Family confirmation'], ['Family file']] },
   { id: 51, of: 50, sex: 'm', n: 'Orel L. (Oral Leo) Bell', b: '23 May 1901, Henry, Illinois', d: '7 Oct 1959, Peoria, Illinois', l: 'proven', w: 'Named as Raymond’s father in Raymond’s 1999 obituary. Orel’s draft card confirms Henry, Illinois.', s: [['Raymond’s 1999 obituary'], ['Draft card', FS + '78WS-R33Z']] },
   { id: 52, of: 51, sex: 'm', n: 'Abraham Bell', b: '22 Dec 1869', d: '22 Jul 1934, Peoria County, Illinois', l: 'proven', w: 'Three censuses list Orel as his son.', s: [['1910 census', FS + 'MK6L-FBX'], ['1920 census', FS + 'MJHN-1X2'], ['1930 census', FS + 'XS1L-BHH']] },
   { id: 53, of: 52, sex: 'm', n: 'James Bell', b: '1833, England', d: '16 May 1906, Henry, Illinois', l: 'proven', w: 'Named on Abraham’s death record, and Abraham is his son in the 1880 census.', s: [['Abraham’s death record', FS + 'NQ4G-FKQ'], ['1880 census', FS + 'MXN7-FFN'], ['Find a Grave', FG + '280857694/james-bell']] },
@@ -1023,7 +1024,7 @@ const kin = (title, list) => list.length ? `<h3>${title}</h3><div class="kin">${
 const record = ([t, u], p) => {
   const also = u ? people.filter(x => x !== p && !x.dup && x.n !== p.n && x.s.some(y => y[1] === u)) : [];
   const host = u ? new URL(u).hostname.replace(/^www\./, '') : '';
-  const note = u ? says[u] || '' : /^Family file/.test(t) ? 'Tanner’s own Ancestry tree file.' : /^FamilySearch/.test(t) ? 'Read on FamilySearch’s shared tree. The link was not kept.' : 'Not linked, for the family’s privacy.';
+  const note = u ? says[u] || '' : /^Family file/.test(t) ? 'Tanner’s own Ancestry tree file.' : /^Family confirmation/.test(t) ? 'Told to Tanner by Deborah. Not a public record.' : /^FamilySearch/.test(t) ? 'Read on FamilySearch’s shared tree. The link was not kept.' : 'Not linked, for the family’s privacy.';
   const id = u && u.startsWith(FS) ? u.slice(FS.length) : '', scan = scans[id];
   const pic = scan ? `<a class="scan" href="records/${id}.jpg" target="_blank" rel="noopener"><img src="records/${id}-family.jpg" width="${scan[0]}" height="${scan[1]}" loading="lazy" alt="The family’s lines on the ${esc(t)} page"></a><p class="credit">${esc(scan[2])} Select for the full page. Image: US National Archives${scan[3] ? ', scanned by the Internet Archive' : ''}.</p>` : '';
   return `<article><h4>${esc(t)}</h4>${pic}${note ? `<p>${esc(note)}</p>` : ''}${also.length ? `<p class="also">Also used for ${also.map(x => `<button type="button" data-go="${x.id}">${esc(x.n)}</button>`).join(', ')}</p>` : ''}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(host)}</a>` : ''}</article>`;
@@ -1046,7 +1047,7 @@ const select = (p, move = true) => {
     + (p.fam ? `<p class="clan" style="--l:var(--l${p.fam})"><span class="dot"></span>${clans[p.fam]} family</p>` : '')
     + `<dl><dt>Born</dt><dd>${esc(p.b || 'Unknown')}</dd>${p.living ? '' : `<dt>Died</dt><dd>${esc(p.d || 'Unknown')}</dd>`}</dl>`
     + (trail(p).length ? `<div class="kin"><button type="button" data-view="${mapped ? 'tree' : 'map'}">Show ${mapped ? 'in the tree' : 'on the map'}</button></div>` : mapped && !p.living ? '<p class="also">No place is recorded, so there is no marker.</p>' : mapped ? '<p class="also">Living relatives are not on the map.</p>' : '')
-    + (child ? `<h3>${label[p.l]}${p.l === 'book' ? ': ' : ' '}link to ${esc(child.n)}</h3>` : '') + `<p>${esc(p.w)}</p>`
+    + (child ? `<h3>${p.kin ? 'Family-confirmed' : label[p.l]}${p.l === 'book' ? ': ' : ' '}link to ${esc(child.n)}</h3>` : '') + `<p>${esc(p.w)}</p>`
     + (child ? `<h3>${p.s.length === 1 ? 'Record' : 'Records'} used</h3>${p.s.map(x => record(x, p)).join('')}` : '')
     + (mapped && trail(p).some(e => !/^(Born|Died)$/.test(e.what)) ? `<h3>Other recorded places</h3><ul>${trail(p).filter(e => !/^(Born|Died)$/.test(e.what)).map(e => `<li>${e.y} · ${e.what} in ${esc(e.at)}</li>`).join('')}</ul>` : '')
     + kin('Parents', p.up) + kin('Child', child ? [child] : []);
