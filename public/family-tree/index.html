@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allen family tree</title>
-<meta name="claude:search" content="An interactive family tree graph and map of Tanner Allen's ancestors. Drag to pan, zoom, expand generations, search by name, and select a person to see dates and what each record says and highlight the line back to Tanner. Line styles show which parent links are proven, probable or only leads. Like a genealogy or ancestry chart.">
+<meta name="claude:search" content="A one-page family history, interactive family tree graph, map and record browser for Tanner Allen's ancestors. Drag to pan, zoom, expand generations, search by name, and select a person to see dates and what each record says and highlight the line back to Tanner. Line styles show which parent links are proven, probable or only leads. Like a genealogy or ancestry chart.">
 <meta name="description" content="Explore the Allen, Schoenfeldt, Junker, Matheney and Bell families, traced back to Quebec, Wales, England, Germany and Poland, with the evidence for each link.">
 <script>
   // Match tannerjallen.com's theme preference before first paint.
@@ -196,7 +196,76 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 .proof { display: grid; gap: 8px; margin-bottom: 22px; }
 .proof button { min-height: 44px; padding: 8px 14px; line-height: 1.3; }
 
+/* Home */
+h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+#front { grid-column: 1 / -1; grid-row: 2; overflow-y: auto; overflow-x: hidden; --edge: max(28px, calc((100% - 1240px) / 2)); }
+.fronting #stage, .fronting .panel, .fronting #about { display: none; }
+#front h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+#front p { margin: 0; }
+#front button { font-weight: 500; }
+.hero { position: relative; background: var(--sea); }
+.lede { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding: clamp(28px, 4vw, 56px) var(--edge) 8px; }
+#front .lede h2 { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; letter-spacing: -.055em; }
+.lede p { font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px !important; }
+.ways button { min-height: 46px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 10px; background: none; font-size: 16px; }
+.ways .main { background: var(--ink); color: var(--bg); }
+.ways button:hover { box-shadow: 0 0 0 2px var(--sea), 0 0 0 4px var(--ink); }
+#voyage { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; overflow: hidden; }
+#voyage:focus-visible { outline-offset: -4px; }
+#voyage svg { display: block; width: 100%; aspect-ratio: 960 / 290; }
+#voyage .base { mask-image: linear-gradient(transparent, #000 32%); -webkit-mask-image: linear-gradient(transparent, #000 32%); }
+#voyage .sails { position: absolute; inset: 0; }
+#voyage svg * { vector-effect: non-scaling-stroke; }
+#voyage .way { fill: none; stroke-width: 2; stroke-opacity: .7; }
+#voyage .stop { fill: none; stroke-width: 9; stroke-linecap: round; }
+#voyage .goal { stroke: var(--ink); stroke-width: 17; }
+#voyage span { position: absolute; white-space: nowrap; font-size: 14px; line-height: 1.2; text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground), 0 0 6px var(--ground); }
+#voyage .big { font-size: 17px; font-weight: 700; }
+.clans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 calc(var(--edge) - 24px); background: linear-gradient(90deg, var(--f1) 50%, var(--f4) 50%); }
+.clans article { display: flex; flex-direction: column; padding: 28px 24px 24px; background: var(--f); }
+.clans h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.clans strong { margin-top: 2px; font-weight: 500; }
+#front .clans p { margin: 12px 0 14px; }
+.clans button, .find button { align-self: start; min-height: 44px; margin-top: auto; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: var(--l); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.clans button:hover, .find button:hover { text-decoration-thickness: 4px; }
+.page { padding: clamp(36px, 5vw, 72px) var(--edge) 56px; }
+#finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; margin: 26px 0 clamp(48px, 6vw, 84px); }
+.find { display: flex; flex-direction: column; }
+.find time { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--l); font-variant-numeric: tabular-nums; }
+.find h3 { margin: 10px 0 6px; font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.find small { margin-top: 8px; font-size: 14px; color: var(--soft); }
+.find button { margin-top: 0; }
+.find.first { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 56px; align-items: end; padding: clamp(24px, 3.4vw, 44px); border-radius: 16px; background: var(--l); color: var(--bg); }
+.first time { font-size: clamp(88px, 15vw, 210px); line-height: .8; letter-spacing: -.07em; color: inherit; }
+.first h3 { margin-top: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.08; }
+.first p { font-size: 17px; }
+.first small { display: block; color: inherit; }
+.first button { text-decoration-color: currentColor; }
+#spellings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+#spellings button { padding: 0; border: 0; background: none; text-align: left; }
+#spellings i { display: block; height: 92px; overflow: hidden; border-radius: 10px; background: #ddd; }
+#spellings img { display: block; width: 190%; max-width: none; height: auto; }
+#spellings button:hover i { box-shadow: 0 0 0 2px var(--ink); }
+#spellings b { display: block; margin-top: 10px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+#spellings small { font-size: 14px; font-weight: 400; color: var(--soft); }
+#front .fine { max-width: 74ch; margin-top: 44px; font-size: 14px; color: var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  #voyage .sails { animation: sail 1.8s ease-out both; }
+  @keyframes sail { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+}
+@media (max-width: 1080px) {
+  .clans { grid-template-columns: 1fr 1fr; padding: 0; }
+  #finds { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 820px) {
+  .switch [data-view="home"] { display: none; }
+  #front { --edge: 18px; }
+  .lede, .find.first { grid-template-columns: minmax(0, 1fr); }
+  .first time { margin-bottom: 22px; }
+  #voyage { margin-top: 14px; } .ways button { padding: 0 14px; font-size: 15px; }
+  #voyage span { font-size: 13px; } #voyage .big { font-size: 15px; } #voyage .minor { display: none; }
   #files { padding: 18px 14px 40px; }
   .switch button { padding: 0 11px !important; }
   header { column-gap: 10px !important; } header input { padding: 0 10px; }
@@ -219,14 +288,19 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
   .famkey button { font-size: 13px; padding: 0 10px; }
   .open .famkey { display: none; }
 }
+@media (max-width: 600px) {
+  .clans, #finds, #spellings { grid-template-columns: minmax(0, 1fr); }
+  .clans article { padding: 22px 18px 16px; }
+  #finds { gap: 34px; }
+}
 @media (min-width: 821px) { body:not(.picked) #close { display: none; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Allen family tree</h1>
+  <h1><button type="button" data-view="home">Allen family tree</button></h1>
   <a href="https://tannerjallen.com/">tannerjallen.com</a>
-  <div class="switch" role="group" aria-label="View"><button type="button" data-view="tree" aria-pressed="true">Tree</button><button type="button" data-view="map" aria-pressed="false">Map</button><button type="button" data-view="records" aria-pressed="false">Records</button></div>
+  <div class="switch" role="group" aria-label="View"><button type="button" data-view="home" aria-pressed="false">Home</button><button type="button" data-view="tree" aria-pressed="true">Tree</button><button type="button" data-view="map" aria-pressed="false">Map</button><button type="button" data-view="records" aria-pressed="false">Records</button></div>
   <button type="button" id="about">About</button>
   <form id="find" role="search"><input id="q" type="search" list="names" placeholder="Find person" aria-label="Find a person" autocomplete="off"><datalist id="names"></datalist></form>
 </header>
@@ -243,6 +317,27 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
     <button type="button" id="all">Expand all</button>
   </div>
 </main>
+
+<section id="front" aria-label="Family history" hidden>
+  <div class="hero">
+    <div class="lede">
+      <h2>From Paignton to Peoria</h2>
+      <div>
+        <p id="gist"></p>
+        <p class="ways"><button type="button" class="main" data-view="tree">Explore the tree</button><button type="button" data-view="records">Browse the records</button></p>
+      </div>
+    </div>
+    <button type="button" id="voyage" data-view="map" aria-label="Open the map of where they lived"></button>
+  </div>
+  <div class="clans" id="clans"></div>
+  <div class="page">
+    <h2>The best finds</h2>
+    <div id="finds"></div>
+    <h2>Three census takers, three spellings</h2>
+    <div id="spellings"></div>
+    <p class="fine" id="fine"></p>
+  </div>
+</section>
 
 <section id="files" aria-label="Records" hidden><div id="shelves"></div><div id="viewer" hidden></div></section>
 
@@ -371,8 +466,10 @@ const people = [
   { id: 212, of: 40, sex: 'm', n: 'Hope Hugo Love', b: '13 Aug 1873, Sherburnville, Illinois', d: '17 Jul 1938, Bloom Township, Illinois', l: 'proven', w: 'Named as Ruby’s father in her 1923 marriage record. He is buried at Sherburnville.', s: [['Ruby’s 1923 marriage', FS + 'Q2MP-Y242'], ['Hope’s Cook County death record', FS + 'QVPZ-47PF'], ['Hope’s Illinois death record', FS + 'NQ45-CJ4']] },
   { id: 214, of: 212, sex: 'm', n: 'David Love', b: '1836, Attica, Indiana', d: '28 Nov 1895', l: 'proven', w: 'Named as Hope’s father on both of Hope’s death records. An online tree gives him parents, but nothing supports it, so none are shown.', s: [['Hope’s Cook County death record', FS + 'QVPZ-47PF'], ['Hope’s Illinois death record', FS + 'NQ45-CJ4'], ['1856 marriage', FS + 'KFL5-MB3']] },
   { id: 215, of: 212, sex: 'f', n: 'Martha Joy Dyer', b: '12 Jan 1842', d: '18 Sep 1931, Wanatah, Indiana', l: 'proven', w: 'Named as Hope’s mother on both of Hope’s death records. In 1910 she was living with Hope’s family at Trimont, Minnesota.', s: [['Hope’s Cook County death record', FS + 'QVPZ-47PF'], ['Hope’s Illinois death record', FS + 'NQ45-CJ4'], ['1856 marriage', FS + 'KFL5-MB3']] },
-  { id: 216, of: 215, sex: 'm', n: 'Edward J. Dyer', b: 'About 1813, Vermont', l: 'probable', w: 'Martha, 8, is in his home in the 1850 census, which does not state relationships.', s: [['1850 census', FS + 'M854-MCG']] },
-  { id: 217, of: 215, sex: 'f', n: 'Louisa (Maria Louise) Woodard', b: 'About 1813, Ohio', l: 'probable', w: 'Martha, 8, is in her home in the 1850 census, which does not state relationships.', s: [['1850 census', FS + 'M854-MCG']] },
+  { id: 216, of: 215, sex: 'm', n: 'Edward J. Dyer', b: '9 Jul 1814, Bennington, Vermont', d: '20 Jun 1898, Grant Park, Illinois', l: 'probable', w: 'Martha, 8, is in his home in the 1850 census, which does not state relationships. His exact dates come from a FamilySearch profile.', s: [['1850 census', FS + 'M854-MCG'], ['FamilySearch profile']] },
+  { id: 233, of: 216, sex: 'm', n: 'Thomas Dyer', b: '1785', d: '1819', l: 'lead', w: 'From an online tree only. Edward named a daughter Chloe and a son Thomas, which fits.', s: [['FamilySearch profile']] },
+  { id: 234, of: 216, sex: 'f', n: 'Chloe Hoskins', b: '1788', d: '1831', l: 'lead', w: 'From an online tree only. It says she married Thomas on 27 Sep 1807.', s: [['FamilySearch profile']] },
+  { id: 217, of: 215, sex: 'f', n: 'Louisa (Maria Louise) Woodard', b: '3 Dec 1816, Warren County, Ohio', d: '10 Aug 1881, Sherburnville, Illinois', l: 'probable', w: 'Martha, 8, is in her home in the 1850 census, which does not state relationships. Her exact dates come from a FamilySearch profile, which quotes an 1881 obituary.', s: [['1850 census', FS + 'M854-MCG'], ['FamilySearch profile']] },
   { id: 213, of: 40, sex: 'f', n: 'Lovina Caroline Dorothea Ammann', b: '20 Jun 1875, Grant Park, Illinois', d: '22 Apr 1966, Chicago Heights, Illinois', l: 'proven', w: 'Named as Ruby’s mother in her 1923 marriage record. She married Hope on 12 May 1897 in Chicago.', s: [['Ruby’s 1923 marriage', FS + 'Q2MP-Y242'], ['1897 marriage', FS + 'N7WF-1QW']] },
   { id: 218, of: 213, sex: 'm', n: 'John (Johann) Ammann', b: '29 Apr 1847, Odenbach, Germany', d: '12 Nov 1916, Triumph, Minnesota', l: 'probable', w: 'From a FamilySearch profile with 16 sources and a 1994 family note that cites the Grant Park church registers. The village should be checked against the baptism register.', s: [['FamilySearch profile']] },
   { id: 220, of: 218, sex: 'm', n: 'Johannes Ammann II', b: '1810', d: '1890', l: 'lead', w: 'From an online tree only. It says he married Frederika on 6 Mar 1835 at Reiffelbach, Germany.', s: [['FamilySearch profile']] },
@@ -823,7 +920,7 @@ const places = {
   'Aberdare, Wales': [51.714, -3.449], 'Merthyr Tydfil, Wales': [51.748, -3.378], 'Neath, Wales': [51.663, -3.804], 'Llandovery, Wales': [51.994, -3.796], 'Cumberland, England': [54.7, -3.1, 1],
   'Horsten, Germany': [52.339, 9.351], 'Groß Nenndorf, Germany': [52.337, 9.379], 'Wronke, Posen': [52.711, 16.38], 'Lindenwerder, Posen': [53.067, 17.233], 'Posen': [52.4, 16.93, 2],
   'Illinois': [40, -89.2, 2], 'Missouri': [38.35, -92.5, 2], 'Iowa': [42.05, -93.5, 2], 'Ohio': [40.3, -82.8, 2], 'Wisconsin': [44.5, -89.8, 2], 'Virginia': [37.5, -78.7, 2], 'West Virginia': [38.65, -80.65, 2], 'New Jersey': [40.1, -74.6, 2], 'Vermont': [44, -72.7, 2],
-  'Kankakee County, Illinois': [41.138, -87.861, 1], 'Will County, Illinois': [41.445, -87.979, 1], 'Chicago, Illinois': [41.878, -87.63], 'Attica, Indiana': [40.294, -87.249], 'Wanatah, Indiana': [41.43, -86.898],
+  'Kankakee County, Illinois': [41.138, -87.861, 1], 'Will County, Illinois': [41.445, -87.979, 1], 'Chicago, Illinois': [41.878, -87.63], 'Bennington, Vermont': [42.878, -73.197], 'Warren County, Ohio': [39.427, -84.167, 1], 'Attica, Indiana': [40.294, -87.249], 'Wanatah, Indiana': [41.43, -86.898],
   'Lancaster County, Virginia': [37.704, -76.413, 1], 'Botetourt County, Virginia': [37.557, -79.812, 1], 'Rockbridge County, Virginia': [37.815, -79.447, 1], 'Bourbon County, Kentucky': [38.207, -84.217, 1],
   'Hanover, Germany': [52.6, 9.5, 2], 'Odenbach, Germany': [49.688, 7.652], 'Reiffelbach, Germany': [49.7, 7.69, 1], 'Czarnikau, Posen': [52.902, 16.565], 'Gollantsch, Posen': [52.944, 17.3],
   'Union County, Illinois': [37.471, -89.255, 1], 'Dongola, Illinois': [37.361, -89.166], 'Madison County, Missouri': [37.478, -90.345, 1],
@@ -1063,12 +1160,21 @@ document.addEventListener('click', e => {
   if (moved) return;
   const t = e.target.closest('[data-id],[data-more],[data-go],[data-fam],[data-view],[data-spot],[data-file],[data-kind],[data-clan],[data-who],[data-step]');
   if (!t) { if (e.target === stage || e.target === $('world')) select(null); return; }
+  if (fronting || t.dataset.view === 'home') {
+    if (fronting && t.dataset.view === 'home') { $('front').scrollTop = 0; return; }
+    history.pushState(null, '', location.href);
+    if (!fronting) return front(true);
+    front(false);
+    if (t.dataset.file) { file(true); return show(files.find(f => f.key === t.dataset.file)); }
+    if (!t.dataset.view) { turn(false); address(); }
+    if (t.dataset.fam) select(null);
+  }
   if (filing && !t.dataset.view && !t.dataset.go) return browse(t);
   if (t.dataset.id) select(by.get(+t.dataset.id));
   else if (t.dataset.more) toggle(by.get(+t.dataset.more));
   else if (t.dataset.go) { if (filing) { file(false); turn(false); } visit(t.dataset.go); }
   else if (t.dataset.view === 'records') file(true);
-  else if (t.dataset.view) { file(false); turn(t.dataset.view === 'map'); }
+  else if (t.dataset.view) { file(false); turn(t.dataset.view === 'map'); address(); }
   else if (t.dataset.spot) open(t.dataset.spot.split('|'));
   else if (mapped) {
     const f = +t.dataset.fam;
@@ -1094,7 +1200,7 @@ $('all').onclick = () => {
   for (const p of people) p.open = p.up.length > 0 && (!full || p.g < 3);
   update(() => fitTo(shown));
 };
-const find = p => { if (filing) { who = p; shelve(); return; } select(p); if (!mapped && view.k < .6) { settle(); go(reveal([p], { ...view, k: .8 })); } };
+const find = p => { if (fronting) { history.pushState(null, '', location.href); front(false); turn(false); address(); } if (filing) { who = p; shelve(); return; } select(p); if (!mapped && view.k < .6) { settle(); go(reveal([p], { ...view, k: .8 })); } };
 const seek = v => { v = v.trim().toLowerCase(); return v && (people.find(p => p.n.toLowerCase() === v) || people.find(p => v.split(/\s+/).every(w => p.n.toLowerCase().includes(w)))); };
 $('q').addEventListener('input', e => { const p = people.find(x => x.n === e.target.value); if (p) find(p); });
 $('find').addEventListener('submit', e => {
@@ -1275,8 +1381,8 @@ const open = list => {
   if (list.length > 1) go(fitMap(list)); else paint();
 };
 let parked = null;
-const tabs = () => { for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.view === (filing ? 'records' : mapped ? 'map' : 'tree')); };
-const address = push => history[push ? 'pushState' : 'replaceState'](null, '', filing ? '#records' + (opened ? '=' + opened.key : '') : mapped ? '#map' : location.pathname + location.search);
+const tabs = () => { for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.view === (fronting ? 'home' : filing ? 'records' : mapped ? 'map' : 'tree')); };
+const address = push => history[push ? 'pushState' : 'replaceState'](null, '', fronting ? location.pathname + location.search : filing ? '#records' + (opened ? '=' + opened.key : '') : mapped ? '#map' : '#tree');
 const turn = on => {
   if (on === mapped) return;
   cancelAnimationFrame(raf);
@@ -1318,7 +1424,7 @@ const files = [];
   const order = Object.keys(kinds);
   files.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.y - b.y);
 }
-let filing = false, opened = null, kind = '', clan = 0, who = null, shelfAt = 0, resized = false;
+let fronting = false, filing = false, opened = null, kind = '', clan = 0, who = null, shelfAt = 0, resized = false;
 const fits = (f, k = kind, c = clan) => (!k || f.kind === k) && (!c || f.list.some(p => p.fam === c)) && (!who || f.list.some(p => p.n === who.n));
 const listed = () => files.filter(f => fits(f));
 const shelve = () => {
@@ -1378,7 +1484,7 @@ const file = on => {
   $('q').value = on ? who?.n || '' : picked?.n || '';
   if (on && !opened && !$('shelves').innerHTML) shelve();
   if (on && !opened) $('files').scrollTop = shelfAt;
-  if (!on && resized) { resized = false; refit(); }
+  if (!on && resized && !fronting) { resized = false; refit(); }
   tabs(); address();
 };
 $('viewer').addEventListener('click', e => {
@@ -1391,9 +1497,67 @@ document.addEventListener('keydown', e => {
   if (!filing || !opened || e.target.closest('input,.big') || e.altKey || e.metaKey || e.ctrlKey) return;
   if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') shut();
 });
-// Open whatever the address names: a record, the list, the map or the tree.
+// Home: a one-page summary. Totals and link labels come from the data above, so they keep up with it.
+const kinfolk = [
+  [3, 'Southeast Missouri to Fulton County, Illinois. Jackie, born in Peoria in 1931, spent 36 years at Caterpillar.'],
+  [8, 'Shepherds and landowners from Posen, now in Poland, and Junkers from Hanover. They settled in Iowa, Minnesota and Will County, Illinois.'],
+  [42, 'Puritans of Springfield and Andover, Vermonters around Cabot, a Carroll born in Quebec, and an Ohio sheriff.'],
+  [49, 'Welsh families from Aberdare, Neath and Merthyr Tydfil, who came to Lucas, Iowa. Then Kentucky Boyers and Alabama Tapscotts.'],
+];
+// Year, headline, text, whose page it opens, and a note on the source if the label alone would mislead.
+const finds = [
+  ['1598', 'There is a statue of him', 'Samuel Chapin was baptized in Paignton, England, and became an early settler of Springfield, Massachusetts. In 1887 Augustus Saint-Gaudens cast him in bronze as “The Puritan”. No portrait of Samuel survived, so the face is a guess.', 197],
+  ['1643', 'Among the first in Andover', 'George Abbott was one of the first settlers of Andover, Massachusetts. Two of his descendants later married each other, so the family descends from him twice over.', 175],
+  ['1676', 'Shot through one arm, the other broken', 'Deacon John Hitchcock came home wounded from the fight at Turners Falls. He lived another 35 years.', 193],
+  ['1789', 'The wrong mother, crossed in', 'A clerk in Posen struck out the mother’s name at Gottlieb Schmidt’s baptism and wrote in the one from the next entry. Gottlieb’s burial record, 66 years later, names the original mother.', 112],
+  ['1825', 'The Harveys were Trickeys', 'Thomas Harvey of Vermont was recorded at birth as Thomas Trickey. The family changed its name later.', 107],
+  ['1860s', 'The sheriff of Noble County', 'Eliab Matheney was born in Virginia in 1817 and kept the peace in Noble County, Ohio. Who his parents were is still a mystery.', 88],
+  ['1866', 'Born on the Montana frontier', 'Martha Dinah Griffiths, daughter of a Welsh immigrant, was born near Bozeman, 23 years before Montana was a state.', 64],
+];
+const misspelt = [['MGM3-1MN', 'Schanfeldt', 'Schoenfeldt, 1910'], ['M817-961', 'Schaufelt', 'Schoenfeldt, 1920'], ['KWCR-PZF', 'Alan', 'Allen, 1940']];
+// Labels on the picture map: place, text, nudge in pixels, class.
+const signs = [
+  ['Peoria, Illinois', 'Peoria', 'translate(-100%,-50%) translateX(-14px)', 'big'], ['Bozeman, Montana', 'Bozeman', 'translate(-50%,10px)', 'minor'],
+  ['Quebec', 'Quebec', 'translate(-50%,-26px)', 'minor'], ['Springfield, Massachusetts', 'Springfield', 'translate(10px,-2px)', ''],
+  ['Hartselle, Alabama', 'Hartselle', 'translate(12px,-50%)', 'minor'], ['Paignton, England', 'Paignton', 'translate(-100%,2px) translateX(-10px)', 'big'],
+  ['Merthyr Tydfil, Wales', 'Merthyr Tydfil', 'translate(-100%,-22px) translateX(-6px)', 'minor'], ['Posen', 'Posen', 'translate(-50%,10px)', ''],
+];
+const drawHome = () => {
+  const all = people.filter(p => p.g && !p.dup), n = all.length;
+  $('gist').textContent = `Tanner’s family over ${Math.max(...all.map(p => p.g))} generations: ${n} ancestors and ${files.length} records so far. They came from England, Wales, Germany, Quebec and what is now Poland, and all four grandparents’ families ended up around Peoria, Illinois.`;
+  // The box is x 65 to 1025, y 45 to 335 in map units, so labels can sit at percentages of it.
+  const box = [65, 45, 960, 290], ways = new Map(), dots = new Map();
+  for (const h of hops) if (h.l < 3) { const k = [h.a, h.b, h.p.fam].join('|'); if (!ways.has(k)) ways.set(k, h); }
+  for (const p of all) if (p.l !== 'lead') for (const e of trail(p)) if (!dots.has(e.at)) dots.set(e.at, p.fam);
+  const arc = h => { const [x1, y1] = at.get(h.a), [x2, y2] = at.get(h.b), dx = x2 - x1, dy = y2 - y1, s = dx < 0 ? .16 : -.16; return `M${x1} ${y1}Q${(x1 + x2) / 2 - dy * s} ${(y1 + y2) / 2 + dx * s} ${x2} ${y2}`; };
+  $('voyage').innerHTML = `<svg class="base" viewBox="${box.join(' ')}" aria-hidden="true"><g transform="scale(.02)">${$('land').innerHTML}</g></svg><svg class="sails" viewBox="${box.join(' ')}" aria-hidden="true">`
+    + [...ways.values()].map(h => `<path class="way" style="stroke:var(--l${h.p.fam})" d="${arc(h)}"/>`).join('')
+    + [...dots].map(([s, f]) => `<path class="stop" style="stroke:var(--l${f})" d="M${at.get(s).join(' ')}h.01"/>`).join('')
+    + `<path class="stop goal" d="M${at.get('Peoria, Illinois').join(' ')}h.01"/></svg>`
+    + signs.map(([s, text, move, cls]) => { const [x, y] = at.get(s); return `<span class="${cls}" style="left:${(x - box[0]) / box[2] * 100}%;top:${(y - box[1]) / box[3] * 100}%;transform:${move}">${text}</span>`; }).join('');
+  $('clans').innerHTML = kinfolk.map(([id, text]) => { const f = by.get(id).fam; return `<article style="--f:var(--f${f});--l:var(--l${f})"><h3>${clans[f]}</h3><strong>${all.filter(x => x.fam === f).length} ancestors</strong><p>${text}</p><button type="button" data-fam="${id}">See this family</button></article>`; }).join('');
+  $('finds').innerHTML = finds.map(([y, h, text, id], i) => {
+    const p = by.get(id), note = `<small>${label[p.l]}</small><button type="button" data-go="${id}">${esc(p.n)}</button>`;
+    return `<article class="find${i ? '' : ' first'}" style="--l:var(--l${p.fam})"><time>${y}</time>${i ? '' : '<div>'}<h3>${h}</h3><p>${text}</p>${note}${i ? '' : '</div>'}</article>`;
+  }).join('');
+  $('spellings').innerHTML = misspelt.map(([id, wrote, right]) => { const f = files.find(x => x.id === id); return `<button type="button" data-file="${esc(f.key)}"><i><img src="records/${id}-family.jpg" width="${scans[id][0]}" height="${scans[id][1]}" loading="lazy" alt="The name as written on the census page"></i><b>“${wrote}”</b><small>${right}</small></button>`; }).join('');
+  $('fine').textContent = 'Under each find is how sure the family link is. Proven means a record names the relationship. Published genealogy means a printed or researched family history states it, but the original record has not been checked. Probable means the evidence fits, but nothing states it outright. Census images: US National Archives.';
+};
+const front = (on, keep) => {
+  if (on === fronting) return;
+  if (on) { if (filing) { if (opened) shut(); file(false); } if (!$('finds').innerHTML) drawHome(); }
+  fronting = on;
+  document.body.classList.toggle('fronting', on);
+  $('front').hidden = !on;
+  if (on) $('q').value = '';
+  if (!on && resized && !keep) { resized = false; refit(); }
+  tabs(); if (on) address();
+};
+// Open whatever the address names: a record, the list, the map, the tree or, with none of those, home.
 const follow = () => {
   const m = location.hash.match(/^#records(?:=(.+))?$/);
+  if (!m && !/^#(map|tree)$/.test(location.hash)) return front(true);
+  if (fronting) front(false, m);
   if (!m) { const on = location.hash === '#map'; file(false); turn(on); return; }
   const f = m[1] && files.find(x => x.key === decodeURIComponent(m[1]));
   if (!filing) { if (!f) opened = null; file(true); }
@@ -1410,8 +1574,8 @@ const first = () => {
   if (small()) { view = fitTo(shown, 1, .9); view.x = 14; } else view = fitTo(shown);
 };
 first(); update(() => ({ ...view })); settle(); paint();
-addEventListener('resize', () => { if (filing) resized = true; else refit(); });
-if (location.hash) follow();
+addEventListener('resize', () => { if (filing || fronting) resized = true; else refit(); });
+follow();
 }
 </script>
 </body>
