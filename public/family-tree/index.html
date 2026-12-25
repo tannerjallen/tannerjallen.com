@@ -154,7 +154,55 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 .panel .foot { font-size: 14px; color: var(--soft); margin-top: 24px; }
 #close { margin-top: 24px; }
 
+/* Records */
+#files { grid-column: 1 / -1; grid-row: 2; overflow-y: auto; padding: 22px 28px 48px; }
+.filing #stage, .filing .panel, .filing #about { display: none; }
+#files > div { max-width: 1240px; margin: 0 auto; }
+#files h2 { font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.025em; margin: 0; }
+#files h3 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 34px 0 12px; }
+#files button, #files .btn { font-size: 14px; font-weight: 500; }
+.sift { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sift button, .steps button, .proof button, #files .btn { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); text-align: left; text-decoration: none; }
+.sift button { white-space: nowrap; }
+.sift button:hover, .steps button:hover, .proof button:hover, #files .btn:hover { border-color: var(--ink); }
+.sift button[aria-pressed="true"] { background: var(--l, var(--ink)); border-color: var(--l, var(--ink)); color: var(--bg); }
+.sift [aria-pressed="true"] .dot { background: var(--bg); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+#files .file { display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: var(--card); text-align: left; line-height: 1.35; }
+.file:hover { box-shadow: 0 0 0 2px var(--ink); }
+.file img { width: 100%; height: 130px; object-fit: cover; object-position: left top; background: #ddd; }
+.file > span { padding: 13px 16px 15px; }
+.file b { display: block; font-size: 16px; font-weight: 600; }
+.file small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; color: var(--soft); }
+.file .names { color: var(--ink); }
+.steps { position: sticky; top: -22px; z-index: 1; display: flex; align-items: center; gap: 8px; margin: -22px 0 22px; padding: 12px 0; background: var(--bg); }
+.steps span { margin-left: auto; padding-right: 6px; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.steps button:disabled { opacity: .4; cursor: default; border-color: var(--rule); }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px 36px; align-items: start; }
+.sheet.bare { grid-template-columns: minmax(0, 640px); }
+#viewer h2:focus { outline: none; }
+#files .spotted { margin: 4px 0 0; color: var(--soft); }
+.sheet { margin-top: 18px; }
+.sheet .says { font-size: 18px; line-height: 1.5; margin: 0 0 14px; }
+#files .sheet h3 { margin-top: 24px; }
+.sheet .note { font-size: 14px; color: var(--soft); }
+.sheet figure { margin: 0 0 24px; }
+.sheet figcaption { margin-bottom: 8px; font-size: 14px; color: var(--soft); }
+.zoom { display: block; overflow: auto; max-height: 82vh; border-radius: 8px; background: #ddd; }
+.zoom img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.zoom.big img { width: auto; max-width: none; cursor: zoom-out; }
+.proof { display: grid; gap: 8px; margin-bottom: 22px; }
+.proof button { min-height: 44px; padding: 8px 14px; line-height: 1.3; }
+
 @media (max-width: 820px) {
+  #files { padding: 18px 14px 40px; }
+  .switch button { padding: 0 11px !important; }
+  header { column-gap: 10px !important; } header input { padding: 0 10px; }
+  .sift { flex-wrap: nowrap; overflow-x: auto; margin-left: -14px; margin-right: -14px; padding: 2px 14px; scrollbar-width: none; }
+  .sift button { flex: none; }
+  .steps { top: -18px; margin-top: -18px; }
+  .sheet, .sheet.bare { grid-template-columns: minmax(0, 1fr); }
+  .shelf { gap: 10px; }
   body { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
   header { flex-wrap: wrap; padding: 10px 14px; }
   header > a { display: none; }
@@ -176,9 +224,9 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 <header>
   <h1>Allen family tree</h1>
   <a href="https://tannerjallen.com/">tannerjallen.com</a>
-  <div class="switch" role="group" aria-label="View"><button type="button" data-view="tree" aria-pressed="true">Tree</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
+  <div class="switch" role="group" aria-label="View"><button type="button" data-view="tree" aria-pressed="true">Tree</button><button type="button" data-view="map" aria-pressed="false">Map</button><button type="button" data-view="records" aria-pressed="false">Records</button></div>
   <button type="button" id="about">About</button>
-  <form id="find" role="search"><input id="q" type="search" list="names" placeholder="Find a person" aria-label="Find a person" autocomplete="off"><datalist id="names"></datalist></form>
+  <form id="find" role="search"><input id="q" type="search" list="names" placeholder="Find person" aria-label="Find a person" autocomplete="off"><datalist id="names"></datalist></form>
 </header>
 
 <main id="stage" aria-label="Family tree. Drag to move, use the buttons to zoom, arrow keys to move between relatives.">
@@ -193,6 +241,8 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
     <button type="button" id="all">Expand all</button>
   </div>
 </main>
+
+<section id="files" aria-label="Records" hidden><div id="shelves"></div><div id="viewer" hidden></div></section>
 
 <aside class="panel" id="panel" aria-live="polite"><div id="body"></div><button type="button" id="close">Close</button></aside>
 
@@ -836,12 +886,14 @@ const visit = id => { const p = by.get(+id); select(p); if (!mapped) p.el.queryS
 
 document.addEventListener('click', e => {
   if (moved) return;
-  const t = e.target.closest('[data-id],[data-more],[data-go],[data-fam],[data-view],[data-spot]');
+  const t = e.target.closest('[data-id],[data-more],[data-go],[data-fam],[data-view],[data-spot],[data-file],[data-kind],[data-clan],[data-who],[data-step]');
   if (!t) { if (e.target === stage || e.target === $('world')) select(null); return; }
+  if (filing && !t.dataset.view && !t.dataset.go) return browse(t);
   if (t.dataset.id) select(by.get(+t.dataset.id));
   else if (t.dataset.more) toggle(by.get(+t.dataset.more));
-  else if (t.dataset.go) visit(t.dataset.go);
-  else if (t.dataset.view) turn(t.dataset.view === 'map');
+  else if (t.dataset.go) { if (filing) { file(false); turn(false); } visit(t.dataset.go); }
+  else if (t.dataset.view === 'records') file(true);
+  else if (t.dataset.view) { file(false); turn(t.dataset.view === 'map'); }
   else if (t.dataset.spot) open(t.dataset.spot.split('|'));
   else if (mapped) {
     const f = +t.dataset.fam;
@@ -867,13 +919,14 @@ $('all').onclick = () => {
   for (const p of people) p.open = p.up.length > 0 && (!full || p.g < 3);
   update(() => fitTo(shown));
 };
+const find = p => { if (filing) { who = p; shelve(); } else select(p); };
 const seek = v => { v = v.trim().toLowerCase(); return v && (people.find(p => p.n.toLowerCase() === v) || people.find(p => v.split(/\s+/).every(w => p.n.toLowerCase().includes(w)))); };
-$('q').addEventListener('input', e => { const p = people.find(x => x.n === e.target.value); if (p) select(p); });
+$('q').addEventListener('input', e => { const p = people.find(x => x.n === e.target.value); if (p) find(p); });
 $('find').addEventListener('submit', e => {
   e.preventDefault();
   const p = seek($('q').value);
   $('q').setCustomValidity(p || !$('q').value ? '' : 'No one by that name');
-  if (p) select(p); else $('q').reportValidity();
+  if (p) find(p); else $('q').reportValidity();
 });
 $('q').addEventListener('input', () => $('q').setCustomValidity(''));
 
@@ -923,7 +976,7 @@ stage.addEventListener('keydown', e => {
   const to = { ArrowLeft: by.get(p.of), ArrowRight: p.up[0], ArrowUp: peers[i - 1], ArrowDown: peers[i + 1] }[e.key];
   if (to) visit(to.id);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.matches('.open,.picked')) select(null); });
+document.addEventListener('keydown', e => { if (!filing && e.key === 'Escape' && document.body.matches('.open,.picked')) select(null); });
 stage.addEventListener('scroll', () => { stage.scrollLeft = stage.scrollTop = 0; });
 
 // Map. The base map is drawn in units of 1/50, 1000 wide, Mercator, from 128° W to 30° E and 62° N down.
@@ -1047,20 +1100,133 @@ const open = list => {
   if (list.length > 1) go(fitMap(list)); else paint();
 };
 let parked = null;
+const tabs = () => { for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.view === (filing ? 'records' : mapped ? 'map' : 'tree')); };
+const address = push => history[push ? 'pushState' : 'replaceState'](null, '', filing ? '#records' + (opened ? '=' + opened.key : '') : mapped ? '#map' : location.pathname + location.search);
 const turn = on => {
   if (on === mapped) return;
   cancelAnimationFrame(raf);
   const p = picked, old = view;
   mapped = on;
   $('map').hidden = $('famkey').hidden = !on; $('world').hidden = $('gens').hidden = $('all').hidden = on;
-  for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', (b.dataset.view === 'map') === on);
+  tabs();
   stage.setAttribute('aria-label', on ? 'Map of where ancestors lived. Drag to move, use the buttons to zoom, Tab to move between markers.' : 'Family tree. Drag to move, use the buttons to zoom, arrow keys to move between relatives.');
-  history.replaceState(null, '', on ? '#map' : location.pathname + location.search);
+  address();
   view = parked || fitMap(spots); parked = old;
   if (!on) settle();
   paint();
   select(p);
 };
+
+// Records: every linked source once, for browsing without the tree.
+const kinds = { page: ['Census pages', 'Census pages'], census: ['Other censuses', 'Other census records'], birth: ['Births', 'Births and baptisms'], marriage: ['Marriages', 'Marriages'], death: ['Deaths', 'Deaths, graves and obituaries'], other: ['Draft cards and more', 'Draft cards, Social Security and more'], tree: ['Online trees', 'Online trees and family histories'] };
+const kindOf = (t, id) => scans[id] ? 'page' : /census/i.test(t) ? 'census' : /marriage/i.test(t) ? 'marriage' : /death|burial|grave|obituar|headstone|herald|page$/i.test(t) ? 'death' : /birth|baptism/i.test(t) ? 'birth' : /tree|blog/i.test(t) ? 'tree' : 'other';
+const files = [];
+{
+  const byUrl = new Map();
+  for (const p of people) for (const [t, u] of p.s) {
+    if (!u) continue;
+    if (!byUrl.has(u)) byUrl.set(u, { u, names: [], list: [] });
+    const f = byUrl.get(u), q = p.dup ? people.find(x => x.n === p.n && !x.dup) : p;
+    f.names.push(t);
+    if (!f.list.includes(q)) f.list.push(q);
+  }
+  for (const f of byUrl.values()) {
+    f.id = f.u.startsWith(FS) ? f.u.slice(FS.length) : '';
+    f.key = f.id || f.u.split(/[/=]/).filter(Boolean).pop();
+    // A label written from one person's side, such as "Annie's marriage", says more than a bare "Marriage".
+    const t = (f.names.find(n => /’s /.test(n)) || f.names[0]).replace(/, Dignity Memorial$/, '').replace(/^(His|Her) d/, 'D');
+    f.t = t; f.kind = kindOf(t, f.id); f.scan = scans[f.id]; f.says = says[f.u] || '';
+    const years = f.says.match(/\b1[5-9]\d\d\b|\b20\d\d\b/g) || [];
+    f.y = +(year(f.names.join(' ')) || (f.kind === 'death' ? years.pop() : f.kind === 'tree' ? 0 : years[0]) || 9999);
+    files.push(f);
+  }
+  const order = Object.keys(kinds);
+  files.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.y - b.y);
+}
+let filing = false, opened = null, kind = '', clan = 0, who = null, shelfAt = 0, resized = false;
+const fits = (f, k = kind, c = clan) => (!k || f.kind === k) && (!c || f.list.some(p => p.fam === c)) && (!who || f.list.some(p => p.n === who.n));
+const listed = () => files.filter(f => fits(f));
+const shelve = () => {
+  opened = null;
+  const list = listed(), chip = (attr, on, text, style = '') => `<button type="button" ${attr} aria-pressed="${on}"${style}>${text}</button>`;
+  const count = k => files.filter(f => fits(f, k)).length;
+  $('shelves').innerHTML = `<h2>Records</h2><div class="sift" role="group" aria-label="Type of record">${chip('data-kind=""', !kind, `All ${count('')}`)}${Object.keys(kinds).filter(k => count(k) || k === kind).map(k => chip(`data-kind="${k}"`, k === kind, `${kinds[k][0]} ${count(k)}`)).join('')}</div>`
+    + `<div class="sift" role="group" aria-label="Family">${who ? chip(`data-who aria-label="Clear ${esc(who.n)}"`, true, `${esc(who.n)} ×`) : ''}${clans.map((n, c) => c ? chip(`data-clan="${c}"`, c === clan, `<span class="dot"></span>${n}`, ` style="--l:var(--l${c})"`) : '').join('')}</div>`
+    + (list.length ? '' : `<p>No linked records match${who ? ` for ${esc(who.n)}` : ''}.</p>`)
+    + Object.keys(kinds).map(k => { const l = list.filter(f => f.kind === k); return l.length ? `<h3>${kinds[k][1]}</h3><div class="shelf">${l.map(f => `<button type="button" class="file" data-file="${esc(f.key)}">${f.scan ? `<img src="records/${f.id}-family.jpg" alt="" loading="lazy">` : ''}<span><b>${esc(f.t)}</b><small class="names">${esc(f.list.slice(0, 3).map(p => p.n).join(', '))}${f.list.length > 3 ? ` and ${f.list.length - 3} more` : ''}</small>${f.scan ? `<small>${esc(f.scan[2].split('. ')[0].replace(/\.$/, ''))}</small>` : f.says ? `<small>${esc(f.says)}</small>` : ''}</span></button>`).join('')}</div>` : ''; }).join('');
+  $('viewer').hidden = true; $('shelves').hidden = false;
+  $('files').scrollTop = 0;
+};
+const show = (f, push) => {
+  if (!opened) shelfAt = $('files').scrollTop;
+  if (!fits(f)) { kind = ''; clan = 0; who = null; }
+  opened = f;
+  const list = listed(), i = list.indexOf(f), host = new URL(f.u).hostname.replace(/^www\./, '');
+  const [spot, ...extra] = f.scan ? f.scan[2].replace(/\.$/, m => f.scan[2].indexOf('. ') < 0 ? '' : m).split('. ') : [''];
+  const image = (src, w, cap, alt) => `<figure><figcaption>${cap}</figcaption><div class="zoom" tabindex="0"><img src="records/${src}.jpg"${w} alt="${esc(alt)}"></div></figure>`;
+  $('viewer').innerHTML = `<div class="steps"><button type="button" data-step="0">All records</button><span>${i + 1} of ${list.length}</span><button type="button" data-step="-1"${i ? '' : ' disabled'}>Previous</button><button type="button" data-step="1"${i < list.length - 1 ? '' : ' disabled'}>Next</button></div>`
+    + `<h2 tabindex="-1">${esc(f.t)}</h2>${spot ? `<p class="spotted">${esc(spot)}</p>` : ''}<div class="sheet${f.scan ? '' : ' bare'}">${f.scan ? `<div>${image(f.id + '-family', ` width="${f.scan[0]}" height="${f.scan[1]}"`, 'The family’s lines', `The family’s lines on the ${f.t} page`)}${image(f.id, '', 'The full page. Select it to zoom in.', `The full ${f.t} page`)}</div>` : ''}`
+    + `<div>${f.says ? `<p class="says">${esc(f.says)}</p>` : ''}${extra.length ? `<p>${esc(extra.join('. '))}</p>` : ''}`
+    + `<h3>Used as evidence for</h3><div class="proof">${f.list.map(p => `<button type="button" data-go="${p.id}" style="--l:var(--l${p.fam})"><span class="dot"></span>${esc(p.n)}</button>`).join('')}</div>`
+    + `<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener">Open on ${esc(host)}</a>`
+    + `<p class="note">${f.scan ? `Image: US National Archives${f.scan[3] ? ', scanned by the Internet Archive' : ''}. ` : 'This site has no image of this record. '}${/familysearch/.test(host) ? 'FamilySearch needs a free sign-in.' : ''}</p></div></div>`;
+  $('shelves').hidden = true; $('viewer').hidden = false;
+  $('files').scrollTop = 0;
+  address(push);
+  $('viewer').querySelector('h2').focus({ preventScroll: true });
+};
+const shut = () => {
+  const f = opened;
+  shelve(); address();
+  $('files').scrollTop = shelfAt;
+  $('shelves').querySelector(`[data-file="${CSS.escape(f.key)}"]`)?.focus();
+};
+const step = d => { const l = listed(), f = l[l.indexOf(opened) + d]; if (f) show(f); };
+const browse = t => {
+  const d = t.dataset;
+  if (d.file) return show(files.find(f => f.key === d.file), true);
+  if (d.step) return +d.step ? step(+d.step) : shut();
+  if ('kind' in d) kind = d.kind;
+  else if (d.clan) clan = clan === +d.clan ? 0 : +d.clan;
+  else if ('who' in d) { who = null; $('q').value = ''; }
+  const keep = [...$('shelves').querySelectorAll('.sift')].map(s => s.scrollLeft);
+  shelve();
+  $('shelves').querySelectorAll('.sift').forEach((s, i) => { s.scrollLeft = keep[i]; });
+  $('shelves').querySelector('kind' in d ? `[data-kind="${kind}"]` : d.clan ? `[data-clan="${d.clan}"]` : '[data-kind]').focus({ preventScroll: true });
+};
+const file = on => {
+  if (on === filing) { if (on && opened) shut(); return; }
+  if (!on && !opened) shelfAt = $('files').scrollTop;
+  filing = on;
+  document.body.classList.toggle('filing', on);
+  $('files').hidden = !on;
+  $('q').value = on ? who?.n || '' : picked?.n || '';
+  if (on && !opened && !$('shelves').innerHTML) shelve();
+  if (on && !opened) $('files').scrollTop = shelfAt;
+  if (!on && resized) { resized = false; refit(); }
+  tabs(); address();
+};
+$('viewer').addEventListener('click', e => {
+  const z = e.target.closest('.zoom'); if (!z) return;
+  const im = z.firstChild, b = im.getBoundingClientRect(), u = (e.clientX - b.left) / b.width, v = (e.clientY - b.top) / b.height;
+  z.classList.toggle('big');
+  z.scrollLeft = u * im.offsetWidth - z.clientWidth / 2; z.scrollTop = v * im.offsetHeight - z.clientHeight / 2;
+});
+document.addEventListener('keydown', e => {
+  if (!filing || !opened || e.target.closest('input,.big') || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') shut();
+});
+// Open whatever the address names: a record, the list, the map or the tree.
+const follow = () => {
+  const m = location.hash.match(/^#records(?:=(.+))?$/);
+  if (!m) { const on = location.hash === '#map'; file(false); turn(on); return; }
+  const f = m[1] && files.find(x => x.key === decodeURIComponent(m[1]));
+  if (!filing) { if (!f) opened = null; file(true); }
+  if (f) { if (f !== opened || $('viewer').hidden) show(f); } else if (opened) shut(); else if ($('shelves').hidden) shelve();
+};
+addEventListener('popstate', follow);
+
+const refit = () => { if (mapped) paint(); else go(fitTo(picked ? [picked] : shown, view.k, small() ? .9 : .15)); };
 
 intro();
 shown = []; row = 0; place(root);
@@ -1069,8 +1235,8 @@ const first = () => {
   if (small()) { view = fitTo(shown, 1, .9); view.x = 14; } else view = fitTo(shown);
 };
 first(); update(() => ({ ...view })); settle(); paint();
-if (location.hash === '#map') turn(true);
-addEventListener('resize', () => { if (mapped) paint(); else go(fitTo(picked ? [picked] : shown, view.k, small() ? .9 : .15)); });
+addEventListener('resize', () => { if (filing) resized = true; else refit(); });
+if (location.hash) follow();
 }
 </script>
 </body>
