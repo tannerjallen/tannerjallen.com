@@ -382,7 +382,7 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
     <li>Abraham and Fannie Bell’s marriage, and Alice Brown’s parents</li>
     <li>Proof of who Samuel Boyer’s, James Conner’s and Mary Jane Tapscott’s parents were</li>
   </ul>
-  <p class="foot">Most records were read as indexes and transcriptions, not original images. Where a census page is shown, it has been checked by eye. FamilySearch records need a free sign-in to open. Updated 25 December 2026.</p>
+  <p class="foot">Most records were read as indexes and transcriptions, not original images. Where a census page is shown, it has been checked by eye. FamilySearch records need a free sign-in to open. Updated 26 December 2026.</p>
 </template>
 
 <template id="map-intro">
@@ -556,6 +556,9 @@ const people = [
   { id: 89, of: 87, sex: 'f', n: 'Berthena Hayes', b: '22 Apr 1821', d: '1 Dec 1907', l: 'proven', w: 'Named as Winfield’s mother in his 1916 marriage and 1919 death records, and as Eliab’s second wife in his obituary record.', s: [['Winfield’s 1916 marriage', FS + 'XZ2D-S7L'], ['Winfield’s 1919 death record', FS + 'X8K6-894'], ['1850 census', FS + 'MX37-9CX'], ['Eliab’s 1898 obituary record', FS + 'QLN6-W5S2'], ['Grave', FS + 'QVVW-V7QV']] },
   { id: 90, of: 86, sex: 'f', n: 'Sallie Lincicome', b: '1 May 1849', d: '16 Mar 1915', l: 'proven', w: 'Named in Chalmer’s marriage record.', s: [['Chalmer’s marriage', FS + 'XZTH-FXL'], ['Marriage', FS + 'XZC9-JG4'], ['Grave', FS + 'QV2R-WKLJ']] },
   { id: 91, of: 90, sex: 'm', n: 'James Lincicome', b: 'About 1818, Ohio', l: 'probable', w: 'The 1850 census has a Sarah, 1, in his home at Enoch Township, Monroe County, Ohio. It does not state relationships.', s: [['1850 census', FS + 'MX3Q-F1Q']] },
+  { id: 550, of: 91, sex: 'm', n: 'Nathan Lincicome', l: 'probable', w: 'An 1887 county history names a son James. It does not name James’s wife, so it may not be the same James.', s: [['Noble County history, 1887', 'https://ohiogenealogyexpress.com/noble/nobleco_hist_1887/nobleco_1887_pg_439_Chapt_XXII_stock.htm']] },
+  { id: 551, of: 91, sex: 'f', n: 'Lydia Enochs', l: 'probable', w: 'Named with Nathan in the 1887 county history.', s: [['Noble County history, 1887', 'https://ohiogenealogyexpress.com/noble/nobleco_hist_1887/nobleco_1887_pg_439_Chapt_XXII_stock.htm']] },
+  { id: 552, of: 551, sex: 'm', n: 'Enoch Enochs', d: '1835, Harriettsville, Ohio', l: 'probable', w: 'Named as Lydia’s father in the 1887 county history. Trees give him a famous New Sweden line, but it is not proven, so it is not shown.', s: [['Noble County history, 1887', 'https://ohiogenealogyexpress.com/noble/nobleco_hist_1887/nobleco_1887_pg_439_Chapt_XXII_stock.htm']] },
   { id: 92, of: 90, sex: 'f', n: 'Mary Lincicome', b: 'About 1821, Ohio', l: 'probable', w: 'The 1850 census has a Sarah, 1, in her home at Enoch Township, Monroe County, Ohio. It does not state relationships. A user tree calls her Mary Ann Weekley.', s: [['1850 census', FS + 'MX3Q-F1Q'], ['FamilySearch user tree', FP + '9C3B-4T7']] },
   { id: 93, of: 44, sex: 'f', n: 'Nellie Florence Milligan', b: 'Deavertown, Ohio', l: 'proven', w: 'Named on Thomas’s birth record.', s: [['Thomas’s birth record', FS + 'X663-RG4'], ['Marriage', FS + 'XZTH-FX5']] },
   { id: 94, of: 93, sex: 'm', n: 'Thomas C. Milligan', b: '3 Aug 1862, Ohio', d: '6 May 1928, Deavertown, Ohio', l: 'proven', w: 'Named as Nellie’s father in her 1905 marriage record.', s: [['Death record', FS + 'X8GS-VVZ'], ['Nellie’s marriage', FS + 'XZTH-FX5']] },
@@ -686,13 +689,48 @@ const people = [
   { id: 347, of: 346, sex: 'm', n: 'Henry Adams', d: 'Oct 1646, Braintree, Massachusetts', l: 'book', w: 'From the Adams genealogy. He settled at Braintree by 1640. Presidents John Adams and John Quincy Adams also descend from him.', s: [['Adams genealogy', 'https://archive.org/details/genealogicalhist00adam']] },
   { id: 343, of: 341, sex: 'f', n: 'Sarah Swift', l: 'book', w: 'From the Adams genealogy.', s: [['Adams genealogy', 'https://archive.org/details/genealogicalhist00adam']] },
   { id: 178, of: 108, sex: 'f', n: 'Maria Parker', b: '15 Sep 1799, Putney, Vermont', l: 'book', w: 'From the Bliss genealogy. She married John in Jun 1822.', s: [['Bliss genealogy, 1881', 'https://archive.org/details/genealogyofbliss00blis']] },
+  { id: 540, of: 178, sex: 'm', n: 'Capt. Roswell Parker', l: 'probable', w: 'No record names Maria’s father. He lived at Putney, where she was born, the dates fit, and she named sons Roswell and Warren.', s: [['Putney town history', 'http://sites.rootsweb.com/~vtwindha/vhg5/putney.htm']] },
+  { id: 541, of: 540, sex: 'm', n: 'Deacon Joshua Parker', b: '1720', d: '1813', l: 'book', w: 'From a town history and a compiled genealogy.', s: [['Putney town history', 'http://sites.rootsweb.com/~vtwindha/vhg5/putney.htm'], ['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
+  { id: 543, of: 541, sex: 'm', n: 'Ebenezer Parker', l: 'book', w: 'From a compiled genealogy.', s: [['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
+  { id: 545, of: 543, sex: 'm', n: 'Nathaniel Parker', l: 'book', w: 'From a compiled genealogy.', s: [['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
+  { id: 547, of: 545, sex: 'm', n: 'Deacon Thomas Parker', l: 'book', w: 'From a compiled genealogy. He lived at Reading, Massachusetts.', s: [['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
+  { id: 546, of: 543, sex: 'f', n: 'Bethiah Polley', l: 'book', w: 'From a compiled genealogy.', s: [['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
+  { id: 544, of: 541, sex: 'f', n: 'Mercy Damon', l: 'book', w: 'From a compiled genealogy.', s: [['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
+  { id: 542, of: 540, sex: 'f', n: 'Jemima Davenport', l: 'book', w: 'From a town history and a compiled genealogy.', s: [['Putney town history', 'http://sites.rootsweb.com/~vtwindha/vhg5/putney.htm'], ['Pane-Joyce genealogy, Parker', 'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html']] },
   { id: 109, of: 48, sex: 'f', n: 'Ada A. Perkins', b: 'About 1875, Cabot, Vermont', l: 'proven', w: 'Named in Edna’s marriage record.', s: [['Edna’s marriage', FS + 'QPQR-BBRM']] },
   { id: 116, of: 109, sex: 'm', n: 'Charles Perkins', l: 'proven', w: 'Named as a parent in Ada’s 1894 marriage record.', s: [['Ada’s 1894 marriage', FS + 'XF3D-FRN']] },
-  { id: 201, of: 116, sex: 'm', n: 'Jesse Perkins', l: 'proven', w: 'Named as Charles’s father, and was in Charles’s house in Cabot, Vermont, in 1880.', s: [['Charles’s 1871 marriage', FS + 'XF3D-NC5'], ['1880 census', FS + 'M8WN-Z6F']] },
-  { id: 202, of: 116, sex: 'f', n: 'Mary Perkins', l: 'proven', w: 'Named as Charles’s mother. Her maiden name is unknown.', s: [['Charles’s 1871 marriage', FS + 'XF3D-NC5']] },
+  { id: 201, of: 116, sex: 'm', n: 'Jesse Perkins', b: '1790, Walden, Vermont', l: 'proven', w: 'Named as Charles’s father, and was in Charles’s house in Cabot, Vermont, in 1880. The town history calls him the first white child born in Walden.', s: [['Charles’s 1871 marriage', FS + 'XF3D-NC5'], ['1880 census', FS + 'M8WN-Z6F'], ['Walden town history', 'https://sites.rootsweb.com/~vermont/CaledoniaWalden.html']] },
+  { id: 530, of: 201, sex: 'm', n: 'Nathaniel Perkins', b: '1754', l: 'book', w: 'From the Walden town history. He fought at Bunker Hill and drew a Revolutionary War pension.', s: [['Walden town history', 'https://sites.rootsweb.com/~vermont/CaledoniaWalden.html'], ['Nathaniel Perkins’s pension summary', 'http://perkinsresearch.com/pension13.html']] },
+  { id: 532, of: 530, sex: 'm', n: 'Nathaniel Perkins Sr.', l: 'probable', w: 'The Northfield, New Hampshire, history fits, but does not settle it.', s: [['Northfield town history', 'https://archive.org/details/historyofnorthfi00cros']] },
+  { id: 533, of: 530, sex: 'f', n: 'Elizabeth Lindsey', l: 'probable', w: 'Same evidence as Nathaniel.', s: [['Northfield town history', 'https://archive.org/details/historyofnorthfi00cros']] },
+  { id: 531, of: 201, sex: 'f', n: 'Mercy Heath', l: 'book', w: 'From the Walden town history and the pension summary.', s: [['Walden town history', 'https://sites.rootsweb.com/~vermont/CaledoniaWalden.html'], ['Nathaniel Perkins’s pension summary', 'http://perkinsresearch.com/pension13.html']] },
+  { id: 202, of: 116, sex: 'f', n: 'Mary (Polly) Lance', l: 'proven', w: 'Named as Charles’s mother. The Walden town history gives her maiden name.', s: [['Charles’s 1871 marriage', FS + 'XF3D-NC5'], ['Walden town history', 'https://sites.rootsweb.com/~vermont/CaledoniaWalden.html']] },
   { id: 117, of: 109, sex: 'f', n: 'Ashbeline Gerry', l: 'proven', w: 'Named as a parent in Ada’s 1894 marriage record.', s: [['Ada’s 1894 marriage', FS + 'XF3D-FRN']] },
-  { id: 203, of: 117, sex: 'm', n: 'Eli P. Gerry', d: '24 Jan 1865', l: 'probable', w: 'Ashbeline is in his home in the 1860 census, which does not state relationships. He served in the Civil War.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3'], ['Death record', FS + 'XFVD-X96']] },
-  { id: 204, of: 117, sex: 'f', n: 'Sarah Ann Bartlett', l: 'probable', w: 'Ashbeline is in her home in the 1860 census, which does not state relationships. She married Eli on 19 May 1850 in Cabot, Vermont.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3']] },
+  { id: 203, of: 117, sex: 'm', n: 'Eli P. Gerry', d: '24 Jan 1865', l: 'probable', w: 'Ashbeline is in his home in the 1860 census, which does not state relationships. He served in the Civil War.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3'], ['Death record', FS + 'XFVD-X96'], ['1850 marriage notice', 'https://www.nekg-vt.com/news/news-vermont-watchman-marriages-1845-50.php']] },
+  { id: 500, of: 203, sex: 'm', n: 'Solomon Gary', b: '1802', l: 'book', w: 'From the Gary genealogy.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 502, of: 500, sex: 'm', n: 'Seth Gary', b: '1764', l: 'book', w: 'From the Gary genealogy. He was a soldier in the Revolutionary War.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 504, of: 502, sex: 'm', n: 'Maj. Elijah Gary', l: 'book', w: 'From the Gary genealogy.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 506, of: 504, sex: 'm', n: 'Stephen Gary', l: 'book', w: 'From the Gary genealogy.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 508, of: 506, sex: 'm', n: 'Stephen Gary of Charlestown', b: 'About 1650', l: 'book', w: 'From the Gary genealogy. He lived at Charlestown, Massachusetts.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 507, of: 504, sex: 'f', n: 'Mary Gilbert', l: 'book', w: 'From the Gary genealogy.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 505, of: 502, sex: 'f', n: 'Ruth Haskins', l: 'book', w: 'From the Gary genealogy.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 503, of: 500, sex: 'f', n: 'Zilpah Pierce', b: '1762', d: '1830', l: 'book', w: 'From the Gary and Pierce genealogies. The Pierce book leaves out her son Solomon’s generation.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier'], ['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 510, of: 503, sex: 'm', n: 'Stephen Pierce', l: 'book', w: 'From the Pierce genealogy.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 512, of: 510, sex: 'm', n: 'Deacon Joseph Pierce', l: 'book', w: 'From the Pierce genealogy.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 514, of: 512, sex: 'm', n: 'Azrikim Pierce', l: 'book', w: 'From the Pierce genealogy.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 516, of: 514, sex: 'm', n: 'Ephraim Pierce', l: 'book', w: 'From the Pierce genealogy.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 518, of: 516, sex: 'm', n: 'Capt. Michael Pierce', d: '1676', l: 'book', w: 'From the Pierce genealogy. He was killed in King Philip’s War.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 517, of: 514, sex: 'f', n: 'Hannah Holbrook', l: 'book', w: 'From the Pierce genealogy.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 515, of: 512, sex: 'f', n: 'Elizabeth Esten', l: 'book', w: 'From the Pierce genealogy.', s: [['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 513, of: 510, sex: 'f', n: 'Mary Millard', l: 'book', w: 'The Pierce genealogy calls her Martin, but the Rehoboth town record says Millard.', s: [['Rehoboth vital records', 'https://archive.org/details/vitalrecordofreh00arno'], ['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 511, of: 503, sex: 'f', n: 'Anna Wheeler', b: '1737', l: 'book', w: 'From the Wheeler genealogy.', s: [['Wheeler genealogy', 'https://archive.org/details/genealogicalency00whee'], ['Pierce genealogy', 'https://archive.org/details/piercegenealogyb1889pier']] },
+  { id: 519, of: 511, sex: 'm', n: 'James Wheeler', l: 'book', w: 'From the Wheeler genealogy.', s: [['Wheeler genealogy', 'https://archive.org/details/genealogicalency00whee']] },
+  { id: 520, of: 519, sex: 'm', n: 'James Wheeler Sr.', l: 'book', w: 'From the Wheeler genealogy.', s: [['Wheeler genealogy', 'https://archive.org/details/genealogicalency00whee']] },
+  { id: 522, of: 520, sex: 'm', n: 'Henry Wheeler', l: 'book', w: 'From the Wheeler genealogy. He lived at Salisbury, Massachusetts.', s: [['Wheeler genealogy', 'https://archive.org/details/genealogicalency00whee']] },
+  { id: 523, of: 520, sex: 'f', n: 'Abigail Allen', l: 'book', w: 'From the Wheeler genealogy.', s: [['Wheeler genealogy', 'https://archive.org/details/genealogicalency00whee']] },
+  { id: 521, of: 519, sex: 'f', n: 'Grizzell Squire', l: 'book', w: 'From the Wheeler genealogy.', s: [['Wheeler genealogy', 'https://archive.org/details/genealogicalency00whee']] },
+  { id: 501, of: 203, sex: 'f', n: 'Polly Lowell', l: 'book', w: 'From the Gary genealogy.', s: [['Gary genealogy', 'https://archive.org/details/garygenealogydes00brai']] },
+  { id: 204, of: 117, sex: 'f', n: 'Sarah Ann Bartlett', l: 'probable', w: 'Ashbeline is in her home in the 1860 census, which does not state relationships. She married Eli in Cabot, Vermont, on 19 May 1850 by the town record, or 18 May by a newspaper notice.', s: [['1860 census', FS + 'MFDC-9Q9'], ['1850 marriage', FS + 'XFNM-1V3'], ['1850 marriage notice', 'https://www.nekg-vt.com/news/news-vermont-watchman-marriages-1845-50.php']] },
   { id: 49, of: 41, sex: 'f', n: 'Deborah Bell', living: true, b: '20 Nov 1959', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 50, of: 49, sex: 'm', n: 'Raymond Leo Bell', b: '17 Nov 1930, Peoria, Illinois', d: '21 Feb 1999, Peoria, Illinois', l: 'proven', kin: true, w: 'Deborah confirmed to Tanner that Raymond is her father.', s: [['Family confirmation'], ['Family file']] },
   { id: 51, of: 50, sex: 'm', n: 'Orel L. (Oral Leo) Bell', b: '23 May 1901, Henry, Illinois', d: '7 Oct 1959, Peoria, Illinois', l: 'proven', w: 'Named as Raymond’s father in Raymond’s 1999 obituary. Orel’s draft card confirms Henry, Illinois.', s: [['Raymond’s 1999 obituary'], ['Draft card', FS + '78WS-R33Z']] },
@@ -769,6 +807,17 @@ const people = [
 ];
 // What each record says, in our own words, taken from its index entry or transcription.
 const says = {
+  'https://www.nekg-vt.com/news/news-vermont-watchman-marriages-1845-50.php': 'A newspaper notice of the marriage of Eli P. Gerry and Sarah A. Bartlett, 18 May 1850, Cabot, Vermont.',
+  'https://archive.org/details/garygenealogydes00brai': 'The printed history of Stephen Gary of Charlestown and his descendants.',
+  'https://archive.org/details/piercegenealogyb1889pier': 'The printed history of Capt. Michael Pierce and his descendants.',
+  'https://archive.org/details/vitalrecordofreh00arno': 'Printed town records of births, marriages and deaths at Rehoboth, Massachusetts.',
+  'https://archive.org/details/genealogicalency00whee': 'The printed Wheeler family encyclopedia.',
+  'https://sites.rootsweb.com/~vermont/CaledoniaWalden.html': 'Covers the Perkins family of Walden, Vermont.',
+  'http://perkinsresearch.com/pension13.html': 'A summary of his Revolutionary War pension file.',
+  'https://archive.org/details/historyofnorthfi00cros': 'A printed history of Northfield, New Hampshire.',
+  'http://sites.rootsweb.com/~vtwindha/vhg5/putney.htm': 'Covers the Parker family of Putney, Vermont.',
+  'https://mathcs.clarku.edu/~djoyce/gen/report/rr16/rr16_392.html': 'A researcher’s compiled genealogy, back to Deacon Thomas Parker of Reading.',
+  'https://ohiogenealogyexpress.com/noble/nobleco_hist_1887/nobleco_1887_pg_439_Chapt_XXII_stock.htm': 'Names Nathan Lincicome, his wife Lydia, their son James, and Lydia’s father Enoch Enochs.',
   'https://www.familysearch.org/ark:/61903/3:1:3QS7-99CT-Y6HJ': 'A note to the county clerk, dated Allenville, 21 Nov 1904, approving the marriage. Signed “B. D. Allen, his father”.',
   'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZD-GW2B': 'Gives John Allen’s birthplace as Rowan County, North Carolina, and says he came to Union County in 1835.',
   [FS + 'M6W2-D8R']: 'John Allen’s house, listed next to John L. Allen’s.',
@@ -1123,6 +1172,7 @@ const places = {
   'Cabot, Vermont': [44.401, -72.312], 'Woodbury, Vermont': [44.441, -72.416], 'Berlin, Vermont': [44.21, -72.576],
   'Aberdare, Wales': [51.714, -3.449], 'Merthyr Tydfil, Wales': [51.748, -3.378], 'Neath, Wales': [51.663, -3.804], 'Llandovery, Wales': [51.994, -3.796], 'Cumberland, England': [54.7, -3.1, 1],
   'Rowan County, North Carolina': [35.64, -80.52, 1], 'Goochland County, Virginia': [37.72, -77.92, 1], 'Augusta County, Virginia': [38.16, -79.13, 1], 'Essex County, Virginia': [37.94, -76.94, 1],
+  'Walden, Vermont': [44.45, -72.24],
   'Deer Isle, Maine': [44.22, -68.68], 'Milton, Massachusetts': [42.25, -71.07], 'Braintree, Massachusetts': [42.21, -71.0], 'Hatfield, Massachusetts': [42.37, -72.6], 'Roxbury, Massachusetts': [42.33, -71.09], 'Newport, Rhode Island': [41.49, -71.31],
   'Franklin County, Ohio': [39.97, -83.01, 1], 'New York': [42.9, -75.5, 2], 'Bocking, England': [51.89, 0.56], 'Pitminster, England': [50.97, -3.11], 'Dean Prior, England': [50.46, -3.86],
   'Lüdersfeld, Germany': [52.355, 9.25, 1], 'Algesdorf, Germany': [52.306, 9.366, 1], 'Rodenberg, Germany': [52.313, 9.359], 'Weinsheim, Germany': [49.836, 7.77, 1], 'Baumholder, Germany': [49.617, 7.333],
@@ -1139,7 +1189,7 @@ const places = {
   'Quebec': [46.8, -71.9, 2], 'Canada': [46.3, -76.5, 2], 'England': [52.6, -1.4, 2], 'Wales': [52.35, -3.7, 2], 'Germany': [51, 10.3, 2],
 };
 // Places in the birth and death lines that share a marker with somewhere above.
-const same = { 'Washington Township, Illinois': 'Will County, Illinois', 'Posen, Prussia': 'Posen', 'Wronke parish, Posen': 'Wronke, Posen', 'near Bozeman, Montana': 'Bozeman, Montana', 'Triumph, Minnesota': 'Trimont, Minnesota', 'Saratoga Township, Illinois': 'Marshall County, Illinois', 'McLuney, Ohio': 'Perry County, Ohio', 'Sherburnville, Illinois': 'Kankakee County, Illinois', 'Bloom Township, Illinois': 'Chicago Heights, Illinois', 'Jasionna, Posen': 'Wronke, Posen' };
+const same = { 'Harriettsville, Ohio': 'Noble County, Ohio', 'Washington Township, Illinois': 'Will County, Illinois', 'Posen, Prussia': 'Posen', 'Wronke parish, Posen': 'Wronke, Posen', 'near Bozeman, Montana': 'Bozeman, Montana', 'Triumph, Minnesota': 'Trimont, Minnesota', 'Saratoga Township, Illinois': 'Marshall County, Illinois', 'McLuney, Ohio': 'Perry County, Ohio', 'Sherburnville, Illinois': 'Kankakee County, Illinois', 'Bloom Township, Illinois': 'Chicago Heights, Illinois', 'Jasionna, Posen': 'Wronke, Posen' };
 // Everything else the records place somewhere, by person id. Births and deaths come from the lines above.
 const lived = 'Lived', married = 'Married', buried = 'Buried', kid = 'Child baptized';
 const events = [
