@@ -97,7 +97,7 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 /* Map */
 [hidden] { display: none !important; }
 .switch { display: flex; padding: 3px; border-radius: 12px; background: var(--card); }
-.switch button { height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 500; color: var(--soft); }
+.switch button { white-space: nowrap; height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 500; color: var(--soft); }
 .switch button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .16); }
 #map { position: absolute; inset: 0; background: var(--sea); }
 #map, #map svg, #map span { pointer-events: none; }
@@ -209,14 +209,14 @@ header input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var
 
 /* Home */
 h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
-#front { grid-column: 1 / -1; grid-row: 2; overflow-y: auto; overflow-x: hidden; --edge: max(28px, calc((100% - 1240px) / 2)); }
+:is(#front, #taylor) { grid-column: 1 / -1; grid-row: 2; overflow-y: auto; overflow-x: hidden; --edge: max(28px, calc((100% - 1240px) / 2)); }
 .fronting #stage, .fronting .panel, .fronting #about { display: none; }
-#front h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
-#front p { margin: 0; }
-#front button { font-weight: 500; }
+:is(#front, #taylor) h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+:is(#front, #taylor) p { margin: 0; }
+:is(#front, #taylor) button { font-weight: 500; }
 .hero { position: relative; background: var(--sea); }
 .lede { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding: clamp(28px, 4vw, 56px) var(--edge) 8px; }
-#front .lede h2 { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; letter-spacing: -.055em; }
+:is(#front, #taylor) .lede h2 { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; letter-spacing: -.055em; }
 .lede p { font-size: 18px; line-height: 1.45; text-wrap: pretty; }
 .ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px !important; }
 .ways button { min-height: 46px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 10px; background: none; font-size: 16px; }
@@ -264,19 +264,57 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
 #spellings button:hover i { box-shadow: 0 0 0 2px var(--ink); }
 #spellings b { display: block; margin-top: 10px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 #spellings small { font-size: 14px; font-weight: 400; color: var(--soft); }
-#front .fine { max-width: 74ch; margin-top: 44px; font-size: 14px; color: var(--soft); }
+:is(#front, #taylor) .fine { max-width: 74ch; margin-top: 44px; font-size: 14px; color: var(--soft); }
 @media (prefers-reduced-motion: no-preference) {
   #voyage .sails { animation: sail 1.8s ease-out both; }
   @keyframes sail { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 }
+/* Taylor Swift: two lines of descent, side by side */
+#taylor .lede p + p { margin-top: 10px; }
+.shared { display: flex; justify-content: center; }
+.shared button { padding: 18px 26px; border: 0; border-radius: 14px; background: var(--ink); color: var(--bg); text-align: center; }
+.shared b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.shared small { display: block; margin-top: 4px; font-size: 14px; }
+.sides, #descent li { display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); }
+.sides { margin-top: 28px; }
+#taylor h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.sides h3:last-child { grid-column: -2 / -1; }
+#descent { list-style: none; margin: 12px 0 0; padding: 0; }
+.one { min-height: 58px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--f0); text-align: left; line-height: 1.25; }
+button.one { background: var(--f1); }
+button.one:hover { box-shadow: inset 0 0 0 1.5px var(--l1); }
+.one b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.one small { display: block; margin-top: 2px; font-size: 14px; color: var(--soft); }
+.one.end { background: var(--l0); color: var(--bg); } button.one.end { background: var(--l1); }
+.one.end small { color: inherit; }
+.kinof { align-self: center; padding: 0 10px; text-align: center; font-size: 14px; color: var(--soft); }
+.link { display: flex; align-items: center; min-height: 34px; margin-left: 28px; padding-left: 14px; border-left: 2.5px solid var(--l0); font-size: 13px; color: var(--soft); }
+.link.t { border-color: var(--l1); } .link.probable { border-left-style: dashed; }
+.link.t, #descent .gap, #descent button { grid-column: -2 / -1; }
+#descent .kinof { grid-column: 2; }
+.link.past { min-height: 100%; }
+.gap { margin: 8px 0; padding: 18px 20px; border: 2px dashed var(--l2); border-radius: 12px; line-height: 1.4; }
+.gap b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 44px; margin: clamp(48px, 6vw, 84px) 0 clamp(36px, 4vw, 56px); }
+#taylor .notes p { margin-top: 8px; }
+.notes button { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 5px; }
+.from { margin: 10px 0 0; padding: 0; list-style: none; line-height: 1.4; }
+.from a { display: inline-block; padding: 5px 0; }
 @media (max-width: 1080px) {
+  header > a { display: none; }
   .clans { grid-template-columns: 1fr 1fr; padding: 0; }
   #finds { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 820px) {
   .switch [data-view="home"] { display: none; }
-  #front { --edge: 18px; }
+  #front, #taylor { --edge: 18px; }
+  .switch [data-view="swift"] span { display: none; }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+  .sides, #descent li { column-gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #descent .kinof { grid-column: 1 / -1; grid-row: 1; padding: 0 0 6px; }
+  #descent .one { grid-row: 2; }
+  .gap { padding: 14px; }
   .lede, .find.first { grid-template-columns: minmax(0, 1fr); }
   .first time { margin-bottom: 22px; }
   #voyage { margin-top: 14px; } .ways button { padding: 0 14px; font-size: 15px; }
@@ -315,7 +353,7 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
 <header>
   <h1><button type="button" data-view="home">Allen family tree</button></h1>
   <a href="https://tannerjallen.com/">tannerjallen.com</a>
-  <div class="switch" role="group" aria-label="View"><button type="button" data-view="home" aria-pressed="false">Home</button><button type="button" data-view="tree" aria-pressed="true">Tree</button><button type="button" data-view="map" aria-pressed="false">Map</button><button type="button" data-view="records" aria-pressed="false">Records</button></div>
+  <div class="switch" role="group" aria-label="View"><button type="button" data-view="home" aria-pressed="false">Home</button><button type="button" data-view="tree" aria-pressed="true">Tree</button><button type="button" data-view="map" aria-pressed="false">Map</button><button type="button" data-view="records" aria-pressed="false">Records</button><button type="button" data-view="swift" aria-pressed="false" aria-label="Taylor Swift">Taylor<span> Swift</span></button></div>
   <button type="button" id="about">About</button>
   <form id="find" role="search"><input id="q" type="search" list="names" placeholder="Find person" aria-label="Find a person" autocomplete="off"><datalist id="names"></datalist></form>
 </header>
@@ -353,6 +391,29 @@ h1 button { white-space: nowrap; padding: 0; border: 0; background: none; font-w
     <h2>Three census takers, three spellings</h2>
     <div id="spellings"></div>
     <p class="fine" id="fine"></p>
+  </div>
+</section>
+
+<section id="taylor" aria-label="Taylor Swift" hidden>
+  <div class="lede">
+    <h2>Are we related to Taylor Swift?</h2>
+    <div>
+      <p><b>Maybe, but one marriage is missing.</b> If it is ever proven, Tanner and Taylor are 11th cousins once removed.</p>
+      <p>Both lines lead to Constance Hopkins, who crossed on the Mayflower in 1620. Two of Constance’s sons, Mark and John Snow, start the two sides.</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="shared"><button type="button" data-go="332"><b>Constance Hopkins and Nicholas Snow</b><small>Plymouth Colony. Constance 1606–1677, Nicholas died 1676.</small></button></div>
+    <div class="sides"><h3>Taylor’s line</h3><h3>Tanner’s line</h3></div>
+    <ol id="descent"></ol>
+    <p class="fine">Taylor’s line is from one published chart, and we have not checked its records. Select anyone in Tanner’s line to see the evidence.</p>
+    <div class="notes">
+      <article><h3>What would prove it</h3><p>A marriage entry, will or deed that names Abigail Snow as Daniel Small’s wife. Two later links in Tanner’s line, marked Probable, also need a record that states them outright.</p></article>
+      <article><h3>The name Swift</h3><p>Tanner’s tree has its own Swift: Sarah Swift of Milton, Massachusetts. Taylor’s surname goes back to William Swift of Sandwich, about 50 miles away. No link between the two is known.</p><button type="button" data-go="343">Open Sarah Swift</button></article>
+      <article><h3>Neighbors in 1630s Windsor</h3><p>Taylor’s ancestor Jonathan Gillett and Tanner’s ancestor Deacon William Gaylord are both listed among the founders of Windsor, Connecticut. That makes them neighbors, not relatives.</p><button type="button" data-go="384">Open William Gaylord</button></article>
+    </div>
+    <h3>Sources</h3>
+    <ul class="from" id="from"></ul>
   </div>
 </section>
 
@@ -460,12 +521,12 @@ const people = [
   { id: 323, of: 322, sex: 'm', n: 'Thomas Small', d: '1827', l: 'book', w: 'From a printed history of Deer Isle, Maine.', s: [['Deer Isle history', 'https://archive.org/details/historicalsketch00hosm']] },
   { id: 325, of: 323, sex: 'm', n: 'Edward Small', b: '1706', l: 'probable', w: 'From a compiled family sheet.', s: [['Small family sheet', 'https://www.familysearch.org/ark:/61903/3:1:33S7-95Q5-N17']] },
   { id: 327, of: 325, sex: 'm', n: 'Daniel Small', l: 'probable', w: 'From a compiled family sheet and a genealogy wiki.', s: [['Small family sheet', 'https://www.familysearch.org/ark:/61903/3:1:33S7-95Q5-N17'], ['WeRelate page on Daniel Small', 'https://www.werelate.org/wiki/Person:Daniel_Small_(4)']] },
-  { id: 328, of: 325, sex: 'f', n: 'Abigail Snow', l: 'lead', w: 'No record of her marriage to Daniel Small exists, according to the Mayflower Families books. If it is right, the family descends from two Mayflower passengers.', s: [['WeRelate page on Daniel Small', 'https://www.werelate.org/wiki/Person:Daniel_Small_(4)']] },
-  { id: 329, of: 328, sex: 'm', n: 'John Snow', l: 'lead', w: 'Only an ancestor if Abigail Snow is. See the note on Abigail.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
+  { id: 328, of: 325, sex: 'f', n: 'Abigail Snow', b: '14 Oct 1673', l: 'lead', w: 'No record of her marriage to Daniel Small exists, according to the Mayflower Families books. If it is right, the family descends from two Mayflower passengers.', s: [['WeRelate page on Daniel Small', 'https://www.werelate.org/wiki/Person:Daniel_Small_(4)']] },
+  { id: 329, of: 328, sex: 'm', n: 'John Snow', b: '1638', d: 'Before 1692', l: 'lead', w: 'Only an ancestor if Abigail Snow is. See the note on Abigail.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
   { id: 330, of: 328, sex: 'f', n: 'Mary Smalley', l: 'lead', w: 'Only an ancestor if Abigail Snow is. See the note on Abigail.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
-  { id: 331, of: 329, sex: 'm', n: 'Nicholas Snow', l: 'lead', w: 'Only an ancestor if Abigail Snow is. See the note on Abigail.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
-  { id: 332, of: 329, sex: 'f', n: 'Constance Hopkins', l: 'lead', w: 'She came on the Mayflower in 1620 with her father. Only an ancestor if Abigail Snow is.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
-  { id: 333, of: 332, sex: 'm', n: 'Stephen Hopkins', l: 'lead', w: 'A Mayflower passenger in 1620. Only an ancestor if Abigail Snow is.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
+  { id: 331, of: 329, sex: 'm', n: 'Nicholas Snow', d: '1676', l: 'lead', w: 'Only an ancestor if Abigail Snow is. See the note on Abigail.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
+  { id: 332, of: 329, sex: 'f', n: 'Constance Hopkins', b: '1606', d: '1677', l: 'lead', w: 'She came on the Mayflower in 1620 with her father. Only an ancestor if Abigail Snow is.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
+  { id: 333, of: 332, sex: 'm', n: 'Stephen Hopkins', b: 'About 1582', d: '1644', l: 'lead', w: 'A Mayflower passenger in 1620. Only an ancestor if Abigail Snow is.', s: [['WeRelate page on Constance Hopkins', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)']] },
   { id: 326, of: 323, sex: 'f', n: 'Abigail Barnaby', l: 'probable', w: 'From a compiled family sheet.', s: [['Small family sheet', 'https://www.familysearch.org/ark:/61903/3:1:33S7-95Q5-N17']] },
   { id: 324, of: 322, sex: 'f', n: 'Sarah Roberts', l: 'book', w: 'From a printed history of Deer Isle, Maine.', s: [['Deer Isle history', 'https://archive.org/details/historicalsketch00hosm']] },
   { id: 316, of: 84, sex: 'f', n: 'Caroline Rist', l: 'probable', w: 'Same evidence as Ephraim.', s: [['1870 census, Irons', FS + 'M6WM-F1J'], ['Ephraim Irons’s 1890 biography', 'https://genealogytrails.com/ill/fulton/biosIJ.html']] },
@@ -509,8 +570,15 @@ const people = [
   { id: 590, of: 26, sex: 'm', n: 'Frederick Wichmann', l: 'proven', w: 'Named as Fred’s father in the 1881 marriage record, which spells the surname “Wiegmann”.', s: [['1881 marriage', FS + 'XJ6Y-M4M']] },
   { id: 593, of: 26, sex: 'f', n: 'Elisabeth Koch', l: 'proven', w: 'Named as Fred’s mother in the 1881 marriage record, as “Eliseget” Koch.', s: [['1881 marriage', FS + 'XJ6Y-M4M']] },
   { id: 27, of: 25, sex: 'f', n: 'Minnie Kramer', b: '5 Nov 1853, Strassen, Mecklenburg-Schwerin', d: '23 Apr 1926, Postville, Iowa', l: 'proven', w: 'Named in Helen’s Social Security record and 1901 marriage entry. She was a twin, baptized Maria Sophia Wilhelmine Cramer. She first married Christian Witt at Eldena on 12 May 1876, and he died about 1880.', s: [['Social Security record', FS + '6KW9-SH54'], ['1901 marriage', FS + 'XJDT-S2W'], ['Minnie’s obituary, 1926', 'https://postville.advantage-preservation.com/search?k=wichman'], ['1881 marriage', FS + 'XJ6Y-M4M'], ['1853 baptism', FS + 'QPJY-7MXG'], ['1867 census, Mecklenburg', FS + 'KF6N-N71']] },
-  { id: 591, of: 27, sex: 'm', n: 'Johann Kramer', b: '1818', l: 'proven', w: 'Named as Minnie’s father in her 1881 marriage record.', s: [['1881 marriage', FS + 'XJ6Y-M4M'], ['1867 census, Mecklenburg', FS + 'KF6N-N71']] },
+  { id: 591, of: 27, sex: 'm', n: 'Johann Kramer', b: '19 Oct 1818', l: 'proven', w: 'Named as Minnie’s father in her 1881 marriage record.', s: [['1881 marriage', FS + 'XJ6Y-M4M'], ['1867 census, Mecklenburg', FS + 'KF6N-N71'], ['1818 baptism', FS + 'QPJY-333L']] },
+  { id: 631, of: 591, sex: 'm', n: 'Johann Jacob Cramer', b: '1784', l: 'probable', w: 'Named as Johann’s father in the 1818 baptism, which fits Johann’s age in the 1867 census. He was baptized on 8 October 1784.', s: [['1818 baptism', FS + 'QPJY-333L'], ['1853 marriage', FS + 'QPJT-2KXT'], ['1814 marriage', FS + 'QPJY-WDBP'], ['1784 baptism', FS + 'QPJT-RFR5']] },
+  { id: 632, of: 591, sex: 'f', n: 'Catharina Dorothea Schröder', l: 'probable', w: 'Named as Johann’s mother in the 1818 baptism. She married Johann Jacob in 1814.', s: [['1818 baptism', FS + 'QPJY-333L'], ['1814 marriage', FS + 'QPJY-WDBP']] },
+  { id: 633, of: 631, sex: 'm', n: 'Hans Jochim Cramer', b: 'About 1748', d: '1 Jun 1825', l: 'probable', w: 'Named as Johann Jacob’s father in the 1814 marriage. His dates come from a burial that fits.', s: [['1814 marriage', FS + 'QPJY-WDBP'], ['1784 baptism', FS + 'QPJT-RFR5'], ['1825 burial', FS + 'QPJT-Y8W2']] },
+  { id: 634, of: 631, sex: 'f', n: 'Anna Ilsabe', b: 'About 1755', d: '22 Jan 1814', l: 'probable', w: 'Named as Johann Jacob’s mother in the 1784 baptism. Her maiden name is not known.', s: [['1784 baptism', FS + 'QPJT-RFR5'], ['1814 burial', FS + 'QPJT-JMP6']] },
+  { id: 635, of: 632, sex: 'm', n: 'Johann Jacob Schröder', l: 'probable', w: 'Named as Catharina’s father in the index of her 1814 marriage.', s: [['1814 marriage', FS + 'QPJY-WDBP']] },
   { id: 592, of: 27, sex: 'f', n: 'Wilhelmine (Mina) Stolt', b: 'About 1821', l: 'proven', w: 'Named as Minnie’s mother in her 1881 marriage record.', s: [['1881 marriage', FS + 'XJ6Y-M4M'], ['1867 census, Mecklenburg', FS + 'KF6N-N71']] },
+  { id: 636, of: 592, sex: 'm', n: 'Johann Jochim Jürgen Stolt', l: 'probable', w: 'Named as the bride’s father in the 1853 marriage. The bride’s first names differ from Wilhelmine’s, so this is not certain.', s: [['1853 marriage', FS + 'QPJT-2KXT'], ['1815 marriage', FS + 'QPJY-3FF7']] },
+  { id: 637, of: 636, sex: 'm', n: 'Jürgen Stolt', l: 'probable', w: 'Named as Johann Jochim Jürgen’s father in his 1815 marriage.', s: [['1815 marriage', FS + 'QPJY-3FF7']] },
   { id: 28, of: 8, sex: 'f', n: 'JoAnn Ruth Junker', living: true, b: 'Mar 1932', l: 'proven', w: 'Named as Diane’s mother in the Minnesota birth index. The birth month comes from Tanner, and the 1950 census age of 18 fits.', s: [['Diane’s 1953 birth index entry'], ['Family obituary, 2011'], ['Family obituary, 2006']] },
   { id: 29, of: 28, sex: 'm', n: 'Arthur Herman Junker', b: '24 Jul 1898, Beecher, Illinois', d: '31 Aug 1980, Hopkinsville, Kentucky', l: 'proven', w: 'The 1940 census lists JoAnn as his daughter, and the obituaries of two of his sons agree. His draft card settles his birthplace as Beecher in Will County, not Beecher City.', s: [['1942 draft card', FS + 'QLF9-XCHJ'], ['1940 census', FS + 'KSJ1-BF6'], ['1950 census', FS + '6F9S-3X59'], ['Son Arthur’s 1930 birth certificate', FS + 'QVPH-1YH7'], ['Robert Junker obituary', 'https://www.kentuckynewera.com/obituaries/article_be0a4378-258c-5ea5-ab4c-b169208963fb.html'], ['Dale Junker obituary', 'https://www.tomblinsonfuneralhome.com/obituaries/dale-junker']] },
   { id: 30, of: 29, sex: 'm', n: 'August D. Junker', b: '2 Aug 1871, Illinois', d: '4 Jan 1929, Trimont, Minnesota', l: 'proven', w: 'Arthur is in his household in the 1900 census. The Beecher church register gives his birth and names his parents. He married Alvina on 26 Dec 1897 at Eagle Lake.', s: [['1900 census', FS + 'MSCQ-ZFV'], ['1910 census', FS + 'M2PQ-FXF'], ['Death record', FS + 'CBLH-LPMM']] },
@@ -554,7 +622,7 @@ const people = [
   { id: 41, of: 1, sex: 'f', n: 'Amber Matheney', living: true, b: '2 Jan 1980', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 42, of: 41, sex: 'm', n: 'Thomas Matheney', living: true, b: '29 Nov 1954', l: 'proven', w: 'Close living family, from Tanner’s own family file.', s: [['Family file']] },
   { id: 43, of: 42, sex: 'm', n: 'Thomas L. “Thom” Matheney', b: '21 Mar 1931, Deavertown, Ohio', d: '24 Oct 2018, Pekin, Illinois', l: 'proven', w: 'Jennie’s obituary names a son Thomas and a granddaughter matching Amber. He is buried at Lakeside Cemetery, Pekin.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669']] },
-  { id: 44, of: 43, sex: 'm', n: 'Thomas Granville Matheney', b: '21 May 1907, Deavertown, Ohio', d: '5 Sep 1941, Manteno, Illinois', l: 'proven', w: 'Named as Thom’s father in Thom’s obituary. He married Juanita on 19 Apr 1930 at Petersburg, Illinois.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Death record', FS + 'NQTH-DKC'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB']] },
+  { id: 44, of: 43, sex: 'm', n: 'Thomas Granville Matheney', b: '21 May 1907, Deavertown, Ohio', d: '5 Sep 1941, Manteno, Illinois', l: 'proven', w: 'Named as Thom’s father in Thom’s obituary. He married Juanita on 19 Apr 1930 at Petersburg, Illinois. He was a guard at the Elwood shell-loading plant when he was killed in a car crash near Manteno.', s: [['Thomas Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/thomas-matheney-9365047'], ['Death record', FS + 'NQTH-DKC'], ['Marriage', FS + 'HSHV-32MM'], ['1940 census', FS + 'KWZT-4BB'], ['1941 newspaper clipping, family copy']] },
   { id: 86, of: 44, sex: 'm', n: 'Chalmer Matheney', b: '13 Jan 1878, West Virginia', l: 'proven', w: 'Named on Thomas’s birth record. He married Nellie on 30 Nov 1905 in Morgan County, Ohio.', s: [['Thomas’s birth record', FS + 'X663-RG4'], ['Marriage', FS + 'XZTH-FXL'], ['Draft card', FS + 'X5W2-6ZF']] },
   { id: 87, of: 86, sex: 'm', n: 'Winfield Scott Matheney', b: '16 Nov 1848', d: '15 Mar 1919', l: 'proven', w: 'Named in Chalmer’s marriage record. He married Sallie on 15 Nov 1866 in Noble County, Ohio, and is buried in Deavertown.', s: [['1916 marriage', FS + 'XZ2D-S7L'], ['Death record', FS + 'X8K6-894'], ['Chalmer’s marriage', FS + 'XZTH-FXL'], ['Marriage', FS + 'XZC9-JG4'], ['Grave', FS + 'QVVW-XP43']] },
   { id: 88, of: 87, sex: 'm', n: 'Eliab Matheney', b: '10 Mar 1817, Loudoun County, Virginia', d: '16 Sep 1898, Malta, Ohio', l: 'proven', w: 'Named as Winfield’s father in his 1916 marriage and 1919 death records. He first married Lydia Darrow, and was sheriff of Noble County in the 1860s. The 1850 census gives his birthplace as Pennsylvania instead. His own parents have not been found.', s: [['Winfield’s 1916 marriage', FS + 'XZ2D-S7L'], ['Winfield’s 1919 death record', FS + 'X8K6-894'], ['1850 census', FS + 'MX37-9CX'], ['1898 obituary record', FS + 'QLN6-W5S2'], ['Grave', FS + 'QVVW-V7QK']] },
@@ -612,9 +680,9 @@ const people = [
   { id: 115, of: 101, sex: 'f', n: 'Nora Williamson', l: 'lead', w: 'Possible only. She was a parent of a Lillian Etta Gray born 13 Jul 1890 in Pike County, Illinois. Only a user tree says that is our Lillian.', s: [['1890 birth record', FS + 'V2LD-8G4']] },
   { id: 46, of: 42, sex: 'f', n: 'Jennie L. Carroll', b: '8 Sep 1930, Cabot, Vermont', d: '16 Mar 2018, Pekin, Illinois', l: 'proven', w: 'Her obituary names a son Thomas and a granddaughter matching Amber. She married Thom on 28 Nov 1953 at Granby, Connecticut.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669']] },
   { id: 47, of: 46, sex: 'm', n: 'Stuart J. Carroll', b: 'About 1898, Canada', l: 'proven', w: 'Named as Jennie’s father in her obituary, and the 1940 census agrees. He married Edna on 19 Jul 1924 at Cabot, Vermont.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
-  { id: 102, of: 47, sex: 'm', n: 'John McNally Carroll', b: '10 Apr 1862, Quebec', d: '7 Dec 1935, Vermont', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55'], ['Death record', FS + 'F8RC-NXN']] },
-  { id: 103, of: 102, sex: 'm', n: 'James Carroll', l: 'proven', w: 'Named as a parent on John’s death record.', s: [['John’s death record', FS + 'F8RC-NXN']] },
-  { id: 104, of: 102, sex: 'f', n: 'Mary J. Ready', l: 'proven', w: 'Named as a parent on John’s death record.', s: [['John’s death record', FS + 'F8RC-NXN']] },
+  { id: 102, of: 47, sex: 'm', n: 'John McNally Carroll', b: '10 Apr 1862, Inverness, Quebec', d: '7 Dec 1935, Vermont', l: 'proven', w: 'Named in Stuart’s marriage record. He is 19 in his parents’ home in the 1881 census.', s: [['Stuart’s marriage', FS + 'QPQR-BB55'], ['Death record', FS + 'F8RC-NXN'], ['1881 census, Quebec', FS + 'MVN2-HGV']] },
+  { id: 103, of: 102, sex: 'm', n: 'James Carroll', b: 'About 1825, Ireland', l: 'proven', w: 'Named as a parent on John’s death record, and John is in his home in the 1881 census. He was a farmer. Where in Ireland he came from is not known.', s: [['John’s death record', FS + 'F8RC-NXN'], ['1881 census, Quebec', FS + 'MVN2-HGV'], ['1891 census, Quebec', FS + 'MWPY-SFC'], ['Walter Carroll’s 1909 death record', FS + 'HVR1-LR2M']] },
+  { id: 104, of: 102, sex: 'f', n: 'Mary J. Ready', b: 'About 1839, Quebec', l: 'proven', w: 'Named as a parent on John’s death record. The 1881 census lists her as James’s wife.', s: [['John’s death record', FS + 'F8RC-NXN'], ['1881 census, Quebec', FS + 'MVN2-HGV'], ['1891 census, Quebec', FS + 'MWPY-SFC'], ['Walter Carroll’s 1909 death record', FS + 'HVR1-LR2M']] },
   { id: 105, of: 47, sex: 'f', n: 'Mary Robinson', l: 'proven', w: 'Named in Stuart’s marriage record.', s: [['Stuart’s marriage', FS + 'QPQR-BB55']] },
   { id: 48, of: 46, sex: 'f', n: 'Edna A. Harvey', b: 'About 1900', l: 'proven', w: 'Named as Jennie’s mother in her obituary, and the 1940 census agrees.', s: [['Jennie Matheney obituary, Dignity Memorial', 'https://www.dignitymemorial.com/obituaries/pekin-il/jennie-matheney-9364669'], ['Marriage', FS + 'F8R8-WV8'], ['1940 census', FS + 'VYHJ-88Y']] },
   { id: 106, of: 48, sex: 'm', n: 'Charles Ivers Harvey', b: '3 Apr 1871, Woodbury, Vermont', d: '11 Aug 1958, Cabot, Vermont', l: 'proven', w: 'Named in Edna’s marriage record. He married Ada on 5 Jun 1894.', s: [['Edna’s marriage', FS + 'QPQR-BBRM'], ['Death record', FS + 'KFBJ-468']] },
@@ -772,6 +840,16 @@ const people = [
   { id: 605, of: 602, sex: 'f', n: 'Frances Morris', b: '1732', d: '1807', l: 'probable', w: 'Named with Elazerus. The same evidence applies.', s: [['Brouwer database, Elazerus Brewer', 'https://freepages.rootsweb.com/~brouwergenealogydata/genealogy/p101.htm']] },
   { id: 603, of: 601, sex: 'f', n: 'Lydia Hulet', l: 'probable', w: 'George married her in 1810, before Catherine was born. No record names her as the mother.', s: [['George Brower’s 1841 will', 'https://freepages.rootsweb.com/~brouwergenealogydata/genealogy/p108.htm']] },
   { id: 59, of: 55, sex: 'f', n: 'Emily Anna Wood', l: 'probable', w: 'Same 1880 census evidence as Samuel. The birthplace given for Fannie Bell’s mother varies between records.', s: [['1880 census', FS + 'MXV5-HKX']] },
+  { id: 621, of: 59, sex: 'm', n: 'Timothy Wood', b: '1817, New York', d: '1905', l: 'proven', w: 'His wife’s 1912 probate names Emily Horner as her daughter. His own probate petition and the 1860 census agree.', s: [['Lois Wood’s 1912 probate', 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSH5-3P9W'], ['Timothy Wood’s 1906 probate petition', 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSCT-29Q1-Q'], ['1860 census, Wood', FS + 'MXHD-ZBZ']] },
+  { id: 622, of: 59, sex: 'f', n: 'Lois Adelia Blanchard', b: '25 Dec 1823', d: '2 Oct 1912', l: 'proven', w: 'Her 1912 probate names Emily A. Horner as her daughter.', s: [['Lois Wood’s 1912 probate', 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSH5-3P9W'], ['1860 census, Wood', FS + 'MXHD-ZBZ']] },
+  { id: 623, of: 622, sex: 'm', n: 'Salma David Blanchard', b: '1798, Vermont', d: '1857, Farmington, Wisconsin', l: 'probable', w: 'An 1893 probate notice lists Lois Wood beside his other heirs. His own will does not name his children.', s: [['Alvin Conklin’s 1893 probate notice', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-89HP-8995-1'], ['Salma Blanchard’s 1857 will', 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3QZ-19G6-H']] },
+  { id: 624, of: 622, sex: 'f', n: 'Belinda Conklin', b: '1801', d: '1881', l: 'probable', w: 'An 1893 notice to her brother Alvin’s next of kin lists Lois Wood beside the Blanchard heirs.', s: [['Alvin Conklin’s 1893 probate notice', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-89HP-8995-1'], ['Conklin family page, Jefferson County', 'http://jefferson.nygenweb.net/conklinp.htm'], ['Salma Blanchard’s 1857 will', 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3QZ-19G6-H']] },
+  { id: 625, of: 624, sex: 'm', n: 'David Conklin', b: '15 Nov 1773, South Salem, New York', d: '11 Oct 1866, Rutland, New York', l: 'probable', w: 'A Conklin family page lists Belinda among his children, and the 1893 probate notice fits.', s: [['Alvin Conklin’s 1893 probate notice', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-89HP-8995-1'], ['Conklin family page, Jefferson County', 'http://jefferson.nygenweb.net/conklinp.htm']] },
+  { id: 626, of: 624, sex: 'f', n: 'Joanna (Anna) Gilbert', b: '22 Mar 1781', d: '4 Jan 1832', l: 'probable', w: 'She married David Conklin on 26 January 1797, four years before Belinda was born.', s: [['Conklin family page, Jefferson County', 'http://jefferson.nygenweb.net/conklinp.htm']] },
+  { id: 627, of: 625, sex: 'm', n: 'James Conklin', b: '1 Jan 1749', d: '4 Oct 1806', l: 'proven', w: 'His 1806 will names his son David.', s: [['James Conklin’s 1806 will', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-992K-Y63P']] },
+  { id: 628, of: 625, sex: 'f', n: 'Sarah Bates', b: '6 Nov 1751', d: '25 Feb 1838', l: 'proven', w: 'James’s 1806 will names his wife Sarah and son David. Her maiden name comes from later family queries.', s: [['James Conklin’s 1806 will', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-992K-Y63P'], ['Later family queries', 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSLG-N8H5']] },
+  { id: 629, of: 626, sex: 'm', n: 'Ephraim Gilbert', b: '1740', d: '1825', l: 'probable', w: 'An index of baptisms at Salem, New York, lists Anna, daughter of Ephraim, on 27 May 1781. That fits her birth date.', s: [['Josiah Gilbert’s 1776 will', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-L99P-YDZ7']] },
+  { id: 630, of: 629, sex: 'm', n: 'Josiah Gilbert', l: 'probable', w: 'His will of January 1776 names a son Ephraim.', s: [['Josiah Gilbert’s 1776 will', 'https://www.familysearch.org/ark:/61903/3:1:3QS7-L99P-YDZ7']] },
   { id: 60, of: 50, sex: 'f', n: 'Martha Eva Evans', b: '9 Dec 1900, Lucas, Iowa', d: 'May 1977, Peoria, Illinois', l: 'proven', w: 'Named as Raymond’s mother in Raymond’s 1999 obituary. Other obituaries confirm that she married O. L. Bell and lived in Peoria.', s: [['Raymond’s 1999 obituary'], ['Brother John’s 1923 obituary', FG + '69219311/john-evans']] },
   { id: 61, of: 60, sex: 'm', n: 'William E. Evans', b: '26 Mar 1859, Aberdare, Wales', d: '6 Feb 1935, Des Moines, Iowa', l: 'proven', w: 'His obituary names his daughter Martha Bell of Peoria, and her delayed birth record names him. He left Wales at age four.', s: [['Obituary on Find a Grave', FG + '58039413/william_e-evans'], ['Martha’s delayed birth record', FS + 'Q246-V3RN'], ['1920 census', FS + 'M81D-Q65']] },
   { id: 62, of: 61, sex: 'm', n: 'John R. Evans', b: 'About 1838, Wales', d: '5 Mar 1917, Lucas, Iowa', l: 'proven', w: 'Named in William’s obituary, and William, 2, is in his home in the 1861 census. Find a Grave says he was born at Llanelli on 11 Dec 1836, but the census says Merthyr. Records conflict on his parents, so none are shown.', s: [['William’s obituary', FG + '58039413/william_e-evans'], ['1861 census, Wales', FS + 'M715-4DN'], ['Iowa death record', FS + 'QPDZ-GJW6'], ['Find a Grave', FG + '44613492/john_r-evans'], ['1858 marriage, FreeBMD index', 'https://www.freebmd.org.uk/cgi/search.pl']] },
@@ -845,6 +923,25 @@ const people = [
 ];
 // What each record says, in our own words, taken from its index entry or transcription.
 const says = {
+  'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSH5-3P9W': 'Names Emily A. Horner as Lois Wood’s daughter.',
+  'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSCT-29Q1-Q': 'The probate petition for Timothy Wood of Putnam County, Illinois. It agrees with Lois’s probate, which names Emily A. Horner as a daughter.',
+  [FS + 'MXHD-ZBZ']: 'The Wood household in Senachwine, Putnam County, Illinois.',
+  'https://www.familysearch.org/ark:/61903/3:1:3QS7-89HP-8995-1': 'A notice to the next of kin of Alvin Conklin of Rutland, New York. It lists Lois Wood beside the Blanchard heirs.',
+  'https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3QZ-19G6-H': 'Names his wife Belinda and mentions nine children, but does not name them.',
+  'http://jefferson.nygenweb.net/conklinp.htm': 'Lists Belinda as Salma Blanchard’s wife and Alvin Conklin as her brother.',
+  'https://www.familysearch.org/ark:/61903/3:1:3QS7-992K-Y63P': 'Made at Salem, Westchester County, New York, on 12 February 1806. It names his wife Sarah and son David.',
+  'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSLG-N8H5': 'Printed questions from descendants, which give Sarah’s maiden name as Bates.',
+  'https://www.familysearch.org/ark:/61903/3:1:3QS7-L99P-YDZ7': 'Names sons Nathan, Abijah, Ephraim, Benajah and Jacob. Only an extract was read.',
+  [FS + 'QPJY-333L']: 'Baptism in Eldena parish, Mecklenburg. The birth date is 19 October 1818.',
+  [FS + 'QPJT-2KXT']: 'Names the fathers of the groom, a Cramer, and the bride, a Stolt. The bride’s first names do not match Wilhelmine.',
+  [FS + 'QPJY-WDBP']: 'Johann Jacob Cramer and Catharina Dorothea Schröder married on 14 October 1814 in Eldena parish. The entry names both fathers.',
+  [FS + 'QPJT-RFR5']: 'Johann Jacob Cramer was baptized on 8 October 1784 in Eldena parish.',
+  [FS + 'QPJT-Y8W2']: 'Hans Jochim Cramer died on 1 June 1825.',
+  [FS + 'QPJT-JMP6']: 'Anna Ilsabe Cramer died on 22 January 1814.',
+  [FS + 'QPJY-3FF7']: 'Johann Jochim Jürgen Stolt married on 27 October 1815. The entry names his father as Jürgen Stolt.',
+  [FS + 'MVN2-HGV']: 'James Carroll, 56, a farmer born in Ireland, with Mary Jane, 42, and nine children at Inverness, Megantic County, Quebec. One is John, 19.',
+  [FS + 'MWPY-SFC']: 'The same Carroll family at St Pierre Baptiste, Quebec.',
+  [FS + 'HVR1-LR2M']: 'The Minnesota death record of John’s brother Walter. It names both parents.',
   [FS + 'XJ6Y-M4M']: 'Fred and Minnie, 24 June 1881, Clayton County, Iowa. Names his parents as Frederick “Wiegmann” and “Eliseget” Koch, and hers as Johann Kramer and Mina Stolt.',
   [FS + 'QPJY-7MXG']: 'Maria Sophia Wilhelmine Cramer, a twin, born at Strassen on 5 November 1853 and baptized at Eldena on 8 November.',
   [FS + 'KF6N-N71']: 'The Kramer family at Strassen.',
@@ -1237,7 +1334,7 @@ const places = {
   'Cabot, Vermont': [44.401, -72.312], 'Woodbury, Vermont': [44.441, -72.416], 'Berlin, Vermont': [44.21, -72.576],
   'Aberdare, Wales': [51.714, -3.449], 'Merthyr Tydfil, Wales': [51.748, -3.378], 'Neath, Wales': [51.663, -3.804], 'Llandovery, Wales': [51.994, -3.796], 'Cumberland, England': [54.7, -3.1, 1],
   'Rowan County, North Carolina': [35.64, -80.52, 1], 'Goochland County, Virginia': [37.72, -77.92, 1], 'Augusta County, Virginia': [38.16, -79.13, 1], 'Essex County, Virginia': [37.94, -76.94, 1],
-  'Middlesex County, Virginia': [37.62, -76.55, 1], 'Kingsessing, Pennsylvania': [39.94, -75.22], 'Forks of Cacapon, Virginia': [39.404, -78.418], 'Burlington County, New Jersey': [39.88, -74.67, 1], 'Sweden': [58.39, 13.44, 1], 'Postville, Iowa': [43.085, -91.568], 'Strassen, Mecklenburg-Schwerin': [53.23, 11.42], 'Howell, New Jersey': [40.18, -74.2], 'Shrewsbury, New Jersey': [40.33, -74.06], 'New Amsterdam': [40.705, -74.012], 'Brooklyn, New York': [40.68, -73.96], 'Utica, Illinois': [41.34, -89.01], 'Albany, New York': [42.65, -73.75], 'Woerden, Netherlands': [52.085, 4.883], 'Flekkerøy, Norway': [58.07, 8.0], 'Cologne, Germany': [50.94, 6.96], 'off Swansea, Wales': [51.56, -3.98], 'Walden, Vermont': [44.45, -72.24],
+  'Middlesex County, Virginia': [37.62, -76.55, 1], 'Kingsessing, Pennsylvania': [39.94, -75.22], 'Forks of Cacapon, Virginia': [39.404, -78.418], 'Burlington County, New Jersey': [39.88, -74.67, 1], 'Sweden': [58.39, 13.44, 1], 'Postville, Iowa': [43.085, -91.568], 'Strassen, Mecklenburg-Schwerin': [53.23, 11.42], 'Howell, New Jersey': [40.18, -74.2], 'Shrewsbury, New Jersey': [40.33, -74.06], 'New Amsterdam': [40.705, -74.012], 'Brooklyn, New York': [40.68, -73.96], 'Utica, Illinois': [41.34, -89.01], 'Albany, New York': [42.65, -73.75], 'Woerden, Netherlands': [52.085, 4.883], 'Flekkerøy, Norway': [58.07, 8.0], 'Cologne, Germany': [50.94, 6.96], 'off Swansea, Wales': [51.56, -3.98], 'Inverness, Quebec': [46.27, -71.52], 'Ireland': [53.3, -7.8, 2], 'South Salem, New York': [41.27, -73.55], 'Rutland, New York': [43.94, -75.78], 'Farmington, Wisconsin': [43.09, -88.74], 'Senachwine, Illinois': [41.17, -89.38], 'Eldena, Mecklenburg-Schwerin': [53.23, 11.42], 'Walden, Vermont': [44.45, -72.24],
   'Deer Isle, Maine': [44.22, -68.68], 'Milton, Massachusetts': [42.25, -71.07], 'Braintree, Massachusetts': [42.21, -71.0], 'Hatfield, Massachusetts': [42.37, -72.6], 'Roxbury, Massachusetts': [42.33, -71.09], 'Newport, Rhode Island': [41.49, -71.31],
   'Franklin County, Ohio': [39.97, -83.01, 1], 'New York': [42.9, -75.5, 2], 'Bocking, England': [51.89, 0.56], 'Pitminster, England': [50.97, -3.11], 'Dean Prior, England': [50.46, -3.86],
   'Lüdersfeld, Germany': [52.355, 9.25, 1], 'Algesdorf, Germany': [52.306, 9.366, 1], 'Rodenberg, Germany': [52.313, 9.359], 'Weinsheim, Germany': [49.836, 7.77, 1], 'Baumholder, Germany': [49.617, 7.333],
@@ -1285,7 +1382,7 @@ const events = [
   [[110, 113], married, 1817, 'Wronke, Posen'], [[206, 207], married, 1793, 'Czarnikau, Posen'], [[20, 21], kid, 1816, 'Gollantsch, Posen'], [[19, 22], married, 1866, 'Gollantsch, Posen'], [[24], buried, 1866, 'Lindenwerder, Posen'],
   [[212, 213], married, 1897, 'Chicago, Illinois'], [[214, 215], married, 1856, 'Kankakee County, Illinois'], [[215, 216, 217], lived, 1850, 'Will County, Illinois'], [[212, 215], lived, 1910, 'Trimont, Minnesota'], [[220, 221], married, 1835, 'Reiffelbach, Germany'],
   [[145, 146], married, 1834, 'Union County, Illinois'], [[334, 335], married, 1835, 'Franklin County, Ohio'], [[321, 322], kid, 1808, 'Deer Isle, Maine'], [[340, 341], kid, 1757, 'Milton, Massachusetts'], [[368, 369], married, 1619, 'Dean Prior, England'],
-  [[385, 386], married, 1640, 'Springfield, Massachusetts'], [[403, 404], lived, 1637, 'Roxbury, Massachusetts'], [[570], lived, 1750, 'Forks of Cacapon, Virginia'], [[600, 601], married, 1834, 'Burlington County, New Jersey'], [[56, 600, 601], lived, 1850, 'Howell, New Jersey'], [[56, 600, 601], lived, 1860, 'Utica, Illinois'], [[610, 611], married, 1645, 'New Amsterdam'], [[614], lived, 1633, 'New Amsterdam'], [[614, 615], married, 1638, 'New Amsterdam'], [[26, 27], married, 1881, 'Clayton County, Iowa'], [[27, 591, 592], lived, 1867, 'Strassen, Mecklenburg-Schwerin'], [[574], lived, 1673, 'Kingsessing, Pennsylvania'], [[111, 112], married, 1786, 'Wronke, Posen'], [[420], lived, 1812, 'Botetourt County, Virginia'], [[235, 236], married, 1818, 'Groß Nenndorf, Germany'], [[238, 239], married, 1800, 'Rodenberg, Germany'], [[244, 245], married, 1780, 'Weinsheim, Germany'], [[242, 243], kid, 1772, 'Reiffelbach, Germany'], [[237], kid, 1826, 'Algesdorf, Germany'],
+  [[385, 386], married, 1640, 'Springfield, Massachusetts'], [[403, 404], lived, 1637, 'Roxbury, Massachusetts'], [[570], lived, 1750, 'Forks of Cacapon, Virginia'], [[600, 601], married, 1834, 'Burlington County, New Jersey'], [[56, 600, 601], lived, 1850, 'Howell, New Jersey'], [[56, 600, 601], lived, 1860, 'Utica, Illinois'], [[610, 611], married, 1645, 'New Amsterdam'], [[614], lived, 1633, 'New Amsterdam'], [[614, 615], married, 1638, 'New Amsterdam'], [[26, 27], married, 1881, 'Clayton County, Iowa'], [[59, 621, 622], lived, 1860, 'Senachwine, Illinois'], [[627, 628], lived, 1806, 'South Salem, New York'], [[631, 632], married, 1814, 'Eldena, Mecklenburg-Schwerin'], [[631, 632], kid, 1818, 'Eldena, Mecklenburg-Schwerin'], [[633, 634], kid, 1784, 'Eldena, Mecklenburg-Schwerin'], [[636], married, 1815, 'Eldena, Mecklenburg-Schwerin'], [[102, 103, 104], lived, 1881, 'Inverness, Quebec'], [[27, 591, 592], lived, 1867, 'Strassen, Mecklenburg-Schwerin'], [[574], lived, 1673, 'Kingsessing, Pennsylvania'], [[111, 112], married, 1786, 'Wronke, Posen'], [[420], lived, 1812, 'Botetourt County, Virginia'], [[235, 236], married, 1818, 'Groß Nenndorf, Germany'], [[238, 239], married, 1800, 'Rodenberg, Germany'], [[244, 245], married, 1780, 'Weinsheim, Germany'], [[242, 243], kid, 1772, 'Reiffelbach, Germany'], [[237], kid, 1826, 'Algesdorf, Germany'],
   [[62, 63], married, 1858, 'Merthyr Tydfil, Wales'], [[134, 135], married, 1814, 'Bourbon County, Kentucky'], [[138, 139], married, 1810, 'Rockbridge County, Virginia'], [[230], lived, 1700, 'Virginia'], [[128, 129], lived, 1852, 'Boone County, Kentucky'],
   [[142, 143], lived, 1900, 'Madison County, Missouri'], [[142], married, 1905, 'Scott County, Missouri'], [[145, 146], lived, 1850, 'Union County, Illinois'], [[145, 146], lived, 1860, 'Union County, Illinois'],
   [[95, 96], married, 1858, 'Perry County, Ohio'], [[147, 148], married, 1822, 'Perry County, Ohio'], [[159], 'Left', 1750, 'Hempstead, New York'],
@@ -1438,7 +1535,7 @@ const intro = () => {
   $('body').replaceChildren($(mapped ? 'map-intro' : 'intro').content.cloneNode(true));
   const all = people.filter(p => p.g && !p.dup), n = all.length;
   if (mapped) $('tally').textContent = `${all.filter(p => trail(p).length).length} of Tanner’s ${n} ancestors have a recorded place, from Montana to Posen, now in Poland.`;
-  else $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri, Kentucky, Alabama, Vermont and Massachusetts to Quebec, Wales, England, the Netherlands, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
+  else $('count').textContent = `${n} of Tanner’s ancestors, from Illinois, Iowa, Ohio, Missouri, Kentucky, Alabama, Vermont and Massachusetts to Quebec, Wales, England, Ireland, the Netherlands, Germany and what is now Poland. ${all.filter(p => p.l === 'lead').length} of them are only leads.`;
   if (!mapped) $('fams').innerHTML = people.filter(p => p.g === 2).map(p => `<button type="button" data-fam="${p.id}" style="--f:var(--f${p.fam})">${clans[p.fam]}</button>`).join('');
 };
 const kin = (title, list) => list.length ? `<h3>${title}</h3><div class="kin">${list.map(p => `<button type="button" data-go="${p.id}">${esc(p.n)}</button>`).join('')}</div>` : '';
@@ -1486,11 +1583,12 @@ document.addEventListener('click', e => {
   if (moved) return;
   const t = e.target.closest('[data-id],[data-more],[data-go],[data-fam],[data-view],[data-spot],[data-file],[data-kind],[data-clan],[data-who],[data-step]');
   if (!t) { if (e.target === stage || e.target === $('world')) select(null); return; }
-  if (fronting || t.dataset.view === 'home') {
-    if (fronting && t.dataset.view === 'home') { $('front').scrollTop = 0; return; }
+  const page = /^(home|swift)$/.test(t.dataset.view) && t.dataset.view;
+  if (fronting || page) {
+    if (page && page === fronting) { $(page === 'home' ? 'front' : 'taylor').scrollTop = 0; return; }
     history.pushState(null, '', location.href);
-    if (!fronting) {
-      front(true);
+    if (page) {
+      front(page);
       if (t.dataset.film) { const v = $('film-' + t.dataset.film); v.scrollIntoView({ block: 'center' }); v.querySelector('video').focus({ preventScroll: true }); }
       return;
     }
@@ -1711,8 +1809,8 @@ const open = list => {
   if (list.length > 1) go(fitMap(list)); else paint();
 };
 let parked = null;
-const tabs = () => { for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.view === (fronting ? 'home' : filing ? 'records' : mapped ? 'map' : 'tree')); };
-const address = push => history[push ? 'pushState' : 'replaceState'](null, '', fronting ? location.pathname + location.search : filing ? '#records' + (opened ? '=' + opened.key : '') : mapped ? '#map' : '#tree');
+const tabs = () => { for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.view === (fronting || (filing ? 'records' : mapped ? 'map' : 'tree'))); };
+const address = push => history[push ? 'pushState' : 'replaceState'](null, '', fronting === 'swift' ? '#swift' : fronting ? location.pathname + location.search : filing ? '#records' + (opened ? '=' + opened.key : '') : mapped ? '#map' : '#tree');
 const turn = on => {
   if (on === mapped) return;
   cancelAnimationFrame(raf);
@@ -1880,7 +1978,7 @@ const signs = [
 ];
 const drawHome = () => {
   const all = people.filter(p => p.g && !p.dup), n = all.length;
-  $('gist').textContent = `Tanner’s family over ${Math.max(...all.filter(p => p.l !== 'lead').map(p => p.g))} generations: ${n} ancestors and ${files.length} records so far. They came from England, Wales, Germany, the Netherlands, Quebec and what is now Poland, and all four grandparents’ families ended up around Peoria, Illinois.`;
+  $('gist').textContent = `Tanner’s family over ${Math.max(...all.filter(p => p.l !== 'lead').map(p => p.g))} generations: ${n} ancestors and ${files.length} records so far. They came from England, Wales, Ireland, Germany, the Netherlands, Quebec and what is now Poland, and all four grandparents’ families ended up around Peoria, Illinois.`;
   // The box is x 65 to 1025, y 30 to 335 in map units, so labels can sit at percentages of it.
   const box = [65, 30, 960, 305], ways = new Map(), dots = new Map();
   for (const h of hops) if (h.l < 3) { const k = [h.a, h.b, h.p.fam].join('|'); if (!ways.has(k)) ways.set(k, h); }
@@ -1900,20 +1998,48 @@ const drawHome = () => {
   $('spellings').innerHTML = misspelt.map(([id, wrote, right]) => { const f = files.find(x => x.id === id); return `<button type="button" data-file="${esc(f.key)}"><i><img src="records/${id}-family.jpg" width="${scans[id][0]}" height="${scans[id][1]}" loading="lazy" alt="The name as written on the census page"></i><b>“${wrote}”</b><small>${right}</small></button>`; }).join('');
   $('fine').textContent = 'Under each find is how sure the family link is. Proven means a record names the relationship. Published genealogy means a printed or researched family history states it, but the original record has not been checked. Probable means the evidence fits, but nothing states it outright. Census images: US National Archives.';
 };
+// Taylor Swift: Taylor’s line as published, beside Tanner’s, from Constance Hopkins down. Tanner’s names, dates and link labels come from the tree.
+const taylor = [['Mark Snow', '1628 – about 1695'], ['Nicholas Snow', '1663 – about 1754'], ['Thankful Snow', 'About 1701 – after 1755'], ['Lydia Burgess', '1724 – about 1811'], ['Orin Kingsley', '1764 – after 1840'], ['Orin Kingsley Jr.', '1787–1870'], ['Alanson Kingsley', '1815–1881'], ['Jennie Kingsley', '1857–1927'], ['Bernice Thompson', '1882–1979'], ['Archie Dean Swift Jr.', '1914–1998'], ['Scott Swift', 'Taylor’s father'], ['Taylor Swift', 'Born 1989']];
+const cited = [
+  ['Taylor Swift’s ancestor chart, Famous Kin', 'https://famouskin.com/ahnentafel.php?name=27010+taylor+swift'],
+  ['Constance Hopkins’s children, WeRelate', 'https://www.werelate.org/wiki/Person:Constance_Hopkins_(1)'],
+  ['Daniel Small, with “Marriage not proved”, WeRelate', 'https://www.werelate.org/wiki/Person:Daniel_Small_(4)'],
+  ['Descendants of William Swift of Sandwich', 'https://accessgenealogy.com/illinois/descendants-william-swift-sandwich-ma.htm'],
+  ['Founders of Windsor, Windsor Historical Society', 'https://windsorhistoricalsociety.org/wp-content/uploads/2017/05/fa_founders_of_windsor.pdf'],
+];
+const drawSwift = () => {
+  const ours = [], nth = n => n + (['th', 'st', 'nd', 'rd'][n > 10 && n < 14 ? 0 : n % 10] || 'th');
+  for (let p = by.get(329); p; p = by.get(p.of)) ours.push(p);
+  $('descent').innerHTML = ours.map((p, i) => {
+    const t = taylor[i], up = ours[i - 1], lost = up && up.id === 328, past = i > 2 || lost;
+    // The link above a person is the one that makes the person before them their parent. Above the gap, only the marriage is in doubt.
+    const sure = up && (up.l === 'lead' ? 'book' : up.l);
+    const link = !up ? '' : lost
+      ? '<li><span class="link past" aria-hidden="true"></span><div class="gap"><b>The missing marriage</b>No record says Abigail Snow married Daniel Small, Edward’s father. The Mayflower Families books call this descent not proven.</div></li>'
+      : `<li aria-hidden="true">${t ? '<span class="link"></span>' : ''}<span class="link t ${sure}">${label[sure]}</span></li>`;
+    const kin = !t ? '11th cousins once removed' : i ? nth(i) + ' cousins' : 'Brothers';
+    return link + `<li>${t ? `<div class="one${taylor[i + 1] ? '' : ' end'}"><b>${t[0]}</b><small>${t[1]}</small></div>` : ''}<span class="kinof">${past ? 'Maybe ' : ''}${kin}</span><button type="button" class="one${ours[i + 1] ? '' : ' end'}" data-go="${p.id}"><b>${esc(p.n)}</b><small>${esc(span(p))}</small></button></li>`;
+  }).join('');
+  $('from').innerHTML = cited.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('') + '<li>Mayflower Families, volume 6, page 21</li>';
+};
+// The full-page views: 'home' and 'swift'. `true` means home.
 const front = (on, keep) => {
+  if (on === true) on = 'home';
   if (on === fronting) return;
-  if (on) { if (filing) { if (opened) shut(); file(false); } if (!$('finds').innerHTML) drawHome(); }
+  if (on) { if (filing) { if (opened) shut(); file(false); } if (on === 'home' && !$('finds').innerHTML) drawHome(); if (on === 'swift' && !$('descent').innerHTML) drawSwift(); }
   fronting = on;
-  document.body.classList.toggle('fronting', on);
-  $('front').hidden = !on;
+  document.body.classList.toggle('fronting', !!on);
+  $('front').hidden = on !== 'home';
+  $('taylor').hidden = on !== 'swift';
   if (on) $('q').value = '';
-  if (!on) for (const v of document.querySelectorAll('#films video')) v.pause();
+  if (on !== 'home') for (const v of document.querySelectorAll('#films video')) v.pause();
   if (!on && resized && !keep) { resized = false; refit(); }
   tabs(); if (on) address();
 };
 // Open whatever the address names: a record, the list, the map, the tree or, with none of those, home.
 const follow = () => {
   const m = location.hash.match(/^#records(?:=(.+))?$/);
+  if (location.hash === '#swift') return front('swift');
   if (!m && !/^#(map|tree)$/.test(location.hash)) return front(true);
   if (fronting) front(false, m);
   if (!m) { const on = location.hash === '#map'; file(false); turn(on); return; }
